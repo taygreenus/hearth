@@ -41,7 +41,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #sign span{display:block;background:#3a2a1c;border:2px solid #8a6a3a;color:#e9d2a0;font-size:clamp(9px,1.25vw,17px);text-align:center;padding:1px 2px;line-height:1.05}
 @keyframes glint{0%,86%,100%{filter:brightness(1)}90%{filter:brightness(1.8)}}
 #env svg{animation:glint 4s infinite}
-#ytWin{position:absolute;left:3%;top:5%;width:max(356px,30%);background:#2a1a10;border:6px solid #6b4a2b;border-radius:4px;box-shadow:0 10px 30px #000a;z-index:2}
+#ytWin{position:absolute;left:1.5%;top:2%;width:max(356px,26%);background:#2a1a10;border:6px solid #6b4a2b;border-radius:4px;box-shadow:0 10px 30px #000a;z-index:2}
 #ytWin iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0}
 #ytWin p{margin:0;padding:2px 8px;font-size:16px;color:#e9d2a0;text-align:center}
 </style>
@@ -60,7 +60,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <button class="hot" id="vw" data-nav="4" aria-label="A tiny car on the mantel">
     <svg viewBox="0 0 12 6"><rect x="2" y="0" width="7" height="2" fill="#6f8fa8"/><rect x="3" y="0" width="2" height="2" fill="#bfe3ff"/><rect x="6" y="0" width="2" height="2" fill="#bfe3ff"/><rect x="0" y="2" width="11" height="2" fill="#6f8fa8"/><rect x="10" y="2" width="2" height="1" fill="#fff6b0"/><rect x="1" y="4" width="2" height="2" fill="#222"/><rect x="7" y="4" width="2" height="2" fill="#222"/></svg>
   </button>
-  <div id="ytWin" hidden><iframe id="ytFrame" title="Music video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><p>Tap the window if the music doesn’t start</p></div>
+  <div id="ytWin" hidden><iframe id="ytFrame" title="Music video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
   <div id="sign" aria-hidden="true"><span>Last Tour<br>5:36</span></div>
 </div></div>
 
@@ -170,13 +170,15 @@ const H=[
 {n:"Nutcracker Workshop",s:"Sugar Plum Fairy",wall:["#3a2a4a","#30223e"],pat:"paper",frame:["#c9a24a","#9a7a30"],mantel:"#7a2a2a",floor:"#2a1e2e",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["toys"],
  m:{bpm:84,w:"sine",oct:1,g:.2,bass:"E2",dr:"",box:1,n:"B4 .5,G4 .5,B4 .5,A#4 .5,F#4 1,A#4 .5,A4 .5,F4 1,A4 .5,G#4 .5,G4 1,F#4 .5,G4 .5,E4 2"}},
 {n:"Tropical Christmas",s:"Joy to the World",wall:["#2a6a8a","#f0d8a0"],pat:"beach",frame:["#c8a878","#a88a5e"],mantel:"#a88a5e",floor:"#e8c890",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["palm"],open:1,
- m:{bpm:116,w:"triangle",oct:0,g:.22,bass:"C2",dr:"calypso",n:"C5 1.5,B4 .5,A4 1,G4 1.5,F4 .5,E4 1,D4 1,C4 3,G4 1,A4 3,A4 1,B4 3,B4 1,C5 3"}}
+ m:{bpm:116,w:"triangle",oct:0,g:.22,bass:"C2",dr:"calypso",n:"C5 1.5,B4 .5,A4 1,G4 1.5,F4 .5,E4 1,D4 1,C4 3,G4 1,A4 3,A4 1,B4 3,B4 1,C5 3"}},
+{n:"Enchanted Glade",s:"What Child Is This (Greensleeves)",wall:["#1e3a2e","#173026"],pat:"stone",frame:["#6a7a6a","#4e5c4e"],mantel:"#3a4a2a",floor:"#14201a",fire:["#0a3a4a","#2a9ab0","#9af0e0","#f0fff8"],dec:["window:aurora","mushrooms"],
+ m:{bpm:84,w:"triangle",oct:0,g:.22,bass:"A2",dr:"",echo:1,n:"A4 1,C5 2,D5 1,E5 1.5,F5 .5,E5 1,D5 2,B4 1,G4 1.5,A4 .5,B4 1,C5 2,A4 1,A4 1.5,G#4 .5,A4 1,B4 2,G#4 1,E4 2"}}
 ];
 
 /* ---------- music: opening MP3s per fireplace, then YouTube ----------
    Order matches H. Files live in audio/NAME.mp3. Empty list = built-in synth.
    YT: paste a YouTube video or live-stream link for each fireplace (or leave ""). */
-const MUSIC=[["caruso-o-holy-night-1916","piano-medley-1"],["hip-hop-beat","chill-hop-loop"],["choir"],["dark-christmas"],["patten-night-before-christmas-1914","piano-medley-3"],["remix-2"],["edison-jingle-bells-1898","remix-3"],[],["chill-hop","chill-hop-short-1","chill-hop-short-2"],["sacrament"],["remix-7"],["milky-way"],["cinematic","remix-8"],["remix-6"],["remix-7"]];
+const MUSIC=[["caruso-o-holy-night-1916","piano-medley-1"],["hip-hop-beat","chill-hop-loop"],["choir"],["dark-christmas"],["patten-night-before-christmas-1914","piano-medley-3"],["remix-2"],["edison-jingle-bells-1898","remix-3"],[],["chill-hop","chill-hop-short-1","chill-hop-short-2"],["sacrament"],["remix-7"],["milky-way"],["cinematic","remix-8"],["remix-6"],["remix-7"],[]];
 const YT=[
  ["https://youtu.be/y_ho_Hv2WFs","https://youtu.be/8cLc3W8aYrk"],   // Cottage: Nemo 1940s snowy night, then Nemo live
  "https://youtu.be/ATeZNnNpG6w",                                   // Neon: synthwave Christmas
@@ -190,7 +192,10 @@ const YT=[
  "https://youtu.be/bhPqVyzWb14",                                   // Andersen Garret: Nemo 1950s
  "https://youtu.be/RySOIoSDh5g",                                   // Posada: villancicos
  ["https://youtu.be/ToHhQUhdyBY","https://youtu.be/l71OJY6_rz8"],  // Apollo 8: NASA Christmas Eve broadcast, then sci-fi ambient
- "","",""];                                                        // Alpine, Nutcracker, Tropical: not picked yet
+ "https://youtu.be/vedbQiFdIKk",                                   // Alpine: ski lodge slow jazz
+ "https://youtu.be/ya4DasxL47g",                                   // Nutcracker: NYC Ballet (fan upload; may vanish)
+ "https://youtu.be/81q23n3aDMk",                                   // Tropical: steel pan & calypso
+ "https://youtu.be/_29yM0ktH0g"];                                  // Enchanted Glade: Ethereal Yule (goes straight to the window)
 const LABEL={"caruso-o-holy-night-1916":"Enrico Caruso, O Holy Night (1916)","patten-night-before-christmas-1914":"Cora Mel Patten, The Night Before Christmas (1914)","edison-jingle-bells-1898":"Edison Male Quartette, Jingle Bells (1898)","piano-medley-1":"Christmas piano medley","piano-medley-3":"Christmas piano medley","remix-2":"Christmas remix","remix-3":"Christmas remix","remix-6":"Christmas remix","remix-7":"Christmas remix","remix-8":"Christmas remix","choir":"Christmas choir","dark-christmas":"Dark Christmas","sacrament":"The Sacrament of Christmas Night","milky-way":"Through the Milky Way","cinematic":"Christmas Cinematic","hip-hop-beat":"Christmas hip-hop beat","chill-hop":"Xmas chill hop","chill-hop-loop":"Xmas chill hop","chill-hop-short-1":"Xmas chill hop","chill-hop-short-2":"Xmas chill hop"};
 const ytList=i=>[].concat(YT[i]||[]).map(u=>({id:ytId(u),start:+((String(u).match(/[?&]t=(\d+)/)||[])[1]||0)})).filter(v=>v.id);
 const ytId=u=>{const m=String(u||"").match(/(?:v=|youtu\.be\/|embed\/|live\/|shorts\/)([\w-]{11})/)||String(u||"").match(/^([\w-]{11})$/);return m?m[1]:""};
@@ -253,7 +258,7 @@ const au=new Audio();au.preload="auto";let pl=0,songTok=0,duck=false,ytOn=false,
 function stopSongs(){songTok++;au.onended=au.onerror=null;au.pause();au.removeAttribute("src");try{au.load()}catch(e){}}
 function vol(){au.volume=duck?.3:1;ytCmd("setVolume",[duck?30:100])}
 function synthFallback(){usingSynth=true;playTrack(H[cur].m);$("#nowSong").textContent="♪ "+H[cur].s}
-function startMusic(){stopSongs();hideYT();stopTrack();usingSynth=false;pl=0;if(!MUSIC[cur].length){synthFallback();return}playSong()}
+function startMusic(){stopSongs();hideYT();stopTrack();usingSynth=false;pl=0;if(!MUSIC[cur].length){if(ytList(cur).length&&!onClaude){ytErr=0;showYT(0)}else synthFallback();return}playSong()}
 let playSong=playSongReal;
 function playSongLoop(){const L=MUSIC[cur];if(!L.length){synthFallback();return}pl=pl%L.length;const keep=YT[cur];YT[cur]="";playSongReal();YT[cur]=keep}
 function playSongReal(){const list=MUSIC[cur],tok=++songTok;
@@ -265,7 +270,7 @@ function playSongReal(){const list=MUSIC[cur],tok=++songTok;
 let ytIdx=0,ytErr=0,ytPing=null;
 function showYT(k){const L=ytList(cur);ytIdx=k%L.length;const v=L[ytIdx];ytOn=true;$("#ytWin").hidden=false;const f=$("#ytFrame");
   f.src="https://www.youtube-nocookie.com/embed/"+v.id+"?autoplay=1&enablejsapi=1&rel=0&playsinline=1"+(v.start?"&start="+v.start:"")+(muted?"&mute=1":"")+"&origin="+encodeURIComponent(location.origin);
-  $("#nowSong").textContent="♪ Now playing in the window";clearInterval(ytPing);let n=0;
+  $("#nowSong").textContent="♪ Now playing in the window";caption("If the window stays quiet, tap it to start the music.",4500);clearInterval(ytPing);let n=0;
   ytPing=setInterval(()=>{try{f.contentWindow.postMessage(JSON.stringify({event:"listening",id:"hearth"}),"*")}catch(e){}if(++n>8)clearInterval(ytPing)},1000);setTimeout(vol,2500)}
 function nextYT(failed){if(!ytOn)return;const L=ytList(cur);if(failed){if(++ytErr>=L.length){hideYT();pl=0;playSong=playSongLoop;playSong();playSong=playSongReal;return}}else ytErr=0;showYT(ytIdx+1)}
 window.addEventListener("message",e=>{if(!ytOn||!/youtube/.test(e.origin))return;let d;try{d=typeof e.data==="string"?JSON.parse(e.data):e.data}catch(x){return}
@@ -300,7 +305,8 @@ function frame(h){const[a,b]=h.frame,x=FX-18,y=FY-24,w=FW+36,hh=FH+24+6;
   R(x-6,y-8,w+12,7,h.mantel);R(x-6,y-1,w+12,1,"#00000088");R(x-8,FY+FH,w+16,6,b)}
 function deco(h){for(const d of h.dec){const[k,v]=d.split(":");
   if(k==="window"){const wx=22,wy=30,ww=46,wh=52;R(wx-3,wy-3,ww+6,wh+6,"#2a1a10");
-    const sky={snow:"#1a2a44",rain:"#0e1630",earth:"#000008",roofs:"#1a2238",storm:"#3a4a5a"}[v];R(wx,wy,ww,wh,sky);
+    const sky={snow:"#1a2a44",rain:"#0e1630",earth:"#000008",roofs:"#1a2238",storm:"#3a4a5a",aurora:"#081420"}[v];R(wx,wy,ww,wh,sky);
+    if(v==="aurora"){for(let i=0;i<ww;i++){R(wx+i,wy+8+Math.round(4*Math.sin(i/5)),1,6,"#2ad08a");R(wx+i,wy+16+Math.round(3*Math.sin(i/4+1)),1,4,"#8a5ae0")}for(let i=0;i<10;i++)R(wx+(i*13)%ww,wy+(i*7)%40,1,1,"#fff")}
     if(v==="earth"){bx.fillStyle="#2a6ad0";bx.beginPath();bx.arc(wx+23,wy+46,14,Math.PI,0);bx.fill();R(wx+14,wy+38,6,3,"#3a9a4a");for(let i=0;i<12;i++)R(wx+(i*17)%ww,wy+(i*11)%30,1,1,"#fff")}
     if(v==="roofs"){for(let i=0;i<5;i++)R(wx+i*10,wy+34-(i%2)*6,9,20,"#0e1220");}
     if(v==="rain")for(let i=0;i<8;i++)R(wx+4+i*5,wy+10+(i%3)*12,1,8,"#c21fe0");
@@ -321,6 +327,7 @@ function deco(h){for(const d of h.dec){const[k,v]=d.split(":");
   if(k==="papel")for(let i=0;i<14;i++){bx.fillStyle=["#e03a8a","#3ab0e0","#f0c020","#40c060"][i%4];bx.fillRect(10+i*22,6,16,12)}
   if(k==="luminarias")for(const lx of [30,60,256,286]){R(lx,138,10,12,"#e8c890");R(lx+3,142,4,4,"#ffb040")}
   if(k==="panel"){R(250,40,52,40,"#202428");for(let i=0;i<12;i++)R(254+(i%4)*12,44+Math.floor(i/4)*12,6,4,["#e04040","#40e070","#e0c040"][i%3])}
+  if(k==="mushrooms")for(const mx of [40,58,250,268,286]){R(mx+2,142,2,8,"#e8e0c8");R(mx,138,6,4,"#c0302a");R(mx+1,139,1,1,"#fff");R(mx+4,140,1,1,"#fff")}
   if(k==="skis"){R(262,40,3,90,"#c03020");R(270,40,3,90,"#2050c0")}
   if(k==="toys"){R(204,50,6,10,"#c0302a");R(205,46,4,4,"#f0d0a0");R(214,50,6,10,"#2a50c0");R(215,46,4,4,"#f0d0a0");R(100,52,10,8,"#e0c040")}
   if(k==="palm"){R(270,40,5,110,"#8a5a2a");for(let i=0;i<5;i++)R(250+i*8,36+(i%2)*4,14,3,"#2a8a3a");for(let i=0;i<8;i++)R(258+i*4,48+i*10,2,2,["#ff3030","#30ff60","#ffd030"][i%3])}
