@@ -177,8 +177,22 @@ const H=[
    Order matches H. Files live in audio/NAME.mp3. Empty list = built-in synth.
    YT: paste a YouTube video or live-stream link for each fireplace (or leave ""). */
 const MUSIC=[["caruso-o-holy-night-1916","piano-medley-1"],["hip-hop-beat","chill-hop-loop"],["choir"],["dark-christmas"],["patten-night-before-christmas-1914","piano-medley-3"],["remix-2"],["edison-jingle-bells-1898","remix-3"],[],["chill-hop","chill-hop-short-1","chill-hop-short-2"],["sacrament"],["remix-7"],["milky-way"],["cinematic","remix-8"],["remix-6"],["remix-7"]];
-const YT=["","","","","","","","","","","","","","",""];
+const YT=[
+ ["https://youtu.be/y_ho_Hv2WFs","https://youtu.be/8cLc3W8aYrk"],   // Cottage: Nemo 1940s snowy night, then Nemo live
+ "https://youtu.be/ATeZNnNpG6w",                                   // Neon: synthwave Christmas
+ "https://youtu.be/K111SQciUsY",                                   // Gregorian: Advent chants
+ ["https://youtu.be/s42CnuY3kr0?t=3645","https://youtu.be/QRkJ4x1ya9w"], // Dark Yule: Krampus Night (from 1:00:45), then Celtic Yule
+ "https://youtu.be/KeFXlyrFqeA",                                   // Dickens: Victorian ambience
+ "https://youtu.be/uiJZvvaRzHc",                                   // Punk
+ "https://youtu.be/YIPHTYVJp7o",                                   // Americana: bluegrass
+ "",                                                               // Viking: keep the drone
+ "https://youtu.be/N5wtgibX6kk",                                   // 1985 Den: vaporwave (plays on the CRT)
+ "https://youtu.be/bhPqVyzWb14",                                   // Andersen Garret: Nemo 1950s
+ "https://youtu.be/RySOIoSDh5g",                                   // Posada: villancicos
+ ["https://youtu.be/ToHhQUhdyBY","https://youtu.be/l71OJY6_rz8"],  // Apollo 8: NASA Christmas Eve broadcast, then sci-fi ambient
+ "","",""];                                                        // Alpine, Nutcracker, Tropical: not picked yet
 const LABEL={"caruso-o-holy-night-1916":"Enrico Caruso, O Holy Night (1916)","patten-night-before-christmas-1914":"Cora Mel Patten, The Night Before Christmas (1914)","edison-jingle-bells-1898":"Edison Male Quartette, Jingle Bells (1898)","piano-medley-1":"Christmas piano medley","piano-medley-3":"Christmas piano medley","remix-2":"Christmas remix","remix-3":"Christmas remix","remix-6":"Christmas remix","remix-7":"Christmas remix","remix-8":"Christmas remix","choir":"Christmas choir","dark-christmas":"Dark Christmas","sacrament":"The Sacrament of Christmas Night","milky-way":"Through the Milky Way","cinematic":"Christmas Cinematic","hip-hop-beat":"Christmas hip-hop beat","chill-hop":"Xmas chill hop","chill-hop-loop":"Xmas chill hop","chill-hop-short-1":"Xmas chill hop","chill-hop-short-2":"Xmas chill hop"};
+const ytList=i=>[].concat(YT[i]||[]).map(u=>({id:ytId(u),start:+((String(u).match(/[?&]t=(\d+)/)||[])[1]||0)})).filter(v=>v.id);
 const ytId=u=>{const m=String(u||"").match(/(?:v=|youtu\.be\/|embed\/|live\/|shorts\/)([\w-]{11})/)||String(u||"").match(/^([\w-]{11})$/);return m?m[1]:""};
 const onClaude=/claude\.ai|claudeusercontent|anthropic/i.test(location.hostname+document.referrer);
 
@@ -240,16 +254,23 @@ function stopSongs(){songTok++;au.onended=au.onerror=null;au.pause();au.removeAt
 function vol(){au.volume=duck?.3:1;ytCmd("setVolume",[duck?30:100])}
 function synthFallback(){usingSynth=true;playTrack(H[cur].m);$("#nowSong").textContent="♪ "+H[cur].s}
 function startMusic(){stopSongs();hideYT();stopTrack();usingSynth=false;pl=0;if(!MUSIC[cur].length){synthFallback();return}playSong()}
-function playSong(){const list=MUSIC[cur],tok=++songTok;
-  if(pl>=list.length){if(ytId(YT[cur])&&!onClaude){showYT();return}pl=0}
+let playSong=playSongReal;
+function playSongLoop(){const L=MUSIC[cur];if(!L.length){synthFallback();return}pl=pl%L.length;const keep=YT[cur];YT[cur]="";playSongReal();YT[cur]=keep}
+function playSongReal(){const list=MUSIC[cur],tok=++songTok;
+  if(pl>=list.length){if(ytList(cur).length&&!onClaude){ytErr=0;showYT(0);return}pl=0}
   const name=list[pl];au.src="audio/"+name+".mp3";au.muted=muted;vol();$("#nowSong").textContent="♪ "+(LABEL[name]||name);
   au.onended=()=>{if(tok!==songTok)return;pl++;playSong()};
   au.onerror=()=>{if(tok!==songTok)return;stopSongs();synthFallback()};
   au.play().catch(()=>{if(tok===songTok)caption("Tap the fire to start the music.",5000)})}
-function showYT(){const id=ytId(YT[cur]);ytOn=true;$("#ytWin").hidden=false;
-  $("#ytFrame").src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&enablejsapi=1&rel=0&playsinline=1"+(muted?"&mute=1":"");
-  $("#nowSong").textContent="♪ Now playing in the window";setTimeout(vol,2500)}
-function hideYT(){if(!ytOn)return;ytOn=false;$("#ytFrame").src="about:blank";$("#ytWin").hidden=true}
+let ytIdx=0,ytErr=0,ytPing=null;
+function showYT(k){const L=ytList(cur);ytIdx=k%L.length;const v=L[ytIdx];ytOn=true;$("#ytWin").hidden=false;const f=$("#ytFrame");
+  f.src="https://www.youtube-nocookie.com/embed/"+v.id+"?autoplay=1&enablejsapi=1&rel=0&playsinline=1"+(v.start?"&start="+v.start:"")+(muted?"&mute=1":"")+"&origin="+encodeURIComponent(location.origin);
+  $("#nowSong").textContent="♪ Now playing in the window";clearInterval(ytPing);let n=0;
+  ytPing=setInterval(()=>{try{f.contentWindow.postMessage(JSON.stringify({event:"listening",id:"hearth"}),"*")}catch(e){}if(++n>8)clearInterval(ytPing)},1000);setTimeout(vol,2500)}
+function nextYT(failed){if(!ytOn)return;const L=ytList(cur);if(failed){if(++ytErr>=L.length){hideYT();pl=0;playSong=playSongLoop;playSong();playSong=playSongReal;return}}else ytErr=0;showYT(ytIdx+1)}
+window.addEventListener("message",e=>{if(!ytOn||!/youtube/.test(e.origin))return;let d;try{d=typeof e.data==="string"?JSON.parse(e.data):e.data}catch(x){return}
+  if(d.event==="onError")nextYT(true);else if(d.event==="onStateChange"&&d.info===0)nextYT(false);else if(d.event==="infoDelivery"&&d.info&&d.info.playerState===0)nextYT(false)});
+function hideYT(){clearInterval(ytPing);if(!ytOn)return;ytOn=false;$("#ytFrame").src="about:blank";$("#ytWin").hidden=true}
 function ytCmd(func,args){if(!ytOn)return;try{$("#ytFrame").contentWindow.postMessage(JSON.stringify({event:"command",func,args:args||[]}),"*")}catch(e){}}
 function setDuck(v){duck=v;vol();if(track&&track.out&&ac)track.out.gain.setTargetAtTime(v?.3:1,ac.currentTime,.1)}
 $("#skip").onclick=()=>{if(usingSynth||ytOn)return;pl++;playSong()};
