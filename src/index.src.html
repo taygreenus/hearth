@@ -118,6 +118,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 #close{position:sticky;top:0;float:right;font-size:22px;min-height:44px;padding:2px 14px}
 .timer{font-size:22px;opacity:.75}
 .row.col{flex-direction:column;align-items:flex-start}.row.ctr{justify-content:center}
+.grp{font-family:"Pixelify Sans",sans-serif;font-weight:700;font-size:22px!important;margin:16px 0 6px!important}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:48px;padding:4px 14px;font-size:22px;background:transparent;color:var(--parink);border:2px solid #8a6a3a;border-radius:24px}
+.chip.on{background:#1f6a34;color:#fff;border-color:#1f6a34}.chip.on::before{content:"✓ "}
+#dl{display:grid;gap:8px}.drk{display:grid;text-align:left;gap:2px;padding:10px 16px;background:#fff8e8;color:var(--parink);border:2px solid #c9b48a;border-radius:6px}
+.drk b{font-family:"Pixelify Sans",sans-serif;font-size:28px}.drk span{font-size:22px;opacity:.85}
+#panel h3{font-family:"Pixelify Sans",sans-serif;font-size:26px;margin:18px 0 6px}.ing{list-style:none;padding-left:0!important}.ing .miss{color:#a3261e;font-weight:700}
 .row button:disabled{opacity:.45;cursor:default}
 .ch{text-align:center}.chW{font-family:"Pixelify Sans",sans-serif;font-weight:700;font-size:clamp(44px,7vw,96px)!important;line-height:1.05;margin:10px auto 18px!important;max-width:none!important;text-wrap:balance}
 .chW.mr{font-size:clamp(32px,4.4vw,60px)!important}
@@ -385,7 +391,7 @@ const veil=$("#veil"),pb=$("#pBody");let lastFocus=null,onClose=null,choiceT=nul
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function openPanel(html,after){clearInterval(choiceT);panelKey=null;lastFocus=lastFocus||document.activeElement;pb.innerHTML=html;veil.classList.add("on");$("#panel").scrollTop=0;onClose=after||null;
   const f=pb.querySelector("button")||$("#close");f.focus({preventScroll:true})}
-function closePanel(){clearInterval(choiceT);panelKey=null;if(typeof chStop==="function")chStop();setDuck(false);veil.classList.remove("on");const cb=onClose;onClose=null;if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});lastFocus=null;if(cb)cb()}
+function closePanel(){clearInterval(choiceT);panelKey=null;if(typeof stopNotes==="function")stopNotes();if(typeof chStop==="function")chStop();setDuck(false);veil.classList.remove("on");const cb=onClose;onClose=null;if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});lastFocus=null;if(cb)cb()}
 $("#close").onclick=closePanel;veil.addEventListener("click",e=>{if(e.target===veil)closePanel()});
 
 $("#env").onclick=()=>openPanel(`<h2 id="pTitle">${esc(GUEST?"Dear "+GUEST+",":"Merry Christmas!")}</h2>
@@ -441,10 +447,12 @@ const NC=[["Jingle Bells","1857","E4 1,E4 1,E4 2,E4 1,E4 1,E4 2,E4 1,G4 1,C4 1.5
 ["The First Noel","Published 1823","E4 .5,D4 .5,C4 1.5,D4 .5,E4 .5,F4 .5,G4 2,A4 .5,B4 .5,C5 1,B4 1,A4 1,G4 2"],
 ["Good King Wenceslas","1853","G4 1,G4 1,G4 1,A4 1,G4 1,G4 1,D4 2,E4 1,D4 1,E4 1,F#4 1,G4 2,G4 2"]];
 const STAGES=[2,4,8,99];let nc={q:[],i:0,st:0};
-function playNotes(str,count){if(!ac)return;const out=ac.createGain();out.connect(master);let t=ac.currentTime+.08;
+let ncOut=null;
+function stopNotes(){if(ncOut){try{ncOut.gain.cancelScheduledValues(ac.currentTime);ncOut.gain.setValueAtTime(0,ac.currentTime);ncOut.disconnect()}catch(e){}ncOut=null}}
+function playNotes(str,count){if(!ac)return;stopNotes();const out=ac.createGain();out.connect(master);ncOut=out;let t=ac.currentTime+.08;
   parse(str).slice(0,count).forEach(([n,b])=>{const d=.42*b;if(n!=="-"){tone(out,hz(n),t,d,"triangle",.24,0,0);tone(out,hz(n)*2,t,d,"sine",.05,0,1)}t+=d})}
 function ncStart(){setDuck(true);nc.q=[...NC].sort(()=>Math.random()-.5);nc.i=0;ncAsk()}
-function ncAsk(){nc.st=0;const [,,m]=nc.q[nc.i];
+function ncAsk(){stopNotes();nc.st=0;const [,,m]=nc.q[nc.i];
   openPanel(`<div class="ch"><p class="note">Carol ${nc.i+1} of ${nc.q.length}</p><p class="chW">Name that carol!</p><p class="chS" id="ncS">Listen…</p><div class="row ctr"><button id="ncP" class="alt">◀ Play again</button><button id="ncM">More notes ▶</button><button id="ncR" class="alt">Reveal</button></div></div>`);
   setDuck(true);const play=()=>{const n=STAGES[nc.st];$("#ncS").textContent=n>20?"The whole phrase":n+" notes";playNotes(m,n)};
   const more=()=>{if(nc.st<STAGES.length-1)nc.st++;play()};$("#ncP").onclick=play;$("#ncM").onclick=more;$("#ncR").onclick=ncReveal;$("#ncM").focus();
@@ -452,7 +460,7 @@ function ncAsk(){nc.st=0;const [,,m]=nc.q[nc.i];
 function ncReveal(){const [t,y,m]=nc.q[nc.i];playNotes(m,99);
   openPanel(`<div class="ch"><p class="chW" id="ncT"></p><p class="chS" id="ncY"></p><div class="row ctr"><button id="ncN">${nc.i+1<nc.q.length?"Next carol ▶":"Finish"}</button><button id="ncB" class="alt">Back to the fire</button></div></div>`);
   setDuck(true);$("#ncT").textContent=t;$("#ncY").textContent=y;caption("♪ "+t,2500);
-  const nx=()=>{nc.i++;nc.i<nc.q.length?ncAsk():gamesMenu()};$("#ncN").onclick=nx;$("#ncB").onclick=closePanel;panelKey=e=>{if(e.key==="ArrowRight"){e.preventDefault();nx();return true}return false}}
+  const nx=()=>{stopNotes();nc.i++;nc.i<nc.q.length?ncAsk():gamesMenu()};$("#ncN").onclick=nx;$("#ncB").onclick=closePanel;panelKey=e=>{if(e.key==="ArrowRight"){e.preventDefault();nx();return true}return false}}
 
 /* ---------- charades ---------- */
 const WORDS={Easy:["Building a snowman","Wrapping a present","Ice skating","Snowball fight","Reindeer","Decorating the tree","Hot cocoa","Sledding","Snow angel","Candy cane","Caroling","Hanging a stocking","Elf","Santa stuck in the chimney","Gingerbread man","Shoveling snow","Eating too many cookies"],
@@ -479,7 +487,46 @@ function chMark(ok){if(!ch.iv)return;(ok?ch.got:ch.passed).push(ch.word);ok?chim
 function chEnd(){caption("Time’s up!",2500);const li=(a,m)=>a.map(w=>`<li>${m} ${esc(w)}</li>`).join("");
   openPanel(`<h2 id="pTitle">Time’s up! Score: ${ch.got.length}</h2><ul>${li(ch.got,"✓")}${li(ch.passed,"✗")}</ul><div class="row"><button id="chNext">Next team</button><button id="chMenu" class="alt">Change settings</button><button id="chDone" class="alt">Back to the fire</button></div>`);
   setDuck(true);$("#chNext").onclick=chRound;$("#chMenu").onclick=chSetup;$("#chDone").onclick=closePanel}
-$("#stkC").onclick=()=>openPanel(`<h2 id="pTitle">Drinks &amp; Food</h2><p>Tell it what’s in your kitchen, and it will tell your guests what to pick up on the way. Old recipes included: Smoking Bishop, wassail, shrubs, coquito, ponche navideño and more.</p><p class="note">Coming next: the drink finder opens here, Dec 13.</p>`);
+$("#stkC").onclick=drinksHome;
+
+/* ---------- drinks & food ---------- */
+const ING={red:"Red wine",port:"Port",white:"Sweet white wine or sherry",brandy:"Brandy",rum:"Rum",whisk:"Whiskey or bourbon",ale:"Ale or brown beer",cider:"Apple cider",orange:"Oranges",lemon:"Lemons",apple:"Apples",cran:"Cranberries",guava:"Guavas",raisin:"Raisins",almond:"Almonds",eggs:"Eggs",milk:"Milk",cream:"Heavy cream",butter:"Butter",coco:"Coconut milk & cream of coconut",cmilk:"Condensed & evaporated milk",oats:"Oats",sugar:"Sugar (white or brown)",honey:"Honey",cinn:"Cinnamon sticks",clove:"Whole cloves",nutmeg:"Nutmeg",ginger:"Ginger",card:"Cardamom",allsp:"Allspice",anise:"Star anise",vanilla:"Vanilla",hibis:"Dried hibiscus",vinegar:"Apple cider vinegar",fizz:"Sparkling water"};
+const GROUPS=[["Wine & spirits",["red","port","white","brandy","rum","whisk","ale"]],["Fruit & juice",["cider","orange","lemon","apple","cran","guava","raisin","almond"]],["Dairy & eggs",["eggs","milk","cream","butter","coco","cmilk","oats"]],["Sweet & spice",["sugar","honey","cinn","clove","nutmeg","ginger","card","allsp","anise","vanilla","hibis","vinegar","fizz"]]];
+const BOOZE=new Set(["red","port","white","brandy","rum","whisk","ale"]);
+// [name, origin, one-line story, serves, ingredients [[key,amount]], steps, alcohol-free version, snack]
+const DRINKS=[
+["Smoking Bishop","Victorian England","Scrooge promises Bob Cratchit “a Christmas bowl of smoking bishop” on the last page of A Christmas Carol.","8",[["orange","4, roasted"],["clove","20, stuck into the oranges"],["red","1 bottle"],["port","1 bottle"],["sugar","½ cup"],["cinn","2 sticks"]],"Stud the oranges with cloves and roast at 400°F for about 30 minutes. Halve them into a pot with the wine and sugar, cover and steep for a few hours (or overnight). Squeeze, strain, add the port, and heat gently. Never boil.","Swap the wine and port for red grape juice plus a splash of black tea.","Mince pies"],
+["Wassail","Medieval England","From the Old English toast “wæs hāl,” “be well.” Wassailers went door to door singing for a cup.","10",[["cider","½ gallon"],["ale","2 bottles (optional)"],["apple","4 small, roasted"],["orange","1, sliced"],["sugar","⅓ cup brown"],["cinn","3 sticks"],["clove","8"],["nutmeg","a grating"],["ginger","a few slices"]],"Roast the apples until soft. Warm everything else in a big pot for 20 minutes without boiling, then float the apples on top and ladle into mugs.","Leave out the ale. Cider-only wassail is just as traditional.","Sharp cheddar and oatcakes"],
+["Lamb’s Wool","Tudor England","Named for the fluffy roasted-apple foam that floats on top.","6",[["ale","4 bottles"],["apple","6, roasted until bursting"],["sugar","¼ cup"],["nutmeg","½ tsp"],["ginger","½ tsp ground"]],"Roast the apples until they split, then scoop out the pulp. Warm the ale with sugar and spices, whisk in the apple pulp until frothy, and serve hot.","Use non-alcoholic ale, or hot apple cider.","Gingerbread"],
+["Syllabub","1600s England","Half drink, half dessert: wine and sugar under a cloud of whipped cream.","6",[["cream","2 cups"],["white","½ cup"],["lemon","1, zest and juice"],["sugar","⅓ cup"],["nutmeg","a grating"]],"Stir the wine, lemon and sugar until the sugar dissolves. Add the cream and whip to soft peaks. Spoon into small glasses and chill.","Use white grape juice instead of wine.","Shortbread"],
+["Tom and Jerry","1800s America","A frothy hot batter drink that 19th-century American bars served all December.","8",[["eggs","6, separated"],["sugar","1 cup"],["allsp","¼ tsp"],["clove","pinch, ground"],["cinn","½ tsp ground"],["rum","1 cup"],["brandy","½ cup"],["milk","hot, to top"]],"Beat the yolks with sugar and spices; whip the whites stiff and fold together. Spoon batter into mugs, add rum and brandy, then top with hot milk and stir.","Skip the spirits and use all hot milk.","Sugar cookies"],
+["Eggnog","Colonial America","A descendant of British possets. George Washington’s household served a famously strong version.","8",[["eggs","6"],["sugar","¾ cup"],["milk","2 cups"],["cream","1 cup"],["nutmeg","freshly grated"],["whisk","1 cup bourbon (or rum or brandy)"]],"Whisk the eggs and sugar until pale. Stir in milk, cream and spirits. Chill well and grate nutmeg on top. For a cooked version, gently heat the eggs, sugar and milk to 160°F first.","Leave out the spirits, and use the cooked method.","Pecan pie bites"],
+["Glögg","Sweden","Scandinavian mulled wine, served with raisins and almonds dropped in the cup.","8",[["red","1 bottle"],["port","1 cup (or brandy)"],["sugar","½ cup"],["card","8 pods, cracked"],["clove","6"],["cinn","2 sticks"],["orange","peel of 1"],["ginger","a few slices"],["raisin","to serve"],["almond","to serve, blanched"]],"Heat everything except the raisins and almonds until steaming (don’t boil), then steep 30 minutes. Put a few raisins and almonds in each cup and ladle the glögg over.","Use blackcurrant or red grape juice.","Pepparkakor (thin ginger cookies)"],
+["Coquito","Puerto Rico","Puerto Rico’s coconut eggnog, made in big batches and given away in bottles.","10",[["coco","1 can each"],["cmilk","1 can each"],["rum","1 cup white rum"],["cinn","1 tsp ground"],["nutmeg","¼ tsp"],["vanilla","1 tsp"]],"Blend everything until smooth, then chill for a few hours. Shake before pouring. Garnish with a cinnamon stick.","Leave out the rum.","Mantecaditos (shortbread cookies)"],
+["Ponche Navideño","Mexico","The warm fruit punch of Las Posadas, the nine nights before Christmas.","12",[["guava","6, quartered"],["apple","2, chopped"],["raisin","½ cup (or prunes)"],["hibis","½ cup"],["sugar","¾ cup (piloncillo if you can find it)"],["cinn","3 sticks"],["orange","1, sliced"],["rum","a splash per cup (optional)"]],"Simmer water, sugar, cinnamon and hibiscus for 10 minutes and strain out the hibiscus. Add the fruit and simmer gently for another 30 minutes. Serve with fruit in every cup. A splash of rum or brandy is called a piquete.","It’s alcohol-free as written. The piquete is optional.","Buñuelos"],
+["Sorrel","Jamaica","Hibiscus, steeped with ginger and spice. Christmas in a glass across the Caribbean.","10",[["hibis","2 cups"],["ginger","a big knob, grated"],["clove","8"],["allsp","1 tsp"],["sugar","1 cup"],["orange","peel of 1"],["rum","optional, to taste"]],"Pour 2 quarts of boiling water over the hibiscus, ginger and spices. Steep overnight, strain, sweeten to taste and serve over ice.","It’s alcohol-free as written.","Black cake (or fruitcake)"],
+["Cranberry Shrub","Colonial America","Before refrigerators, vinegar kept fruit. The syrup is tart, bright and very old-fashioned.","8",[["cran","2 cups"],["sugar","1 cup"],["vinegar","1 cup"],["fizz","to top"],["whisk","optional, 1½ oz per glass"]],"Simmer the cranberries and sugar until they pop, add the vinegar, and cool. Strain. Mix 1 part syrup to 4 parts sparkling water over ice.","It’s alcohol-free as written.","Spiced nuts"],
+["Hot Buttered Rum","Colonial New England","A spiced butter batter melted into rum and hot water. Rich and very cozy.","8",[["butter","½ cup, soft"],["sugar","1 cup brown"],["cinn","1 tsp ground"],["nutmeg","½ tsp"],["clove","pinch, ground"],["rum","2 oz per mug"]],"Mash the butter, sugar and spices into a batter. Put a spoonful in each mug, add the rum, and top with boiling water. Stir until melted.","Use hot apple cider instead of rum and water.","Cornbread"],
+["Mulled Cider","Traditional","The easy crowd-pleaser. It makes the whole house smell like Christmas.","10",[["cider","1 gallon"],["cinn","4 sticks"],["clove","10"],["allsp","1 tsp whole"],["orange","1, sliced"],["anise","2 stars"],["whisk","optional, bourbon"]],"Simmer everything gently for 20 minutes and keep it warm on low. Let guests add bourbon to their own mug.","It’s alcohol-free as written.","Apple hand pies"],
+["Atholl Brose","Scotland","Oats, honey, cream and whisky, named for an earl in a 15th-century legend.","6",[["oats","1 cup"],["honey","¼ cup"],["cream","½ cup"],["whisk","1 cup Scotch"]],"Soak the oats in 1 cup of water for an hour, then press out the milky liquid and discard the oats. Stir in the honey, cream and whisky, and chill.","Use the oat liquid, honey and cream, topped with a little milk.","Oatcakes"]];
+let have=new Set(store.get("pantry",[])),noBooze=store.get("nobooze",false);
+function need(d){return d[4].filter(([k,a])=>!have.has(k)&&!(noBooze&&BOOZE.has(k))&&!/optional|to serve/i.test(a))}
+function drinksHome(){const chips=GROUPS.map(([g,ks])=>`<p class="grp">${g}</p><div class="chips">${ks.map(k=>`<button class="chip${have.has(k)?" on":""}" data-i="${k}" aria-pressed="${have.has(k)}">${ING[k]}</button>`).join("")}</div>`).join("");
+  openPanel(`<h2 id="pTitle">Drinks &amp; Food</h2><p>Tap what’s already in your kitchen. Each drink shows what to ask guests to pick up on the way.</p>${chips}<div class="row"><button id="nb" class="${noBooze?"":"alt"}" aria-pressed="${noBooze}">${noBooze?"✓ ":""}Alcohol-free versions</button></div><h2 style="margin-top:22px">Drinks you can make</h2><div id="dl"></div>`);
+  pb.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const k=b.dataset.i;have.has(k)?have.delete(k):have.add(k);store.set("pantry",[...have]);b.classList.toggle("on");b.setAttribute("aria-pressed",have.has(k));drinkList()});
+  $("#nb").onclick=()=>{noBooze=!noBooze;store.set("nobooze",noBooze);const y=$("#panel").scrollTop;drinksHome();$("#panel").scrollTop=y;$("#nb").focus({preventScroll:true})};drinkList()}
+function drinkList(){const rows=DRINKS.map((d,i)=>({d,i,n:need(d)})).sort((a,b)=>a.n.length-b.n.length);
+  $("#dl").innerHTML=rows.map(({d,i,n})=>`<button class="drk" data-d="${i}"><b>${esc(d[0])}</b><span>${esc(d[1])} · ${n.length?"Need: "+esc(n.map(([k])=>ING[k].toLowerCase()).join(", ")):"You have everything!"}</span></button>`).join("");
+  $("#dl").querySelectorAll(".drk").forEach(b=>b.onclick=()=>drinkCard(+b.dataset.d))}
+function drinkCard(i){const d=DRINKS[i],n=need(d),list=n.map(([k])=>ING[k]);
+  const msg=`We’re making ${d[0]}! Could you pick up: ${list.join(", ")}?`;
+  openPanel(`<h2 id="pTitle">${esc(d[0])}</h2><p class="note">${esc(d[1])} · Serves about ${esc(d[3])}</p><p>${esc(d[2])}</p>
+  <h3>Ingredients</h3><ul class="ing">${d[4].map(([k,a])=>{const ok=have.has(k)||/optional|to serve/i.test(a)||(noBooze&&BOOZE.has(k));return `<li class="${ok?"":"miss"}">${ok?"✓":"✗"} ${esc(ING[k])}: ${esc(a)}${noBooze&&BOOZE.has(k)?" (skip for alcohol-free)":""}</li>`}).join("")}</ul>
+  <h3>How to make it</h3><p>${esc(d[5])}</p><h3>Alcohol-free</h3><p>${esc(d[6])}</p><h3>Serve with</h3><p>${esc(d[7])}</p>
+  ${n.length?`<h3>Ask a guest to pick up</h3><p id="pick"></p><div class="row"><button id="cp">Copy this message</button></div>`:`<p><b>You have everything you need.</b></p>`}
+  <div class="row"><button id="bk" class="alt">◀ All drinks</button></div>`);
+  if(n.length){$("#pick").textContent=msg;$("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(msg);$("#cp").textContent="Copied! Paste it in a text"}catch(e){$("#cp").textContent="Couldn’t copy. Select the text above"}}}
+  $("#bk").onclick=drinksHome}
 
 /* ---------- story ---------- */
 const FLOW=["c1","c2","?","c3","?","c4a","?","c4b","swap","c4c","c5"];
