@@ -120,6 +120,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .row.col{flex-direction:column;align-items:flex-start}.row.ctr{justify-content:center}
 .row button:disabled{opacity:.45;cursor:default}
 .ch{text-align:center}.chW{font-family:"Pixelify Sans",sans-serif;font-weight:700;font-size:clamp(44px,7vw,96px)!important;line-height:1.05;margin:10px auto 18px!important;max-width:none!important;text-wrap:balance}
+.chW.mr{font-size:clamp(32px,4.4vw,60px)!important}
 .chT{font-size:44px!important;margin:6px 0 0!important}.chS{font-size:26px!important;opacity:.8}
 .chBar{height:14px;background:#d8c39a;border-radius:7px;overflow:hidden}.chBar i{display:block;height:100%;width:100%;background:#b3401a;transition:width 1s linear}
 .ch .row button{font-size:34px;min-height:64px;padding:8px 30px}
@@ -364,7 +365,66 @@ $("#env").onclick=()=>openPanel(`<h2 id="pTitle">${esc(GUEST?"Dear "+GUEST+",":"
   <p>One more thing. The shop closes early, but the last tour leaves from the oldest fire.</p>
   <p class="note">Placeholder message. Taylor’s card text goes here.</p>`);
 $("#stkG").onclick=gamesMenu;
-function gamesMenu(){openPanel(`<h2 id="pTitle">Games</h2><div class="row col"><button id="gCh">Charades</button><button class="alt" disabled>Name That Carol (coming soon)</button><button class="alt" disabled>Myth or Real? (coming soon)</button></div>`);$("#gCh").onclick=chSetup}
+function gamesMenu(){openPanel(`<h2 id="pTitle">Games</h2><div class="row col"><button id="gCh">Charades</button><button id="gNc">Name That Carol</button><button id="gMr">Myth or Real?</button></div>`);$("#gCh").onclick=chSetup;$("#gNc").onclick=ncStart;$("#gMr").onclick=mrStart}
+
+/* ---------- myth or real ---------- */
+const MR=[
+["Coca-Cola gave Santa his red suit.",0,"Santa wore red long before Coke’s 1931 ads. An 1821 New York picture book already dressed him in red."],
+["The “X” in Xmas was invented to take Christ out of Christmas.",0,"X is the Greek letter chi, the first letter of Christos. English writers used “X’temmas” as early as 1551."],
+["Christmas was once illegal in Massachusetts.",1,"From 1659 to 1681, celebrating it could cost you a five-shilling fine."],
+["England’s Parliament also banned Christmas.",1,"In 1647, along with Easter and Whitsun."],
+["In 1914, WWI soldiers stopped fighting for Christmas and met in no man’s land.",1,"British and German troops sang carols, swapped food and buttons, and buried their dead."],
+["Some of those soldiers played football (soccer) together.",1,"Soldiers’ letters home confirm games in a few places, though most of the truce was handshakes and trading."],
+["Candy canes are shaped like a J for Jesus.",0,"A popular story, but historians have found no evidence for it."],
+["Rudolph started out as a department-store giveaway.",1,"Montgomery Ward copywriter Robert L. May wrote him in 1939 for a free booklet."],
+["NORAD tracks Santa because of a wrong number in a Sears ad.",1,"In 1955, kids calling “Santa” reached Col. Harry Shoup’s air-defense hotline. He played along."],
+["The first song ever played in space was Jingle Bells.",1,"Gemini 6 astronauts played it on a smuggled harmonica and sleigh bells in December 1965."],
+["Astronauts read from Genesis while orbiting the Moon on Christmas Eve.",1,"Apollo 8, 1968. Roughly one in four people on Earth tuned in."],
+["Tinsel was originally made of real silver.",1,"It was invented in Nuremberg around 1610 from shredded silver, which tarnished in candlelight."],
+["Santa’s reindeer first appeared in ’Twas the Night Before Christmas (1823).",0,"An 1821 New York booklet beat it by two years, with a single reindeer."],
+["The first radio broadcast was a Christmas Eve concert in 1906.",0,"Probably a myth. There’s no evidence from the time; a test broadcast on December 21, 1906 is well documented."],
+["Scrooge ends A Christmas Carol offering Bob Cratchit a “smoking bishop.”",1,"It’s a hot, spiced port punch. Find it in Drinks & Food."],
+["The oldest surviving Christmas record is from 1898.",1,"The Edison Male Quartette’s Jingle Bells. An 1889 recording existed but is lost. You may have heard it by the cabin fire."],
+["A volcanic winter in 536 AD may be behind the Norse legend of the Fimbulwinter.",1,"Scientists link eruptions in 536 and 540 to one of the coldest decades in 2,000 years."]];
+let mr={q:[],i:0,score:0};
+function mrStart(){setDuck(true);mr.q=[...MR].sort(()=>Math.random()-.5).slice(0,10);mr.i=0;mr.score=0;mrAsk()}
+function mrAsk(){const [c]=mr.q[mr.i];
+  openPanel(`<div class="ch"><p class="note">Question ${mr.i+1} of ${mr.q.length} · Score ${mr.score}</p><p class="chW mr" id="mrC"></p><p class="chS">Myth… or real?</p><div class="row ctr"><button id="mrM" class="alt">◀ Myth</button><button id="mrR">Real ▶</button></div></div>`);
+  setDuck(true);$("#mrC").textContent=c;$("#mrM").onclick=()=>mrPick(0);$("#mrR").onclick=()=>mrPick(1);$("#mrR").focus();
+  panelKey=e=>{if(e.key==="ArrowLeft"){e.preventDefault();mrPick(0);return true}if(e.key==="ArrowRight"){e.preventDefault();mrPick(1);return true}return false}}
+function mrPick(g){const [c,a,why]=mr.q[mr.i],ok=g===a;if(ok){mr.score++;chime()}else thud();
+  openPanel(`<div class="ch"><p class="chW mr">${ok?"Correct!":"Nope!"} It’s ${a?"real":"a myth"}.</p><p id="mrWhy"></p><div class="row ctr"><button id="mrN">${mr.i+1<mr.q.length?"Next ▶":"See score ▶"}</button></div></div>`);
+  setDuck(true);$("#mrWhy").textContent=why;caption(a?"It’s real!":"It’s a myth!",2200);
+  const nx=()=>{mr.i++;mr.i<mr.q.length?mrAsk():mrEnd()};$("#mrN").onclick=nx;panelKey=e=>{if(e.key==="ArrowRight"){e.preventDefault();nx();return true}return false}}
+function mrEnd(){const s=mr.score,line=s>=9?"Certified Christmas historian.":s>=6?"Not bad at all.":"Jökul is disappointed.";
+  openPanel(`<h2 id="pTitle">${s} out of ${mr.q.length}</h2><p>${line}</p><div class="row"><button id="mrA">Play again</button><button id="mrB" class="alt">Back to the fire</button></div>`);setDuck(true);$("#mrA").onclick=mrStart;$("#mrB").onclick=closePanel}
+
+/* ---------- name that carol ---------- */
+const NC=[["Jingle Bells","1857","E4 1,E4 1,E4 2,E4 1,E4 1,E4 2,E4 1,G4 1,C4 1.5,D4 .5,E4 4"],
+["Silent Night","1818","G4 1.5,A4 .5,G4 1,E4 3,G4 1.5,A4 .5,G4 1,E4 3,D5 2,D5 1,B4 3"],
+["Deck the Halls","Welsh melody, 1500s","G4 1.5,F4 .5,E4 1,D4 1,C4 1,D4 1,E4 1,C4 1,D4 .5,E4 .5,F4 .5,D4 .5,E4 1.5,D4 .5,C4 1,B3 1,C4 2"],
+["Joy to the World","Words 1719, tune 1839","C5 1,B4 .75,A4 .25,G4 1.5,F4 .5,E4 1,D4 1,C4 2"],
+["O Tannenbaum","1824","D4 1,G4 .75,G4 .25,G4 1.5,A4 .5,B4 .75,B4 .25,B4 1.5,B4 .5,A4 .5,B4 .5,C5 1,F#4 1,A4 1,G4 2"],
+["God Rest Ye Merry, Gentlemen","1700s","E4 1,E4 1,B4 1,B4 1,A4 1,G4 1,F#4 1,E4 1,D4 1,E4 1,F#4 1,G4 1,A4 1,B4 3"],
+["Carol of the Bells","1914","Bb4 1,A4 .5,Bb4 .5,G4 1,Bb4 1,A4 .5,Bb4 .5,G4 1,Bb4 1,A4 .5,Bb4 .5,G4 1,D5 1,C5 .5,D5 .5,Bb4 1"],
+["We Wish You a Merry Christmas","Traditional English","D4 1,G4 1,G4 .5,A4 .5,G4 .5,F#4 .5,E4 1,E4 1,E4 1,A4 1,A4 .5,B4 .5,A4 .5,G4 .5,F#4 1,D4 1,D4 1,B4 1,B4 .5,C5 .5,B4 .5,A4 .5,G4 1,E4 1,D4 .5,D4 .5,E4 1,A4 1,F#4 1,G4 2"],
+["Hark! The Herald Angels Sing","Words 1739, tune 1840","D4 1,G4 1,G4 1.5,F#4 .5,G4 1,B4 1,B4 1,A4 1,D5 1,D5 1,D5 1.5,C5 .5,B4 1,A4 1,B4 2"],
+["O Come, All Ye Faithful","1740s","G4 1,G4 2,D4 1,G4 2,A4 2,D4 4,B4 2,A4 1,B4 1,C5 2,B4 2,A4 2,G4 2"],
+["The First Noel","Published 1823","E4 .5,D4 .5,C4 1.5,D4 .5,E4 .5,F4 .5,G4 2,A4 .5,B4 .5,C5 1,B4 1,A4 1,G4 2"],
+["Good King Wenceslas","1853","G4 1,G4 1,G4 1,A4 1,G4 1,G4 1,D4 2,E4 1,D4 1,E4 1,F#4 1,G4 2,G4 2"]];
+const STAGES=[2,4,8,99];let nc={q:[],i:0,st:0};
+function playNotes(str,count){if(!ac)return;const out=ac.createGain();out.connect(master);let t=ac.currentTime+.08;
+  parse(str).slice(0,count).forEach(([n,b])=>{const d=.42*b;if(n!=="-"){tone(out,hz(n),t,d,"triangle",.24,0,0);tone(out,hz(n)*2,t,d,"sine",.05,0,1)}t+=d})}
+function ncStart(){setDuck(true);nc.q=[...NC].sort(()=>Math.random()-.5);nc.i=0;ncAsk()}
+function ncAsk(){nc.st=0;const [,,m]=nc.q[nc.i];
+  openPanel(`<div class="ch"><p class="note">Carol ${nc.i+1} of ${nc.q.length}</p><p class="chW">Name that carol!</p><p class="chS" id="ncS">Listen…</p><div class="row ctr"><button id="ncP" class="alt">◀ Play again</button><button id="ncM">More notes ▶</button><button id="ncR" class="alt">Reveal</button></div></div>`);
+  setDuck(true);const play=()=>{const n=STAGES[nc.st];$("#ncS").textContent=n>20?"The whole phrase":n+" notes";playNotes(m,n)};
+  const more=()=>{if(nc.st<STAGES.length-1)nc.st++;play()};$("#ncP").onclick=play;$("#ncM").onclick=more;$("#ncR").onclick=ncReveal;$("#ncM").focus();
+  panelKey=e=>{if(e.key==="ArrowRight"){e.preventDefault();more();return true}if(e.key==="ArrowLeft"){e.preventDefault();play();return true}return false};setTimeout(play,400)}
+function ncReveal(){const [t,y,m]=nc.q[nc.i];playNotes(m,99);
+  openPanel(`<div class="ch"><p class="chW" id="ncT"></p><p class="chS" id="ncY"></p><div class="row ctr"><button id="ncN">${nc.i+1<nc.q.length?"Next carol ▶":"Finish"}</button><button id="ncB" class="alt">Back to the fire</button></div></div>`);
+  setDuck(true);$("#ncT").textContent=t;$("#ncY").textContent=y;caption("♪ "+t,2500);
+  const nx=()=>{nc.i++;nc.i<nc.q.length?ncAsk():gamesMenu()};$("#ncN").onclick=nx;$("#ncB").onclick=closePanel;panelKey=e=>{if(e.key==="ArrowRight"){e.preventDefault();nx();return true}return false}}
 
 /* ---------- charades ---------- */
 const WORDS={Easy:["Building a snowman","Wrapping a present","Ice skating","Snowball fight","Reindeer","Decorating the tree","Hot cocoa","Sledding","Snow angel","Candy cane","Caroling","Hanging a stocking","Elf","Santa stuck in the chimney","Gingerbread man","Shoveling snow","Eating too many cookies"],
