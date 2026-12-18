@@ -41,16 +41,32 @@ button{font:inherit;color:inherit;cursor:pointer}
 #sign span{display:block;background:#3a2a1c;border:2px solid #8a6a3a;color:#e9d2a0;font-size:clamp(9px,1.25vw,17px);text-align:center;padding:1px 2px;line-height:1.05}
 @keyframes glint{0%,86%,100%{filter:brightness(1)}90%{filter:brightness(1.8)}}
 #env svg{animation:glint 4s infinite}
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+#glow{position:absolute;display:none;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse at 50% 70%,rgba(255,150,40,.42),rgba(255,90,20,.12) 45%,transparent 72%);animation:fl1 1.7s infinite alternate,fl2 .23s infinite steps(2)}
+@keyframes fl1{0%{opacity:.55}40%{opacity:.9}70%{opacity:.65}100%{opacity:1}}@keyframes fl2{50%{filter:brightness(1.15)}}
+#env .note{display:none;transform:rotate(-8deg)}
+.imgmode #env svg:first-of-type{display:none}.imgmode #env .note{display:block}
+.imgmode #stkG svg,.imgmode #stkC svg{display:none}
+.imgmode #stkG,.imgmode #stkC{align-content:end;border-radius:8px}
+.imgmode #stkG:hover,.imgmode #stkC:hover,.imgmode #stkG:focus-visible,.imgmode #stkC:focus-visible{background:rgba(255,211,107,.12);box-shadow:0 0 0 3px rgba(255,211,107,.55)}
+.imgmode #stkG .lbl,.imgmode #stkC .lbl{transform:translateY(70%)}
+.imgmode #ytWin{border:0;box-shadow:none;background:#000;border-radius:0}
 #ytWin{position:absolute;left:1.5%;top:2%;width:max(356px,26%);background:#2a1a10;border:6px solid #6b4a2b;border-radius:4px;box-shadow:0 10px 30px #000a;z-index:2}
 #ytWin iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0}
 #ytWin p{margin:0;padding:2px 8px;font-size:16px;color:#e9d2a0;text-align:center}
 </style>
 <div id="wrap"><div id="stage">
   <canvas id="scene" width="320" height="180" aria-hidden="true"></canvas>
+  <img id="bg" alt="" aria-hidden="true">
   <video id="loop" muted loop playsinline aria-hidden="true"></video>
+  <div id="glow" aria-hidden="true"></div>
   <button class="hot" id="env" data-nav="1" aria-label="Open the Christmas card">
     <svg viewBox="0 0 16 11"><rect x="0" y="0" width="16" height="11" fill="#f3e3c3"/><path d="M0 0h16v1H0zM1 1h2v1H1zM13 1h2v1h-2zM3 2h2v1H3zM11 2h2v1h-2zM5 3h2v1H5zM9 3h2v1H9zM7 4h2v1H7z" fill="#b89b6c"/><rect x="7" y="5" width="2" height="2" fill="#b3261e"/><rect x="0" y="10" width="16" height="1" fill="#b89b6c"/></svg>
-    <span class="lbl">Card</span></button>
+    <svg class="note" viewBox="0 0 20 14"><rect x="2" y="3" width="17" height="10" fill="#7a5a34"/><rect x="1" y="2" width="17" height="10" fill="#f3e3c3"/><rect x="17" y="2" width="1" height="10" fill="#dcc79c"/><rect x="1" y="11" width="17" height="1" fill="#c9b48a"/>
+      <path d="M2 3h2v1H2zM4 4h2v1H4zM6 5h2v1H6zM8 6h1v1H8zM15 3h2v1h-2zM13 4h2v1h-2zM11 5h2v1h-2zM10 6h1v1h-1z" fill="#c9b48a"/>
+      <rect x="8" y="6" width="3" height="3" fill="#b3261e"/><rect x="9" y="5" width="1" height="5" fill="#b3261e"/><rect x="7" y="7" width="5" height="1" fill="#b3261e"/><rect x="8" y="6" width="1" height="1" fill="#e0503a"/>
+      <rect x="0" y="0" width="3" height="2" fill="#1f6a34"/><rect x="3" y="1" width="3" height="2" fill="#2a8a44"/><rect x="1" y="2" width="2" height="1" fill="#1f6a34"/><rect x="3" y="0" width="1" height="1" fill="#d0201a"/><rect x="2" y="1" width="1" height="1" fill="#e8302a"/></svg>
+    <span class="lbl" id="envLbl">Card</span></button>
   <button class="hot" id="stkG" data-nav="2" aria-label="Games">
     <svg viewBox="0 0 10 14"><rect x="1" y="0" width="7" height="3" fill="#f5f0e6"/><rect x="2" y="3" width="5" height="7" fill="#c0392b"/><rect x="2" y="10" width="7" height="3" fill="#c0392b"/><rect x="3" y="5" width="3" height="3" fill="#f5f0e6"/><rect x="4" y="6" width="1" height="1" fill="#2a1a10"/><rect x="2" y="13" width="6" height="1" fill="#8e2a20"/></svg>
     <span class="lbl">Games</span></button>
@@ -73,6 +89,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #now small{font-size:20px;opacity:.85}
 #cap{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);max-width:min(92vw,1100px);background:rgba(0,0,0,.78);padding:6px 18px;border-radius:6px;font-size:clamp(26px,3vw,40px);text-align:center;z-index:6;opacity:0;transition:opacity .4s;pointer-events:none}
 #cap.on{opacity:1}
+#bar{transition:opacity .5s,transform .5s}body.calm #bar{opacity:0;transform:translateY(100%);pointer-events:none}body.calm #cap{bottom:28px}
 @media(max-width:600px){#bar button{font-size:20px;padding:4px 10px}#now{min-width:100%;order:-1}#cap{bottom:150px}}
 </style>
 <nav id="bar" aria-label="Fireplace controls">
@@ -147,7 +164,7 @@ const LEAVE=["Strauss looked at the door, then at the egg in his palm, then back
 
 /* ---------- fireplaces ---------- */
 const H=[
-{n:"Cottage Classic",s:"O Holy Night",wall:["#5b4a3e","#4c3d33"],pat:"stone",frame:["#8c7b6b","#6e5f52"],mantel:"#5a3a22",floor:"#3a2b22",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["window:snow","stockings"],
+{n:"Cottage Classic",s:"O Holy Night",img:"art/01-cottage.webp",hud:{yt:[1.4,7.6,21],g:[27.8,17.2,11.3,24.5],d:[60.8,17.2,6.2,22.7],note:[27,79,7.5],vw:[27,69.5,4.5],glow:[38.5,39,22.7,30.6]},wall:["#5b4a3e","#4c3d33"],pat:"stone",frame:["#8c7b6b","#6e5f52"],mantel:"#5a3a22",floor:"#3a2b22",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["window:snow","stockings"],
  m:{bpm:84,w:"triangle",oct:0,g:.22,bass:"C2",dr:"",n:"E4 1.5,E4 .5,E4 1,G4 3,G4 1,A4 1,A4 1,F4 1,A4 1,C5 3,G4 3,E4 1.5,D4 .5,C4 1,E4 1.5,F4 .5,E4 1,C4 1,G3 3,- 2"}},
 {n:"Neon Cyberpunk",s:"Carol of the Bells",wall:["#160c2a","#1f1038"],pat:"panel",frame:["#2b2b44","#1b1b2e"],mantel:"#2b2b44",floor:"#0e0a1a",fire:["#3a0a5a","#c21fe0","#3de0ff","#e6fdff"],dec:["window:rain","neon"],
  m:{bpm:150,w:"sawtooth",oct:0,g:.12,bass:"G2",dr:"synth",echo:1,n:"Bb4 1,A4 .5,Bb4 .5,G4 1,Bb4 1,A4 .5,Bb4 .5,G4 1,Bb4 1,A4 .5,Bb4 .5,G4 1,Bb4 1,A4 .5,Bb4 .5,G4 1,D5 1,C5 .5,D5 .5,Bb4 1,D5 1,C5 .5,D5 .5,Bb4 1"}},
@@ -344,7 +361,7 @@ function stepFire(){const top=37*Math.min(1,heat)-1|0;for(let x=0;x<FW;x++)fire[
   for(let y=1;y<FH;y++)for(let x=0;x<FW;x++){const i=y*FW+x,v=fire[i],r=Math.random()*3|0,d=i-r+1-FW;if(d>=0)fire[d]=Math.max(0,v-(r>>0&1)-(Math.random()<.45?1:0))}
   const p=fimg.data;for(let i=0;i<fire.length;i++){const c=pal[fire[i]],o=i*4;p[o]=c[0];p[o+1]=c[1];p[o+2]=c[2];p[o+3]=fire[i]<2?0:255}fx.putImageData(fimg,0,0)}
 let staticT=0;
-function draw(now){if(!document.hidden){
+function draw(now){if(!document.hidden&&!H[cur].img){
   if(heat<1&&lit)heat=Math.min(1,heat+.012);
   stepFire();cx.drawImage(bg,0,0);
   if(H[cur].open)cx.drawImage(fc,0,0,FW,FH,FX,FY-6,FW,FH);else cx.drawImage(fc,FX,FY);
@@ -361,10 +378,16 @@ function drawGhost(t){const a=t<1?t:t>6?7-t:1,x=FX+FW/2,y=t<2?FY+10-t*22:FY-34;c
 
 /* ---------- hearth switching ---------- */
 const vid=$("#loop");
-function setHearth(i,quiet){cur=(i+H.length)%H.length;store.set("hearth",cur);const h=H[cur];drawBg();
+const HOTS=["#env","#stkG","#stkC","#vw","#ytWin","#glow"];
+function place(sel,r){const e=$(sel);e.style.left=r[0]+"%";e.style.top=r[1]+"%";e.style.width=r[2]+"%";e.style.height=r[3]!=null?r[3]+"%":""}
+function layout(h){const st=$("#stage"),bg=$("#bg");HOTS.forEach(s=>{const e=$(s);["left","top","width","height"].forEach(k=>e.style[k]="")});
+  if(h.img){st.classList.add("imgmode");bg.src=h.img;bg.style.display="block";const u=h.hud;
+    place("#ytWin",u.yt);place("#stkG",u.g);place("#stkC",u.d);place("#env",u.note);place("#vw",u.vw);place("#glow",u.glow);$("#glow").style.display="block";$("#envLbl").textContent="Your card"}
+  else{st.classList.remove("imgmode");bg.style.display="none";bg.removeAttribute("src");$("#glow").style.display="none";$("#envLbl").textContent="Card"}}
+function setHearth(i,quiet){cur=(i+H.length)%H.length;store.set("hearth",cur);const h=H[cur];drawBg();layout(h);
   $("#nowName").textContent=h.n;$("#nowSong").textContent="♪ "+h.s;
   $("#sign").style.display=h.viking?"block":"none";ghost=null;ghostNext=performance.now()+(TEST?3000:12000);
-  const src="loops/"+String(cur+1).padStart(2,"0")+".mp4";vid.style.display="none";vid.onloadeddata=()=>{vid.style.display="block";vid.play().catch(()=>{})};vid.onerror=()=>{vid.style.display="none"};vid.src=src;
+  const src="loops/"+String(cur+1).padStart(2,"0")+".mp4";vid.style.display="none";vid.onloadeddata=()=>{vid.style.display="block";$("#glow").style.display="none";vid.play().catch(()=>{})};vid.onerror=()=>{vid.style.display="none"};vid.src=src;
   if(!quiet){staticT=performance.now()+300;tapeStop()}
   if(lit)startMusic()}
 $("#prev").onclick=()=>setHearth(cur-1);$("#next").onclick=()=>setHearth(cur+1);
@@ -565,6 +588,10 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="m"||e.key==="M")setMute(!muted);
   else if(e.key==="c"||e.key==="C")$("#ccBtn").click();
 });
+
+/* ---------- controls tuck away so the scene shows ---------- */
+let calmT=null;function wake(){document.body.classList.remove("calm");clearTimeout(calmT);calmT=setTimeout(()=>{if(lit&&!veil.classList.contains("on")&&!document.querySelector("#bar:hover"))document.body.classList.add("calm")},6000)}
+["mousemove","pointerdown","keydown","touchstart"].forEach(t=>document.addEventListener(t,wake,{passive:true}));
 
 /* ---------- start ---------- */
 setCC(ccOn);setMute(muted);setHearth(cur,true);heat=0;requestAnimationFrame(draw);
