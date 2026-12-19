@@ -166,7 +166,9 @@ const LEAVE=["Strauss looked at the door, then at the egg in his palm, then back
 
 /* ---------- fireplaces ---------- */
 const H=[
-{n:"Cottage Classic",s:"O Holy Night",img:"art/01-cottage.webp",hud:{yt:[1.4,7.6,21],g:[27.8,17.2,11.3,24.5],d:[60.8,17.2,6.2,22.7],note:[27,79,7.5],vw:[27,69.5,4.5],glow:[38.5,39,22.7,30.6]},cat:{src:"loops/01-cat.mp4",r:[48.07,69.853,37.64,30.147]},wall:["#5b4a3e","#4c3d33"],pat:"stone",frame:["#8c7b6b","#6e5f52"],mantel:"#5a3a22",floor:"#3a2b22",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["window:snow","stockings"],
+{n:"Christmas Shop",s:"We Wish You a Merry Christmas",sign:1,wall:["#5a1f22","#4a181b"],pat:"paper",frame:["#c9a24a","#9a7a30"],mantel:"#3a2416",floor:"#2e1d14",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["window:snow","garland","toys","candles"],
+ m:{bpm:104,w:"triangle",oct:0,g:.2,bass:"G2",dr:"",box:1,n:"D4 1,G4 1,G4 .5,A4 .5,G4 .5,F#4 .5,E4 1,E4 1,E4 1,A4 1,A4 .5,B4 .5,A4 .5,G4 .5,F#4 1,D4 1,D4 1,B4 1,B4 .5,C5 .5,B4 .5,A4 .5,G4 1,E4 1,D4 .5,D4 .5,E4 1,A4 1,F#4 1,G4 3"}},
+{n:"Cottage Classic",s:"O Holy Night",img:"art/01-cottage.webp",loop:"loops/01.mp4",hud:{yt:[1.4,7.6,21],g:[27.8,17.2,11.3,24.5],d:[60.8,17.2,6.2,22.7],note:[27,79,7.5],vw:[27,69.5,4.5],glow:[38.5,39,22.7,30.6]},cat:{src:"loops/01-cat.mp4",r:[48.07,69.853,37.64,30.147]},wall:["#5b4a3e","#4c3d33"],pat:"stone",frame:["#8c7b6b","#6e5f52"],mantel:"#5a3a22",floor:"#3a2b22",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["window:snow","stockings"],
  m:{bpm:84,w:"triangle",oct:0,g:.22,bass:"C2",dr:"",n:"E4 1.5,E4 .5,E4 1,G4 3,G4 1,A4 1,A4 1,F4 1,A4 1,C5 3,G4 3,E4 1.5,D4 .5,C4 1,E4 1.5,F4 .5,E4 1,C4 1,G3 3,- 2"}},
 {n:"Neon Cyberpunk",s:"Carol of the Bells",wall:["#160c2a","#1f1038"],pat:"panel",frame:["#2b2b44","#1b1b2e"],mantel:"#2b2b44",floor:"#0e0a1a",fire:["#3a0a5a","#c21fe0","#3de0ff","#e6fdff"],dec:["window:rain","neon"],
  m:{bpm:150,w:"sawtooth",oct:0,g:.12,bass:"G2",dr:"synth",echo:1,n:"Bb4 1,A4 .5,Bb4 .5,G4 1,Bb4 1,A4 .5,Bb4 .5,G4 1,Bb4 1,A4 .5,Bb4 .5,G4 1,Bb4 1,A4 .5,Bb4 .5,G4 1,D5 1,C5 .5,D5 .5,Bb4 1,D5 1,C5 .5,D5 .5,Bb4 1"}},
@@ -180,8 +182,6 @@ const H=[
  m:{bpm:190,w:"square",oct:0,g:.1,bass:"C2",dr:"rock",n:"E4 1,E4 1,E4 2,E4 1,E4 1,E4 2,E4 1,G4 1,C4 1.5,D4 .5,E4 4,F4 1,F4 1,F4 1.5,F4 .5,F4 1,E4 1,E4 1,E4 .5,E4 .5,E4 1,D4 1,D4 1,E4 1,D4 2,G4 2"}},
 {n:"Americana Cabin",s:"Go Tell It on the Mountain",wall:["#6a4024","#5a361e"],pat:"log",frame:["#7a6a5a","#5e5044"],mantel:"#4a2e18",floor:"#33221a",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["window:snow","quilt"],
  m:{bpm:112,w:"triangle",oct:0,g:.24,bass:"C2",dr:"brush",n:"E4 1,E4 1,D4 1,C4 1,A3 2,G3 2,C4 1,D4 1,E4 1,E4 1,D4 1,C4 1,D4 3,- 1,E4 1,E4 1,D4 1,C4 1,A3 2,G3 2,C4 1,D4 1,E4 1,D4 1,C4 4"}},
-{n:"Viking Longhouse",s:"Midwinter drone",viking:1,wall:["#2a2018","#211912"],pat:"plank",frame:["#4a4038","#332c26"],mantel:"#3a2a1c",floor:"#1a140f",fire:["#4a1205","#b8400f","#f08a30","#ffd890"],dec:["shields","frost"],
- m:{bpm:48,w:"sawtooth",oct:-1,g:.07,bass:"D1",dr:"frame",det:14,n:"- 4,D3 3,A3 1,C4 4,A3 4,- 4,D3 2,F3 2,E3 4,D3 4"}},
 {n:"1985 Den",s:"Deck the Halls",wall:["#6a4a2a","#5a3e22"],pat:"panel",frame:["#9a8a6a","#7a6c52"],mantel:"#5a3e22",floor:"#5a3a3a",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["tv"],
  m:{bpm:132,w:"square",oct:0,g:.1,bass:"C2",dr:"chip",n:"G4 1.5,F4 .5,E4 1,D4 1,C4 1,D4 1,E4 1,C4 1,D4 .5,E4 .5,F4 .5,D4 .5,E4 1.5,D4 .5,C4 1,B3 1,C4 2"}},
 {n:"Andersen Garret",s:"In Dulci Jubilo",wall:["#3a3448","#2e2a3a"],pat:"plank",frame:["#2a2a2a","#1a1a1a"],mantel:"#3a3030",floor:"#241e2a",fire:["#5a1a05","#c04a12","#f09a3c","#ffe9a6"],dec:["window:roofs","matches"],small:1,
@@ -197,30 +197,33 @@ const H=[
 {n:"Tropical Christmas",s:"Joy to the World",wall:["#2a6a8a","#f0d8a0"],pat:"beach",frame:["#c8a878","#a88a5e"],mantel:"#a88a5e",floor:"#e8c890",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["palm"],open:1,
  m:{bpm:116,w:"triangle",oct:0,g:.22,bass:"C2",dr:"calypso",n:"C5 1.5,B4 .5,A4 1,G4 1.5,F4 .5,E4 1,D4 1,C4 3,G4 1,A4 3,A4 1,B4 3,B4 1,C5 3"}},
 {n:"Enchanted Glade",s:"What Child Is This (Greensleeves)",wall:["#1e3a2e","#173026"],pat:"stone",frame:["#6a7a6a","#4e5c4e"],mantel:"#3a4a2a",floor:"#14201a",fire:["#0a3a4a","#2a9ab0","#9af0e0","#f0fff8"],dec:["window:aurora","mushrooms"],
- m:{bpm:84,w:"triangle",oct:0,g:.22,bass:"A2",dr:"",echo:1,n:"A4 1,C5 2,D5 1,E5 1.5,F5 .5,E5 1,D5 2,B4 1,G4 1.5,A4 .5,B4 1,C5 2,A4 1,A4 1.5,G#4 .5,A4 1,B4 2,G#4 1,E4 2"}}
+ m:{bpm:84,w:"triangle",oct:0,g:.22,bass:"A2",dr:"",echo:1,n:"A4 1,C5 2,D5 1,E5 1.5,F5 .5,E5 1,D5 2,B4 1,G4 1.5,A4 .5,B4 1,C5 2,A4 1,A4 1.5,G#4 .5,A4 1,B4 2,G#4 1,E4 2"}},
+{n:"The Yule Room",s:"Midwinter drone",viking:1,wall:["#2a2018","#211912"],pat:"plank",frame:["#4a4038","#332c26"],mantel:"#3a2a1c",floor:"#1a140f",fire:["#4a1205","#b8400f","#f08a30","#ffd890"],dec:["shields","frost"],
+ m:{bpm:48,w:"sawtooth",oct:-1,g:.07,bass:"D1",dr:"frame",det:14,n:"- 4,D3 3,A3 1,C4 4,A3 4,- 4,D3 2,F3 2,E3 4,D3 4"}}
 ];
 
 /* ---------- music: opening MP3s per fireplace, then YouTube ----------
    Order matches H. Files live in audio/NAME.mp3. Empty list = built-in synth.
    YT: paste a YouTube video or live-stream link for each fireplace (or leave ""). */
-const MUSIC=[["caruso-o-holy-night-1916","piano-medley-1"],["hip-hop-beat","chill-hop-loop"],["choir"],["dark-christmas"],["patten-night-before-christmas-1914","piano-medley-3"],["remix-2"],["edison-jingle-bells-1898","remix-3"],[],["chill-hop","chill-hop-short-1","chill-hop-short-2"],["sacrament"],["remix-7"],["milky-way"],["cinematic","remix-8"],["remix-6"],["remix-7"],[]];
+const MUSIC=[["piano-medley-1"],["caruso-o-holy-night-1916","piano-medley-1"],["hip-hop-beat","chill-hop-loop"],["choir"],["dark-christmas"],["patten-night-before-christmas-1914","piano-medley-3"],["remix-2"],["edison-jingle-bells-1898","remix-3"],["chill-hop","chill-hop-short-1","chill-hop-short-2"],["sacrament"],["remix-7"],["milky-way"],["cinematic","remix-8"],["remix-6"],["remix-7"],[],[]];
 const YT=[
- ["https://youtu.be/y_ho_Hv2WFs","https://youtu.be/8cLc3W8aYrk"],   // Cottage: Nemo 1940s snowy night, then Nemo live
- "https://youtu.be/ATeZNnNpG6w",                                   // Neon: synthwave Christmas
- "https://youtu.be/K111SQciUsY",                                   // Gregorian: Advent chants
- ["https://youtu.be/s42CnuY3kr0?t=3645","https://youtu.be/QRkJ4x1ya9w"], // Dark Yule: Krampus Night (from 1:00:45), then Celtic Yule
- "https://youtu.be/KeFXlyrFqeA",                                   // Dickens: Victorian ambience
- ["https://youtu.be/gGrwX50jX9Q","https://youtu.be/6VnpOabdR1c","https://youtu.be/uiJZvvaRzHc"], // Punk: Punk-O-Matic 2, Punk Goes Christmas, then the old mix
- "https://youtu.be/YIPHTYVJp7o",                                   // Americana: bluegrass
- "",                                                               // Viking: keep the drone
- "https://youtu.be/N5wtgibX6kk",                                   // 1985 Den: vaporwave (plays on the CRT)
- "https://youtu.be/bhPqVyzWb14",                                   // Andersen Garret: Nemo 1950s
- "https://youtu.be/RySOIoSDh5g",                                   // Posada: villancicos
+ "",  // Christmas Shop: TODO music-box / antique shop ambience
+ ["https://youtu.be/y_ho_Hv2WFs","https://youtu.be/8cLc3W8aYrk"],  // Cottage: Nemo 1940s snowy night, then Nemo live
+ "https://youtu.be/ATeZNnNpG6w",  // Neon: synthwave Christmas
+ "https://youtu.be/K111SQciUsY",  // Gregorian: Advent chants
+ ["https://youtu.be/s42CnuY3kr0?t=3645","https://youtu.be/QRkJ4x1ya9w"],  // Dark Yule: Krampus Night (from 1:00:45), then Celtic Yule
+ "https://youtu.be/KeFXlyrFqeA",  // Dickens: Victorian ambience
+ ["https://youtu.be/gGrwX50jX9Q","https://youtu.be/6VnpOabdR1c","https://youtu.be/uiJZvvaRzHc"],  // Punk: Punk-O-Matic 2, Punk Goes Christmas, then the old mix
+ "https://youtu.be/YIPHTYVJp7o",  // Americana: bluegrass
+ "https://youtu.be/N5wtgibX6kk",  // 1985 Den: vaporwave (plays on the CRT)
+ "https://youtu.be/bhPqVyzWb14",  // Andersen Garret: Nemo 1950s
+ "https://youtu.be/RySOIoSDh5g",  // Posada: villancicos
  ["https://youtu.be/ToHhQUhdyBY","https://youtu.be/l71OJY6_rz8"],  // Apollo 8: NASA Christmas Eve broadcast, then sci-fi ambient
- "https://youtu.be/vedbQiFdIKk",                                   // Alpine: ski lodge slow jazz
+ "https://youtu.be/vedbQiFdIKk",  // Alpine: ski lodge slow jazz
  ["https://youtu.be/YJZpJaykEpc","https://youtu.be/ya4DasxL47g"],  // Nutcracker: English National Ballet (PBS), then NYC Ballet
- "https://youtu.be/81q23n3aDMk",                                   // Tropical: steel pan & calypso
- "https://youtu.be/_29yM0ktH0g"];                                  // Enchanted Glade: Ethereal Yule (goes straight to the window)
+ "https://youtu.be/81q23n3aDMk",  // Tropical: steel pan & calypso
+ "https://youtu.be/_29yM0ktH0g",  // Enchanted Glade: Ethereal Yule (goes straight to the window)
+ ""];  // The Yule Room: keep the drone
 const LABEL={"caruso-o-holy-night-1916":"Enrico Caruso, O Holy Night (1916)","patten-night-before-christmas-1914":"Cora Mel Patten, The Night Before Christmas (1914)","edison-jingle-bells-1898":"Edison Male Quartette, Jingle Bells (1898)","piano-medley-1":"Christmas piano medley","piano-medley-3":"Christmas piano medley","remix-2":"Christmas remix","remix-3":"Christmas remix","remix-6":"Christmas remix","remix-7":"Christmas remix","remix-8":"Christmas remix","choir":"Christmas choir","dark-christmas":"Dark Christmas","sacrament":"The Sacrament of Christmas Night","milky-way":"Through the Milky Way","cinematic":"Christmas Cinematic","hip-hop-beat":"Christmas hip-hop beat","chill-hop":"Xmas chill hop","chill-hop-loop":"Xmas chill hop","chill-hop-short-1":"Xmas chill hop","chill-hop-short-2":"Xmas chill hop"};
 const ytList=i=>[].concat(YT[i]||[]).map(u=>({id:ytId(u),start:+((String(u).match(/[?&]t=(\d+)/)||[])[1]||0)})).filter(v=>v.id);
 const ytId=u=>{const m=String(u||"").match(/(?:v=|youtu\.be\/|embed\/|live\/|shorts\/)([\w-]{11})/)||String(u||"").match(/^([\w-]{11})$/);return m?m[1]:""};
@@ -388,8 +391,8 @@ function layout(h){const st=$("#stage"),bg=$("#bg");HOTS.forEach(s=>{const e=$(s
   else{st.classList.remove("imgmode");bg.style.display="none";bg.removeAttribute("src");$("#glow").style.display="none";$("#envLbl").textContent="Card"}}
 function setHearth(i,quiet){cur=(i+H.length)%H.length;store.set("hearth",cur);const h=H[cur];drawBg();layout(h);
   $("#nowName").textContent=h.n;$("#nowSong").textContent="♪ "+h.s;
-  $("#sign").style.display=h.viking?"block":"none";ghost=null;ghostNext=performance.now()+(TEST?3000:12000);
-  const src="loops/"+String(cur+1).padStart(2,"0")+".mp4";vid.style.display="none";vid.onloadeddata=()=>{vid.style.display="block";$("#glow").style.display="none";vid.play().catch(()=>{});catArm()};vid.onerror=()=>{vid.style.display="none"};vid.src=src;catSetup(h);
+  $("#sign").style.display=h.sign?"block":"none";ghost=null;ghostNext=performance.now()+(TEST?3000:12000);
+  const src=h.loop||"";vid.style.display="none";vid.onloadeddata=()=>{vid.style.display="block";$("#glow").style.display="none";vid.play().catch(()=>{});catArm()};vid.onerror=()=>{vid.style.display="none"};if(src)vid.src=src;else{vid.pause();vid.removeAttribute("src")}catSetup(h);
   if(!quiet){staticT=performance.now()+300;tapeStop()}
   if(lit)startMusic()}
 /* occasional cat stretch: a short clip that plays now and then over the sleeping cat */
