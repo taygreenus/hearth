@@ -39,6 +39,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #stkC{left:63.5%;top:36%;width:8.5%}
 #vw{left:31%;top:23%;width:7%;display:none}
 #sign{position:absolute;left:59%;top:27.6%;width:10%;display:none;pointer-events:none}
+#sign.plaque span{background:#4a2c18;border:0;color:#f3d9a4;height:100%;display:grid;place-content:center;font-family:"Pixelify Sans",monospace;font-weight:700;line-height:1.1;text-shadow:1px 1px 0 #1c0f06}
 #sign span{display:block;background:#3a2a1c;border:2px solid #8a6a3a;color:#e9d2a0;font-size:clamp(9px,1.25vw,17px);text-align:center;padding:1px 2px;line-height:1.05}
 @keyframes glint{0%,86%,100%{filter:brightness(1)}90%{filter:brightness(1.8)}}
 #env svg{animation:glint 4s infinite}
@@ -172,7 +173,7 @@ const LEAVE=["Strauss looked at the door, then at the egg in his palm, then back
 const H=[
 {n:"Cottage Classic",s:"O Holy Night",img:"art/01-cottage.webp",loop:"loops/01.mp4",hud:{yt:[1.4,7.6,21],g:[27.8,17.2,11.3,24.5],d:[60.8,17.2,6.2,22.7],note:[27,79,7.5],glow:[38.5,39,22.7,30.6]},cat:{src:"loops/01-cat.mp4",r:[48.07,69.853,37.64,30.147]},wall:["#5b4a3e","#4c3d33"],pat:"stone",frame:["#8c7b6b","#6e5f52"],mantel:"#5a3a22",floor:"#3a2b22",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["window:snow","stockings"],
  m:{bpm:84,w:"triangle",oct:0,g:.22,bass:"C2",dr:"",n:"E4 1.5,E4 .5,E4 1,G4 3,G4 1,A4 1,A4 1,F4 1,A4 1,C5 3,G4 3,E4 1.5,D4 .5,C4 1,E4 1.5,F4 .5,E4 1,C4 1,G3 3,- 2"}},
-{n:"Christmas Shop",s:"We Wish You a Merry Christmas",sign:1,ghost:1,vwHere:1,img:"art/02-shop.webp",imgDone:"art/02-shop-vw.webp",hud:{yt:[69.6,20.5,26.2],g:[25.9,57.4,5.6,29.6],d:[81.6,80.8,4.6,9.4],note:[40.6,84.5,5],vw:[30.4,80.6,8,9.8],glow:[42.9,60,13,19.6],ghost:[49.6,57.5,5]},wall:["#5a1f22","#4a181b"],pat:"paper",frame:["#c9a24a","#9a7a30"],mantel:"#3a2416",floor:"#2e1d14",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["window:snow","garland","toys","candles"],
+{n:"Christmas Shop",s:"We Wish You a Merry Christmas",sign:1,ghost:1,vwHere:1,img:"art/02-shop.webp",hud:{yt:[72,19.5,27],g:[26.3,57.6,5,22],d:[11.6,49.5,7.8,19],note:[67.5,88.5,5.5],vw:[35,83.5,4.4],glow:[41.2,56.4,16.5,28],ghost:[49.5,57.5,4.5],sign:[45.4,43,9.2,6]},wall:["#5a1f22","#4a181b"],pat:"paper",frame:["#c9a24a","#9a7a30"],mantel:"#3a2416",floor:"#2e1d14",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["window:snow","garland","toys","candles"],
  m:{bpm:104,w:"triangle",oct:0,g:.2,bass:"G2",dr:"",box:1,n:"D4 1,G4 1,G4 .5,A4 .5,G4 .5,F#4 .5,E4 1,E4 1,E4 1,A4 1,A4 .5,B4 .5,A4 .5,G4 .5,F#4 1,D4 1,D4 1,B4 1,B4 .5,C5 .5,B4 .5,A4 .5,G4 1,E4 1,D4 .5,D4 .5,E4 1,A4 1,F#4 1,G4 3"}},
 {n:"Neon Cyberpunk",s:"Carol of the Bells",wall:["#160c2a","#1f1038"],pat:"panel",frame:["#2b2b44","#1b1b2e"],mantel:"#2b2b44",floor:"#0e0a1a",fire:["#3a0a5a","#c21fe0","#3de0ff","#e6fdff"],dec:["window:rain","neon"],
  m:{bpm:150,w:"sawtooth",oct:0,g:.12,bass:"G2",dr:"synth",echo:1,n:"Bb4 1,A4 .5,Bb4 .5,G4 1,Bb4 1,A4 .5,Bb4 .5,G4 1,Bb4 1,A4 .5,Bb4 .5,G4 1,Bb4 1,A4 .5,Bb4 .5,G4 1,D5 1,C5 .5,D5 .5,Bb4 1,D5 1,C5 .5,D5 .5,Bb4 1"}},
@@ -400,7 +401,7 @@ function layout(h){const st=$("#stage"),bg=$("#bg");HOTS.forEach(s=>{const e=$(s
   else{st.classList.remove("imgmode");bg.style.display="none";bg.removeAttribute("src");$("#glow").style.display="none";$("#envLbl").textContent="Card"}}
 function setHearth(i,quiet){cur=(i+H.length)%H.length;store.set("hearth",cur);const h=H[cur];drawBg();layout(h);
   $("#nowName").textContent=h.n;$("#nowSong").textContent="♪ "+h.s;
-  $("#sign").style.display=h.sign&&!h.img?"block":"none";ghost=null;$("#ghostO").classList.remove("on");updVW();ghostNext=performance.now()+(TEST?3000:12000);
+  {const sg=$("#sign"),u=h.img&&h.hud;sg.style.display=h.sign&&(!h.img||u.sign)?"block":"none";if(u&&u.sign){place("#sign",u.sign);sg.classList.add("plaque");sg.querySelector("span").style.fontSize=($("#stage").clientWidth*.0125)+"px"}else{sg.classList.remove("plaque");["left","top","width","height"].forEach(k=>sg.style[k]="");sg.querySelector("span").style.fontSize=""}}ghost=null;$("#ghostO").classList.remove("on");updVW();ghostNext=performance.now()+(TEST?3000:12000);
   const src=h.loop||"";vid.style.display="none";vid.onloadeddata=()=>{vid.style.display="block";$("#glow").style.display="none";vid.play().catch(()=>{});catArm()};vid.onerror=()=>{vid.style.display="none"};if(src)vid.src=src;else{vid.pause();vid.removeAttribute("src")}catSetup(h);
   if(!quiet){staticT=performance.now()+300;tapeStop()}
   if(lit)startMusic()}
