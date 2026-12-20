@@ -172,7 +172,7 @@ const LEAVE=["Strauss looked at the door, then at the egg in his palm, then back
 const H=[
 {n:"Cottage Classic",s:"O Holy Night",img:"art/01-cottage.webp",loop:"loops/01.mp4",hud:{yt:[1.4,7.6,21],g:[27.8,17.2,11.3,24.5],d:[60.8,17.2,6.2,22.7],note:[27,79,7.5],glow:[38.5,39,22.7,30.6]},cat:{src:"loops/01-cat.mp4",r:[48.07,69.853,37.64,30.147]},wall:["#5b4a3e","#4c3d33"],pat:"stone",frame:["#8c7b6b","#6e5f52"],mantel:"#5a3a22",floor:"#3a2b22",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["window:snow","stockings"],
  m:{bpm:84,w:"triangle",oct:0,g:.22,bass:"C2",dr:"",n:"E4 1.5,E4 .5,E4 1,G4 3,G4 1,A4 1,A4 1,F4 1,A4 1,C5 3,G4 3,E4 1.5,D4 .5,C4 1,E4 1.5,F4 .5,E4 1,C4 1,G3 3,- 2"}},
-{n:"Christmas Shop",s:"We Wish You a Merry Christmas",sign:1,ghost:1,vwHere:1,img:"art/02-shop.webp",hud:{yt:[69.6,20.5,26.2],g:[25.9,57.4,5.6,29.6],d:[81.6,80.8,4.6,9.4],note:[32.5,83.5,5.5],vw:[41.8,85.6,4.4],glow:[42.9,60,13,19.6],ghost:[49.6,57.5,5]},wall:["#5a1f22","#4a181b"],pat:"paper",frame:["#c9a24a","#9a7a30"],mantel:"#3a2416",floor:"#2e1d14",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["window:snow","garland","toys","candles"],
+{n:"Christmas Shop",s:"We Wish You a Merry Christmas",sign:1,ghost:1,vwHere:1,img:"art/02-shop.webp",imgDone:"art/02-shop-vw.webp",hud:{yt:[69.6,20.5,26.2],g:[25.9,57.4,5.6,29.6],d:[81.6,80.8,4.6,9.4],note:[40.6,84.5,5],vw:[30.4,80.6,8,9.8],glow:[42.9,60,13,19.6],ghost:[49.6,57.5,5]},wall:["#5a1f22","#4a181b"],pat:"paper",frame:["#c9a24a","#9a7a30"],mantel:"#3a2416",floor:"#2e1d14",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["window:snow","garland","toys","candles"],
  m:{bpm:104,w:"triangle",oct:0,g:.2,bass:"G2",dr:"",box:1,n:"D4 1,G4 1,G4 .5,A4 .5,G4 .5,F#4 .5,E4 1,E4 1,E4 1,A4 1,A4 .5,B4 .5,A4 .5,G4 .5,F#4 1,D4 1,D4 1,B4 1,B4 .5,C5 .5,B4 .5,A4 .5,G4 1,E4 1,D4 .5,D4 .5,E4 1,A4 1,F#4 1,G4 3"}},
 {n:"Neon Cyberpunk",s:"Carol of the Bells",wall:["#160c2a","#1f1038"],pat:"panel",frame:["#2b2b44","#1b1b2e"],mantel:"#2b2b44",floor:"#0e0a1a",fire:["#3a0a5a","#c21fe0","#3de0ff","#e6fdff"],dec:["window:rain","neon"],
  m:{bpm:150,w:"sawtooth",oct:0,g:.12,bass:"G2",dr:"synth",echo:1,n:"Bb4 1,A4 .5,Bb4 .5,G4 1,Bb4 1,A4 .5,Bb4 .5,G4 1,Bb4 1,A4 .5,Bb4 .5,G4 1,Bb4 1,A4 .5,Bb4 .5,G4 1,D5 1,C5 .5,D5 .5,Bb4 1,D5 1,C5 .5,D5 .5,Bb4 1"}},
@@ -212,7 +212,7 @@ const H=[
 const MUSIC=[["caruso-o-holy-night-1916","piano-medley-1"],["piano-medley-1"],["hip-hop-beat","chill-hop-loop"],["choir"],["dark-christmas"],["patten-night-before-christmas-1914","piano-medley-3"],["remix-2"],["edison-jingle-bells-1898","remix-3"],["chill-hop","chill-hop-short-1","chill-hop-short-2"],["sacrament"],["remix-7"],["milky-way"],["cinematic","remix-8"],["remix-6"],["remix-7"],[],[]];
 const YT=[
  ["https://youtu.be/y_ho_Hv2WFs","https://youtu.be/8cLc3W8aYrk"],  // Cottage: Nemo 1940s snowy night, then Nemo live
- "",  // Christmas Shop: TODO music-box / antique shop ambience
+ ["https://youtu.be/D5WwpD7ujII","https://youtu.be/a5MkQi86E0I"],  // Christmas Shop: Winter Night by Christmas Village, then 1940s oldies in another room
  "https://youtu.be/ATeZNnNpG6w",  // Neon: synthwave Christmas
  "https://youtu.be/K111SQciUsY",  // Gregorian: Advent chants
  ["https://youtu.be/s42CnuY3kr0?t=3645","https://youtu.be/QRkJ4x1ya9w"],  // Dark Yule: Krampus Night (from 1:00:45), then Celtic Yule
@@ -395,7 +395,7 @@ const vid=$("#loop");
 const HOTS=["#env","#stkG","#stkC","#vw","#ytWin","#glow"];
 function place(sel,r){const e=$(sel);e.style.left=r[0]+"%";e.style.top=r[1]+"%";e.style.width=r[2]+"%";e.style.height=r[3]!=null?r[3]+"%":""}
 function layout(h){const st=$("#stage"),bg=$("#bg");HOTS.forEach(s=>{const e=$(s);["left","top","width","height"].forEach(k=>e.style[k]="")});
-  if(h.img){st.classList.add("imgmode");bg.src=h.img;bg.style.display="block";const u=h.hud;
+  if(h.img){st.classList.add("imgmode");bg.src=(h.imgDone&&store.get("vw",false))?h.imgDone:h.img;bg.style.display="block";const u=h.hud;
     place("#ytWin",u.yt);place("#stkG",u.g);place("#stkC",u.d);place("#env",u.note);place("#glow",u.glow);$("#glow").style.display="block";$("#envLbl").textContent="Your card";if(u.ghost){place("#ghostO",u.ghost);$("#ghostO").style.fontSize=(st.clientWidth*u.ghost[2]/100)+"px"}}
   else{st.classList.remove("imgmode");bg.style.display="none";bg.removeAttribute("src");$("#glow").style.display="none";$("#envLbl").textContent="Card"}}
 function setHearth(i,quiet){cur=(i+H.length)%H.length;store.set("hearth",cur);const h=H[cur];drawBg();layout(h);
@@ -412,7 +412,7 @@ function catArm(){clearTimeout(catT);if(!catH)return;const wait=TEST?6000:45000+
   catT=setTimeout(()=>{if(!catH||vid.style.display!=="block"||document.hidden){catArm();return}
     try{catV.currentTime=0}catch(e){}catV.style.display="block";catV.play().catch(()=>{catV.style.display="none";catArm()})},wait)}
 catV.onended=()=>{catV.style.display="none";catArm()};
-function updVW(){const h=H[cur],on=store.get("vw",false)&&h.vwHere,e=$("#vw");e.style.display=on?"grid":"none";if(on&&h.img&&h.hud.vw)place("#vw",h.hud.vw)}
+function updVW(){const h=H[cur],on=store.get("vw",false)&&h.vwHere,e=$("#vw");e.style.display=on?"grid":"none";if(on&&h.img&&h.hud.vw)place("#vw",h.hud.vw);$("#vw svg").style.display=on&&h.imgDone?"none":""}
 $("#prev").onclick=()=>stepHearth(-1);$("#next").onclick=()=>stepHearth(1);
 
 /* ---------- gate ---------- */
@@ -588,7 +588,7 @@ function runStory(i){step=i;const s=FLOW[i];if(s===undefined){finishStory();retu
   const cr=$("#crank");if(cr)cr.onclick=()=>{musicBox();caption("♪ In the Bleak Midwinter",3000)};
   $("#cont").onclick=()=>runStory(i+1)}
 function leave(){openPanel(`<h2 id="pTitle">The Shop Door</h2>`+LEAVE.map(t=>`<p>${esc(t)}</p>`).join("")+`<div class="row"><button id="back">Back to the fire</button></div>`);$("#back").onclick=closePanel}
-function finishStory(){store.set("vw",true);store.set("yule",true);closePanel();updVW();const y=H.findIndex(h=>h.locked);if(y>=0)setHearth(y);caption("The Yule Room is open now. You’ll find it at the end of the row.",6000)}
+function finishStory(){store.set("vw",true);store.set("yule",true);closePanel();layout(H[cur]);updVW();const y=H.findIndex(h=>h.locked);if(y>=0)setHearth(y);caption("The Yule Room is open now. You’ll find it at the end of the row.",6000)}
 function openStory(){if(!STORY)return;ghost=null;$("#ghostO").classList.remove("on");ghostNext=performance.now()+(TEST?8000:45000);if(lastFocus===null)lastFocus=document.activeElement;runStory(0)}
 $("#vw").onclick=()=>caption("“Strauss, I’ve had the loveliest idea. I think it’s time we made a new room.”",6000);
 
