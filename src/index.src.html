@@ -154,6 +154,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chBar{height:14px;background:#d8c39a;border-radius:7px;overflow:hidden}.chBar i{display:block;height:100%;width:100%;background:#b3401a;transition:width 1s linear}
 .ch .row button{font-size:34px;min-height:64px;padding:8px 30px}
 #flash{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:#06121c;color:var(--ice);font-size:min(60vh,60vw);font-family:serif;line-height:1}
+.sImg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;image-rendering:pixelated;border-radius:6px;margin:4px 0 14px;background:#000}
 #flash.on{display:grid;animation:fz 1.8s forwards}
 #ghostO{position:absolute;display:none;z-index:3;cursor:pointer;color:var(--ice);font-family:serif;line-height:1;transform:translateX(-50%);text-shadow:0 0 10px #9fe3ff,0 0 26px #9fe3ff}
 #ghostO.on{display:block;animation:gh 7s forwards}
@@ -588,7 +589,9 @@ function drinkCard(i){const d=DRINKS[i],n=need(d),list=n.map(([k])=>ING[k]);
 /* ---------- story ---------- */
 const FLOW=["c1","c2","?","c3","?","c4a","?","c4b","swap","c4c","c5"];
 let step=0;
-function chapterHTML(c,idx){const head=`<h2 id="pTitle">${esc(c.title)}</h2>`,body=c.p.map(t=>`<p>${esc(t)}</p>`).join("");
+/* story art: chapter id -> image (drop files in art/story/ and list them here) */
+const SIMG={c4b:"art/story/06-yule.webp"};
+function chapterHTML(c,idx){const head=`<h2 id="pTitle">${esc(c.title)}</h2>`+(SIMG[c.id]?`<img class="sImg" src="${SIMG[c.id]}" alt="">`:""),body=c.p.map(t=>`<p>${esc(t)}</p>`).join("");
   return head+`<p class="note">Read-along text. Taylor’s narration will play here.</p>`+(c.crank?`<div class="row"><button id="crank">Turn the crank</button></div>`:"")+body+`<div class="row"><button id="cont">Continue</button></div>`}
 function runStory(i){step=i;const s=FLOW[i];if(s===undefined){finishStory();return}
   if(s==="?"){let n=10;openPanel(`<h2 id="pTitle">“You wish to go further?”</h2><div class="row"><button id="go">Go further</button><button id="leave" class="alt">Leave the shop</button></div><p class="timer" id="tm">Going further in 10…</p>`,null);
