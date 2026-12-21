@@ -155,12 +155,27 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ch .row button{font-size:34px;min-height:64px;padding:8px 30px}
 #flash{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:#06121c;color:var(--ice);font-size:min(60vh,60vw);font-family:serif;line-height:1}
 .sImg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;image-rendering:pixelated;border-radius:6px;margin:4px 0 14px;background:#000}
+#cine{position:fixed;inset:0;z-index:12;display:none;cursor:pointer}
+#cine.on{display:block}
+.cv{position:absolute;inset:0;background:#000 center/cover no-repeat;image-rendering:pixelated;opacity:0;transition:opacity 1.6s ease}
+.cv.on{opacity:1}
+#cineCap{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);width:min(92vw,1150px);background:rgba(8,5,3,.78);color:#f6ead2;padding:12px 22px;border-radius:8px;font-size:clamp(19px,2.15vw,32px);line-height:1.35;text-align:center;text-shadow:0 2px 0 #000;transition:opacity .35s}
+#cineCap:empty{opacity:0}
+#cineCtl{position:absolute;right:16px;top:14px;display:flex;gap:8px;opacity:.85;transition:opacity .4s}
+body.calm #cineCtl{opacity:0}
+#cineCtl button{font:inherit;font-size:18px;min-width:52px;padding:8px 12px}
+#cinePause{position:absolute;inset:0;display:none;place-items:center;font-size:clamp(28px,4vw,56px);color:#f6ead2;text-shadow:0 3px 0 #000;background:rgba(0,0,0,.35)}
+#cine.paused #cinePause{display:grid}
+body.cineOn #stage .hot,body.cineOn #ghostO,body.cineOn #bar,body.cineOn #ytWin,body.cineOn #cap{visibility:hidden}
 #flash.on{display:grid;animation:fz 1.8s forwards}
 #ghostO{position:absolute;display:none;z-index:3;cursor:pointer;color:var(--ice);font-family:serif;line-height:1;transform:translateX(-50%);text-shadow:0 0 10px #9fe3ff,0 0 26px #9fe3ff}
 #ghostO.on{display:block;animation:gh 7s forwards}
 @keyframes gh{0%{opacity:0;transform:translate(-50%,60%) scale(.15)}12%{opacity:.9}28%{transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-10%) scale(1)}}
 @keyframes fz{0%{opacity:0}15%{opacity:1}70%{opacity:1}100%{opacity:0}}
 </style>
+<div id="cine" aria-live="off"><div class="cv" id="cvA"></div><div class="cv" id="cvB"></div><div id="cinePause">Paused · press Enter to keep listening</div>
+  <div id="cineCtl"><button id="cBack" title="Back 10 seconds">⏪ 10</button><button id="cPlay" title="Pause">⏯</button><button id="cFwd" title="Forward 10 seconds">10 ⏩</button><button id="cExit" class="alt" title="Leave the story">✕</button></div>
+  <div id="cineCap"></div><audio id="sAu" preload="auto"></audio></div>
 <div id="veil"><div id="panel" role="dialog" aria-modal="true" aria-labelledby="pTitle">
   <button id="close">Back</button>
   <div id="pBody"></div>
@@ -287,7 +302,7 @@ function tapeStop(){if(!ac)return;const o=ac.createOscillator(),e=ac.createGain(
 function musicBox(){if(!ac)return;const out=ac.createGain();out.gain.value=1;out.connect(master);let t=ac.currentTime+.05;
   for(const[n,b]of parse("A5 1,A5 .5,G5 .5,A5 1,C6 1,A5 2,G5 1,F5 .5,G5 .5,A5 1,G5 3"))if(n!=="-"){tone(out,hz(n),t,.45*b,"sine",.22,0,1);tone(out,hz(n)*2,t,.45*b,"triangle",.05,0,1);t+=.45*b}}
 function iceCrack(){if(!ac)return;for(let i=0;i<5;i++)hit(master,ac.currentTime+i*.04,"snare");const o=ac.createOscillator(),e=ac.createGain();o.type="sine";o.frequency.setValueAtTime(1800,ac.currentTime);o.frequency.exponentialRampToValueAtTime(200,ac.currentTime+1.2);e.gain.setValueAtTime(.12,ac.currentTime);e.gain.exponentialRampToValueAtTime(.001,ac.currentTime+1.3);o.connect(e);e.connect(master);o.start();o.stop(ac.currentTime+1.4)}
-function setMute(v){muted=v;store.set("muted",v);au.muted=v;ytCmd(v?"mute":"unMute");if(master)master.gain.setTargetAtTime(v?0:.9,ac.currentTime,.05);$("#mute").textContent=v?"Unmute":"Mute";$("#mute").setAttribute("aria-pressed",String(v))}
+function setMute(v){muted=v;store.set("muted",v);au.muted=v;const sa=document.getElementById("sAu");if(sa)sa.muted=v;ytCmd(v?"mute":"unMute");if(master)master.gain.setTargetAtTime(v?0:.9,ac.currentTime,.05);$("#mute").textContent=v?"Unmute":"Mute";$("#mute").setAttribute("aria-pressed",String(v))}
 
 /* ---------- songs + YouTube ---------- */
 const au=new Audio();au.preload="auto";let pl=0,songTok=0,duck=false,ytOn=false,usingSynth=false;
@@ -594,7 +609,28 @@ const SIMG={c1:[[0,"01-exterior"],[27,"02-counter"]],c2:[[0,"03-victorian"]],c3:
 const sImg=n=>`<img class="sImg" src="art/story/${n}.webp" alt="" loading="lazy">`;
 function chapterHTML(c,idx){const im=SIMG[c.id]||[],head=`<h2 id="pTitle">${esc(c.title)}</h2>`+im.filter(x=>x[0]===0).map(x=>sImg(x[1])).join(""),body=c.p.map((t,k)=>im.filter(x=>k&&x[0]===k).map(x=>sImg(x[1])).join("")+`<p>${esc(t)}</p>`).join("");
   return head+`<p class="note">Read-along text. Taylor’s narration will play here.</p>`+(c.crank?`<div class="row"><button id="crank">Turn the crank</button></div>`:"")+body+`<div class="row"><button id="cont">Continue</button></div>`}
+/* ---------- listened chapters: audio + scenes + captions ---------- */
+const CINE=/*CINE*/null||{};
+const cine=$("#cine"),sAu=$("#sAu");let cineI=-1,cineC=null,cineRaf=0,cvFront="cvA",cineScene="";
+function cineShow(n){if(n===cineScene)return;cineScene=n;const back=cvFront==="cvA"?"cvB":"cvA",f=$("#"+cvFront),b=$("#"+back);
+  if(n==="live"){f.classList.remove("on");b.classList.remove("on");return}
+  b.style.backgroundImage=`url(art/story/${n}.webp)`;b.classList.add("on");f.classList.remove("on");cvFront=back}
+function cineTick(){if(!cineC)return;const t=sAu.currentTime;let sc="live",cp="";
+  for(const x of cineC.scenes)if(x[0]<=t)sc=x[1];for(const x of cineC.caps)if(x[0]<=t)cp=x[1];
+  cineShow(sc);const ce=$("#cineCap"),want=ccOn?cp:"";if(ce.textContent!==want)ce.textContent=want;cineRaf=requestAnimationFrame(cineTick)}
+function cinePlay(i,c){cineI=i;cineC=c;closePanel();document.body.classList.add("cineOn");cine.classList.add("on");cine.classList.remove("paused");
+  stopSongs();hideYT();stopTrack();cineScene="";$("#cvA").classList.remove("on");$("#cvB").classList.remove("on");
+  sAu.muted=muted;sAu.src=c.audio;sAu.currentTime=0;sAu.play().catch(()=>cine.classList.add("paused"));cancelAnimationFrame(cineRaf);cineTick()}
+function cineStop(){cancelAnimationFrame(cineRaf);sAu.pause();cineC=null;cine.classList.remove("on","paused");document.body.classList.remove("cineOn");$("#cineCap").textContent=""}
+function cineToggle(){if(sAu.paused){sAu.play().catch(()=>{});cine.classList.remove("paused")}else{sAu.pause();cine.classList.add("paused")}}
+function cineSeek(d){sAu.currentTime=Math.max(0,Math.min((sAu.duration||1e9)-0.5,sAu.currentTime+d))}
+function cineExit(){cineStop();startMusic()}
+sAu.onended=()=>{const i=cineI;cineStop();runStory(i+1)};
+$("#cPlay").onclick=e=>{e.stopPropagation();cineToggle()};$("#cBack").onclick=e=>{e.stopPropagation();cineSeek(-10)};$("#cFwd").onclick=e=>{e.stopPropagation();cineSeek(10)};$("#cExit").onclick=e=>{e.stopPropagation();cineExit()};
+cine.addEventListener("click",()=>cineToggle());
 function runStory(i){step=i;const s=FLOW[i];if(s===undefined){finishStory();return}
+  if(CINE[s]){cinePlay(i,CINE[s]);return}
+  if(!sAu.paused||cineC)cineStop();if(i>0&&au.paused&&!ytOn&&!usingSynth)startMusic();
   if(s==="?"){let n=10;openPanel(`<h2 id="pTitle">“You wish to go further?”</h2><div class="row"><button id="go">Go further</button><button id="leave" class="alt">Leave the shop</button></div><p class="timer" id="tm">Going further in 10…</p>`,null);
     $("#go").onclick=()=>runStory(i+1);$("#leave").onclick=leave;
     choiceT=setInterval(()=>{n--;const t=$("#tm");if(t)t.textContent="Going further in "+n+"…";if(n<=0){clearInterval(choiceT);runStory(i+1)}},1000);return}
@@ -613,6 +649,13 @@ $("#stage").addEventListener("click",e=>{if(ac&&ac.state!=="running")ac.resume()
 const navOrder=()=>[...document.querySelectorAll("#stage .hot, #bar button")].filter(b=>b.offsetParent!==null&&getComputedStyle(b).display!=="none");
 document.addEventListener("keydown",e=>{
   if($("#gate").style.display!=="none"){if(e.key==="Enter"||e.key===" "){e.preventDefault();$("#light").click()}return}
+  if(cine.classList.contains("on")){
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();cineToggle()}
+    else if(e.key==="ArrowLeft"){e.preventDefault();cineSeek(-10)}
+    else if(e.key==="ArrowRight"){e.preventDefault();cineSeek(10)}
+    else if(e.key==="Escape"||e.key==="Backspace"){e.preventDefault();cineExit()}
+    else if(e.key==="m"||e.key==="M"){setMute(!muted);sAu.muted=muted}
+    return}
   if(veil.classList.contains("on")){
     if(panelKey&&panelKey(e))return;
     if(e.key==="Escape"||e.key==="Backspace"){e.preventDefault();closePanel();return}
