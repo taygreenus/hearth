@@ -161,6 +161,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cv.on{opacity:1}
 .cardMsg{font-size:1.15em;line-height:1.55}
 .cardSig{font-size:1.25em;text-align:right;font-style:italic;margin-top:.4em}
+#vmBtn{background:#2b1a10;color:#f3e3c3;border:0;border-radius:8px;padding:.4em .9em;font:inherit;cursor:pointer}#vmBtn:hover{background:#4a2c18}
 .cv.title{display:grid;place-items:center;background:#050302;color:#f3d9a4;font-family:"Pixelify Sans",monospace;font-weight:700;font-size:clamp(40px,7vw,110px);letter-spacing:.04em;text-shadow:0 0 24px #ff7a2a66,0 4px 0 #000}
 #cineCap{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);width:min(92vw,1150px);background:rgba(8,5,3,.78);color:#f6ead2;padding:12px 22px;border-radius:8px;font-size:clamp(19px,2.15vw,32px);line-height:1.35;text-align:center;text-shadow:0 2px 0 #000;transition:opacity .35s}
 #cineCap:empty{opacity:0}
@@ -273,7 +274,16 @@ const sha=async s=>new Uint8Array(await crypto.subtle.digest("SHA-256",new TextE
   const id=[...await sha("id:"+t)].map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,12),blob=CARDS.cards[id];if(!blob)return;
   const raw=b64u(blob),key=await crypto.subtle.importKey("raw",await sha("key:"+t),"AES-GCM",false,["decrypt"]);
   CARD=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},key,raw.slice(12))));
-  GUEST=CARD.name;$("#hello").textContent="Merry Christmas, "+GUEST}catch(e){}})();
+  GUEST=CARD.name;$("#hello").textContent="Merry Christmas, "+GUEST;
+  if(CARD.a&&CARD.a!=="generic"){const r=await fetch("audio/cards/"+CARD.a+".bin");const b=new Uint8Array(await r.arrayBuffer());
+    const k2=await crypto.subtle.importKey("raw",await sha("key:"+t),"AES-GCM",false,["decrypt"]);
+    vmSrc=URL.createObjectURL(new Blob([await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},k2,b.slice(12))],{type:"audio/mpeg"}))}}catch(e){}})();
+/* voice message: plays when the card is opened; music ducks under it */
+let vmSrc="audio/cards/generic.mp3";const vm=new Audio();vm.preload="none";window.hearthVoice=vm;
+function vmBtn(){const b=document.getElementById("vmBtn");if(b)b.textContent=vm.paused?"▶ Play my voice message":"❚❚ Pause voice message"}
+function vmPlay(){if(vm.src!==vmSrc)vm.src=vmSrc;if(vm.ended)vm.currentTime=0;vm.muted=false;setDuck(true);vm.play().catch(()=>{});vmBtn()}
+function vmStop(){vm.pause();vmBtn()}
+vm.addEventListener("ended",()=>{setDuck(false);vmBtn()});vm.addEventListener("pause",vmBtn);vm.addEventListener("play",vmBtn);
 
 /* ---------- captions ---------- */
 let ccOn=store.get("cc",true),capT;
@@ -479,8 +489,10 @@ function openPanel(html,after){clearInterval(choiceT);panelKey=null;lastFocus=la
 function closePanel(){clearInterval(choiceT);panelKey=null;if(typeof stopNotes==="function")stopNotes();if(typeof chStop==="function")chStop();setDuck(false);veil.classList.remove("on");const cb=onClose;onClose=null;if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});lastFocus=null;if(cb)cb()}
 $("#close").onclick=closePanel;veil.addEventListener("click",e=>{if(e.target===veil)closePanel()});
 
-$("#env").onclick=()=>openPanel(`<h2 id="pTitle">${esc(GUEST?"Dear "+GUEST+",":"Merry Christmas!")}</h2>
-  <p class="cardMsg">${esc(CARD?CARD.msg:CARDS.generic)}</p><p class="cardSig">– Taylor</p>`);
+$("#env").onclick=()=>{openPanel(`<h2 id="pTitle">${esc(GUEST?"Dear "+GUEST+",":"Merry Christmas!")}</h2>
+  <p class="cardMsg">${esc(CARD?CARD.msg:CARDS.generic)}</p><p class="cardSig">– Taylor</p>
+  <p><button class="btn" id="vmBtn" type="button">❚❚ Pause voice message</button></p>`,()=>{vm.pause();vm.currentTime=0});
+  $("#vmBtn").onclick=()=>vm.paused?vmPlay():(vmStop(),setDuck(false));vmPlay()};
 $("#stkG").onclick=gamesMenu;
 function gamesMenu(){openPanel(`<h2 id="pTitle">Games</h2><div class="row col"><button id="gCh">Charades</button><button id="gNc">Name That Carol</button><button id="gMr">Myth or Real?</button></div>`);$("#gCh").onclick=chSetup;$("#gNc").onclick=ncStart;$("#gMr").onclick=mrStart}
 
