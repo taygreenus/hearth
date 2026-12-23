@@ -197,6 +197,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cv{position:absolute;inset:0;background:#000 center/cover no-repeat;image-rendering:pixelated;opacity:0;transition:opacity .7s ease}
 .cv.on{opacity:1}
 .cardMsg{font-size:1.15em;line-height:1.55}
+.bkL{display:grid;gap:4px;margin:0 0 12px;font-size:24px}.bkL input,.bkL textarea{font:inherit;font-size:26px;color:var(--parink);background:#fff8e8;border:2px solid #8a6a3a;border-radius:6px;padding:8px 12px;width:100%;box-sizing:border-box;resize:vertical}
+.bkC{display:flex;align-items:center;gap:10px;font-size:24px;min-height:44px;cursor:pointer}.bkC input{width:24px;height:24px;accent-color:#1f6a34;color-scheme:light}
+#bkNote:empty,#bkStat:empty{display:none}#panel #bkNote{margin-top:12px;font-weight:700}
+.bkE{padding:12px 16px;margin:0 0 10px;background:#fff8e8;border:2px solid #c9b48a;border-radius:6px}#panel .bkM{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 6px}#panel .bkN{margin:0;font-size:22px;opacity:.85;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .cardSig{font-size:1.25em;text-align:right;font-style:italic;margin-top:.4em}
 #vmBtn{background:#2b1a10;color:#f3e3c3;border:0;border-radius:8px;padding:.4em .9em;font:inherit;cursor:pointer}#vmBtn:hover{background:#4a2c18}
 .cv.title{display:grid;place-items:center;background:#050302;color:#f3d9a4;font-family:"Pixelify Sans",monospace;font-weight:700;font-size:clamp(40px,7vw,110px);letter-spacing:.04em;text-shadow:0 0 24px #ff7a2a66,0 4px 0 #000}
@@ -304,7 +308,7 @@ if(GUEST)$("#hello").textContent="Merry Christmas, "+GUEST;
 let PT=null,ptMiss=TEST||/[#&?]miss/.test(location.href)?(window.ptMiss=new Set()):null;
 const ptT=s=>{const k=s.trim();if(!PT||!k)return s;let r=PT.ui[k];if(r===undefined)for(const[a,b]of PT.re)if(a.test(k)){r=k.replace(a,b);break}
   if(r===undefined){if(ptMiss)ptMiss.add(k);return s}return s.replace(k,()=>r)};
-function ptNode(n){if(n.nodeType===3){const p=n.parentElement;if(!p||p.closest("style,script,#cineCap,.cardMsg"))return;const t=ptT(n.data);if(t!==n.data)n.data=t}
+function ptNode(n){if(n.nodeType===3){const p=n.parentElement;if(!p||p.closest("style,script,#cineCap,.cardMsg,#bkList"))return;const t=ptT(n.data);if(t!==n.data)n.data=t}
   else if(n.nodeType===1){for(const a of["aria-label","title"])if(n.hasAttribute(a)){const v=n.getAttribute(a),t=ptT(v);if(t!==v)n.setAttribute(a,t)}n.childNodes.forEach(ptNode)}}
 async function goPT(){if(PT)return;noTr();const d=await(await fetch("lang/pt.json")).json();H.forEach(h=>h.k=h.k||h.n);d.re=d.re.map(([a,b])=>[new RegExp(a),b]);PT=d;document.documentElement.lang="pt-BR";document.title=d.title;
   H.forEach((h,i)=>h.n=d.rooms[i]);Object.assign(LABEL,d.label);Object.assign(ING,d.ing);GROUPS.forEach((g,i)=>g[0]=d.groups[i]);Object.assign(PLACE,d.place);CARDS.generic=d.generic;
@@ -315,12 +319,14 @@ async function goPT(){if(PT)return;noTr();const d=await(await fetch("lang/pt.jso
   new MutationObserver(ms=>{for(const m of ms)if(m.type==="childList")m.addedNodes.forEach(ptNode);else ptNode(m.type==="attributes"?m.target:m.target)}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["aria-label","title"]})}
 if(/[#&?]lang=pt/.test(location.href))setTimeout(()=>goPT().catch(()=>{}));
 /* personal cards: the link carries a key (#c=...) that unlocks one encrypted message; the page itself holds only ciphertext */
-const CARDS=/*CARDS*/null||{cards:{},generic:""};let CARD=null;
+const CARDS=/*CARDS*/null||{cards:{},generic:""};let CARD=null,bookK="";
+const BOOK=""; /* web address of the guestbook script; the guestbook stays hidden while this is empty */
 const b64u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const sha=async s=>new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)));
 (async()=>{try{const m=/(?:^|[#&])c=([A-Za-z0-9_-]{16,})/.exec(location.hash);if(!m||!crypto.subtle)return;const t=m[1];
   const id=[...await sha("id:"+t)].map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,12),blob=CARDS.cards[id];if(!blob)return;
   const raw=b64u(blob),key=await crypto.subtle.importKey("raw",await sha("key:"+t),"AES-GCM",false,["decrypt"]);
+  bookK=[...await sha("book:"+t)].map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,24);
   CARD=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},key,raw.slice(12))));
   GUEST=CARD.name;if(CARD.l==="pt")goPT().catch(()=>{});$("#hello").textContent="Merry Christmas, "+GUEST;
   if(CARD.a&&CARD.a!=="generic"){const r=await fetch("audio/cards/"+CARD.a+".bin");const b=new Uint8Array(await r.arrayBuffer());
@@ -603,8 +609,28 @@ $("#close").onclick=closePanel;veil.addEventListener("click",e=>{if(e.target===v
 
 $("#env").onclick=()=>{openPanel(`<h2 id="pTitle">${esc(CARD&&CARD.g||(GUEST?"Dear "+GUEST+",":"Merry Christmas!"))}</h2>
   <p class="cardMsg">${esc(CARD?CARD.msg:CARDS.generic)}</p><p class="cardSig">– Taylor</p>
-  <p><button class="btn" id="vmBtn" type="button">❚❚ Pause voice message</button></p>`,()=>{vm.pause();vm.currentTime=0});
-  $("#vmBtn").onclick=()=>vm.paused?vmPlay():(vmStop(),setDuck(false));vmPlay()};
+  <p><button class="btn" id="vmBtn" type="button">❚❚ Pause voice message</button></p>${BOOK&&CARD&&bookK?`<div class="row"><button id="bkOpen" type="button">Sign the guestbook</button></div>`:""}`,()=>{vm.pause();vm.currentTime=0});
+  $("#vmBtn").onclick=()=>vm.paused?vmPlay():(vmStop(),setDuck(false));if($("#bkOpen"))$("#bkOpen").onclick=()=>{vm.pause();vm.currentTime=0;setDuck(false);openBook()};vmPlay()};
+
+/* ---------- guestbook: shared by everyone with a personal card, kept in Taylor's own Google Sheet ---------- */
+let bkDraft="",bkSent=false;
+async function bookCall(o){const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);try{const r=await fetch(BOOK,{method:"POST",body:JSON.stringify({k:bookK,...o}),signal:c.signal});return await r.json()}finally{clearTimeout(t)}}
+function bookList(l){const d=t=>t?new Date(t).toLocaleDateString(PT?"pt-BR":"en-US",{month:"long",day:"numeric"}):"";const e=$("#bkList");if(!e)return;
+  e.innerHTML=[...l].reverse().map(x=>`<div class="bkE"><p class="bkM">${esc(x.m)}</p><p class="bkN">– ${esc(x.n)}<span>${esc(d(x.t))}</span></p></div>`).join("");$("#bkStat").textContent=l.length?"":"No messages yet. Yours can be the first!"}
+function openBook(){openPanel(`<h2 id="pTitle">The Guestbook</h2><p>Leave a note for everyone who got this card.</p>
+  <label class="bkL"><span>Your name</span><input id="bkName" maxlength="60" autocomplete="name"></label>
+  <label class="bkL"><span>Your message</span><textarea id="bkMsg" rows="3" maxlength="600"></textarea></label>
+  <label class="bkC"><input type="checkbox" id="bkPriv"><span>Just for Taylor</span></label>
+  <div class="row"><button id="bkGo" type="button">Sign the book</button></div><p id="bkNote" role="status"></p>
+  <h3>Messages</h3><p id="bkStat">Opening the book…</p><div id="bkList"></div>`,()=>{const m=$("#bkMsg");if(m)bkDraft=m.value});
+  $("#bkName").value=(CARD&&CARD.s)||GUEST;$("#bkMsg").value=bkDraft;const go=$("#bkGo"),note=$("#bkNote");
+  bookCall({do:"list"}).then(r=>{if(!r.ok)throw 0;if(!bkSent)bookList(r.list)}).catch(()=>{const s=$("#bkStat");if(s&&!bkSent)s.textContent="The book didn’t open. Check your connection and try again."});bkSent=false;
+  go.onclick=async()=>{const name=$("#bkName").value.trim(),msg=$("#bkMsg").value.trim(),priv=$("#bkPriv").checked;
+    if(!name||!msg){note.textContent="Add your name and a message first.";(name?$("#bkMsg"):$("#bkName")).focus();return}
+    go.disabled=true;note.textContent="Signing…";
+    try{const r=await bookCall({do:"sign",name,msg,priv});if(!r.ok){note.textContent=r.why==="full"?"This card has signed ten times, which is the limit.":"That didn’t go through. Your message is still here, so try again.";return}
+      bkSent=true;bkDraft="";if($("#bkMsg"))$("#bkMsg").value="";note.textContent=priv?"Sent, just to Taylor. Thank you!":"You’ve signed the book. Thank you!";bookList(r.list);chime()}
+    catch(e){note.textContent="That didn’t go through. Your message is still here, so try again."}finally{go.disabled=false}}}
 $("#stkG").onclick=gamesMenu;
 function gamesMenu(){openPanel(`<h2 id="pTitle">Games</h2><div class="row col"><button id="gCh">Charades</button><button id="gNc">Name That Carol</button><button id="gMr">Myth or Real?</button></div>`);$("#gCh").onclick=chSetup;$("#gNc").onclick=ncStart;$("#gMr").onclick=mrStart}
 
@@ -819,6 +845,7 @@ $("#ghostO").addEventListener("click",e=>{e.stopPropagation();if(ghost)openStory
 /* ---------- keyboard / remote ---------- */
 const navOrder=()=>[...document.querySelectorAll("#stage .hot, #bar button")].filter(b=>b.offsetParent!==null&&getComputedStyle(b).display!=="none");
 document.addEventListener("keydown",e=>{
+  if(e.target.matches&&e.target.matches("textarea,input:not([type=checkbox])")&&e.key!=="Escape"&&!(e.target.value===""&&/^Arrow/.test(e.key)))return; /* let people type */
   if($("#gate").style.display!=="none"){if(e.key==="Enter"||e.key===" "){e.preventDefault();$("#light").click()}return}
   if(cineC&&cine.classList.contains("on")){
     if(e.key==="Enter"||e.key===" "){e.preventDefault();cineToggle()}
