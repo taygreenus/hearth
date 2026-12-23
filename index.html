@@ -731,12 +731,13 @@ const CINE={"c1": {"audio": "audio/story/01-the-shop.mp3", "scenes": [[0, "title
 const cine=$("#cine"),sAu=$("#sAu");let cineI=-1,cineC=null,cineRaf=0,cvFront="cvA",cineScene="";
 let cineTok=0;
 function cineShow(n){if(n===cineScene)return;const first=cineScene==="";cineScene=n;const tok=++cineTok,back=cvFront==="cvA"?"cvB":"cvA",f=$("#"+cvFront),b=$("#"+back);
-  f.classList.remove("on");b.classList.remove("on");setTimeout(()=>{if(!f.classList.contains("on"))f.textContent=""},800);
+  const melt=n==="s-newroom"&&!first; /* this cut dissolves picture to picture: the old one stays up until the new one covers it */
+  b.classList.remove("on");const drop=()=>{f.classList.remove("on");setTimeout(()=>{if(!f.classList.contains("on"))f.textContent=""},800)};if(!melt)drop();
   if(n==="live"){cine.classList.add("live");return}
   cine.classList.remove("live");
   setTimeout(()=>{if(tok!==cineTok)return;b.textContent="";b.classList.remove("title");
     if(n.startsWith("title:")){b.style.backgroundImage="none";b.classList.add("title");b.textContent=n.slice(6)}else{b.style.backgroundImage=`url(art/story/${n}.webp)`;if(SMOV.has(n))b.innerHTML=sVid(n)}
-    void b.offsetWidth;b.classList.add("on");cvFront=back},first?60:720)}
+    void b.offsetWidth;b.classList.add("on");cvFront=back;if(melt)setTimeout(()=>{if(cvFront===back)drop()},850)},first||melt?60:720)}
 function cineTick(){if(!cineC)return;const t=sAu.currentTime;let sc="live",cp="";
   for(const x of cineC.scenes)if(x[0]<=t)sc=x[1];for(const x of cineC.caps)if(x[0]<=t)cp=x[1];
   cineShow(sc);{const nx=cineC.scenes.find(x=>x[0]>t&&x[0]-t<8);if(nx&&cineC.pre!==nx[1]){cineC.pre=nx[1];if(!/^(live|title:)/.test(nx[1])){new Image().src=`art/story/${nx[1]}.webp`;if(SMOV.has(nx[1]))fetch(`art/story/${nx[1]}.mp4`).catch(()=>{})}}}const ce=$("#cineCap"),want=ccOn?cp:"";if(cineI>=0&&Math.abs(t-spotT)>2){spotT=t;store.set("spot",{i:cineI,t:Math.floor(t)})}if(ce.textContent!==want)ce.textContent=want;cineRaf=requestAnimationFrame(cineTick)}
