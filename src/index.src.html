@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Hearth — Christmas Card</title>
+<title>16 Bits of Christmas</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABlElEQVR4Xu2asU0DQRREF0QJjkggogwCREAFNEEJxJRAE1RAgAgog8gkRO4BUu+stKPR2v/2PP+lJ9l345nZv3suJUkSZ86iH357t/nb/87rz134PexzHi3AbKQAs/0i0YTnDzsAie4EewekANGZm42LY98Qy/zS2DsgBVjagktz9A5Arh433WfelhK6V7B3QArQ9aMBtAPU/fvs6z5i74AUwCDmXWgHIGonsHWfzQlsLlDvJzsAsI+AvQD0TFBd19XMl4fb2pTvX93S+nnbda8j7IzR3gEpgOSnE6SZA1jmMeNqJpvMiwx/fy6DNfYRsBegmQOwA+R1HcF1XoXMBQh2Us4BBPsI2AsgnwdQWOYvn/sf8ftSXxf3Cir2DkgBVMucGuMdMJp5BDsCO+HA2DsgBTiwo1ZH0wE4O+O5fLM3wFmddcJk2DsgBZjMkeHQ9wKIfF6AnaDuBcT3BGz/j9g7IAUID91kyB3AOgEZPVNk7x3UzGcHAPYRsBeAdsDT/U3139218/rxXT2zvQNSgLVbepR/zIhgakpIYCsAAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" href="art/icon-192.png">
+<meta property="og:title" content="16 Bits of Christmas">
+<meta property="og:description" content="Sixteen pixel-art fireplaces, a few games, something warm to drink, and a secret. Merry Christmas from Taylor.">
+<meta property="og:image" content="https://taygreenus.github.io/hearth/art/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="An interactive pixel-art Christmas card: a 16-bit fireplace with chiptune carols that you flip between like TV channels. A mantel holds a card to open and stockings for games and drinks, and one hidden fireplace unlocks a spooky winter story. Works with a keyboard or TV remote; similar to a yule log channel crossed with a retro game menu.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=VT323&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
@@ -96,6 +102,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #cap{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);max-width:min(92vw,1100px);background:rgba(0,0,0,.78);padding:6px 18px;border-radius:6px;font-size:clamp(26px,3vw,40px);text-align:center;z-index:6;opacity:0;transition:opacity .4s;pointer-events:none}
 #cap.on{opacity:1}
 #bar{transition:opacity .5s,transform .5s}body.calm #bar{opacity:0;transform:translateY(100%);pointer-events:none}body.calm #cap{bottom:28px}
+@media(min-width:601px) and (max-width:1500px){#bar{gap:6px}#bar button{font-size:20px;padding:4px 11px;min-height:44px}#now{font-size:.86em}}
 @media(max-width:600px){#bar button{font-size:20px;padding:4px 10px}#now{min-width:100%;order:-1}#cap{bottom:150px}}
 </style>
 <nav id="bar" aria-label="Fireplace controls">
@@ -112,8 +119,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <style>
 #gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 70%,#2a1206,#050302 70%)}
-#gate h1{font-family:"Pixelify Sans",sans-serif;font-size:clamp(36px,6vw,72px);margin:0 0 6px;color:var(--gold);text-wrap:balance}
-#gate p{margin:0 0 28px;font-size:clamp(22px,2.6vw,32px);opacity:.85}
+#gate h1{font-family:"Pixelify Sans",sans-serif;font-size:clamp(28px,4vw,48px);margin:0 0 6px;color:var(--gold);text-wrap:balance}
+#gate p.ttl{font-family:"Pixelify Sans",sans-serif;color:#ff9a3c;letter-spacing:.02em;font-weight:700;font-size:clamp(34px,5.6vw,68px);line-height:1.05;margin:0 0 14px;opacity:1}
+#gate img{width:clamp(72px,9vw,120px);height:auto;image-rendering:pixelated;display:block;margin:0 auto 14px;animation:bob 1s steps(2) infinite}@keyframes bob{50%{transform:scaleX(-1)}}
+@media(prefers-reduced-motion:reduce){#gate img{animation:none}}
+#nowSong{display:block;max-width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 auto}
+#gate p:not(.ttl){margin:0 0 28px;font-size:clamp(22px,2.6vw,32px);opacity:.85}
 #light{font-family:"Pixelify Sans",sans-serif;font-weight:700;font-size:clamp(28px,4vw,48px);padding:16px 40px;background:#b3401a;border:4px solid var(--gold);border-radius:8px;box-shadow:0 0 40px #ff6a1a88}
 #light:hover{background:#d0501f}
 @keyframes flick{50%{box-shadow:0 0 70px #ff8a2acc}}
@@ -121,6 +132,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <div id="gate">
   <div>
+    <img src="art/icon-192.png" alt="" width="120" height="120">
+    <p class="ttl">16 Bits of Christmas</p>
     <h1 id="hello">Merry Christmas</h1>
     <p>Turn your sound up, then press the button.</p>
     <button id="light">Light the fire</button>
@@ -194,46 +207,44 @@ const LEAVE=["Strauss looked at the door, then at the egg in his palm, then back
 
 /* ---------- fireplaces ---------- */
 const H=[
-{n:"Cottage Classic",s:"O Holy Night",img:"art/01-cottage.webp",loop:"loops/01.mp4",hud:{yt:[1.4,7.6,21],g:[27.8,17.2,11.3,24.5],d:[60.8,17.2,6.2,22.7],note:[27,79,7.5],glow:[38.5,39,22.7,30.6]},cat:{src:"loops/01-cat.mp4",r:[48.07,69.853,37.64,30.147]},wall:["#5b4a3e","#4c3d33"],pat:"stone",frame:["#8c7b6b","#6e5f52"],mantel:"#5a3a22",floor:"#3a2b22",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["window:snow","stockings"],
+{n:"Cottage Classic",s:"O Holy Night",img:"art/01-cottage.webp",loop:"loops/01.mp4",hud:{yt:[1.4,7.6,21],g:[27.8,17.2,11.3,24.5],d:[60.8,17.2,6.2,22.7],note:[27,73,7],glow:[38.5,39,22.7,30.6]},cat:{src:"loops/01-cat.mp4",r:[48.07,69.853,37.64,30.147]},wall:["#5b4a3e","#4c3d33"],pat:"stone",frame:["#8c7b6b","#6e5f52"],mantel:"#5a3a22",floor:"#3a2b22",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["window:snow","stockings"],
  m:{bpm:84,w:"triangle",oct:0,g:.22,bass:"C2",dr:"",n:"E4 1.5,E4 .5,E4 1,G4 3,G4 1,A4 1,A4 1,F4 1,A4 1,C5 3,G4 3,E4 1.5,D4 .5,C4 1,E4 1.5,F4 .5,E4 1,C4 1,G3 3,- 2"}},
-{n:"Christmas Toy Shop",s:"We Wish You a Merry Christmas",sign:1,ghost:1,vwHere:1,img:"art/02-shop.webp",loop:"loops/02.mp4",vwImg:"art/02-shop-vw-car.png",hud:{yt:[72,19.5,27],g:[26.3,57.6,5,22],d:[11.6,49.5,7.8,19],note:[67.5,88.5,5.5],vw:[30.22,83.09,10.03,13.97],glow:[41.2,56.4,16.5,28],ghost:[49.5,57.5,4.5],sign:[45.4,43,9.2,6]},wall:["#5a1f22","#4a181b"],pat:"paper",frame:["#c9a24a","#9a7a30"],mantel:"#3a2416",floor:"#2e1d14",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["window:snow","garland","toys","candles"],
+{n:"Christmas Toy Shop",s:"We Wish You a Merry Christmas",sign:1,ghost:1,vwHere:1,img:"art/02-shop.webp",loop:"loops/02.mp4",vwImg:"art/02-shop-vw-car.png",hud:{yt:[72,19.5,27],g:[26.3,57.6,5,22],d:[11.6,49.5,7.8,19],note:[72,75,5.5],vw:[30.22,83.09,10.03,13.97],glow:[41.2,56.4,16.5,28],ghost:[49.5,57.5,4.5],sign:[45.4,43,9.2,6]},wall:["#5a1f22","#4a181b"],pat:"paper",frame:["#c9a24a","#9a7a30"],mantel:"#3a2416",floor:"#2e1d14",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["window:snow","garland","toys","candles"],
  m:{bpm:104,w:"triangle",oct:0,g:.2,bass:"G2",dr:"",box:1,n:"D4 1,G4 1,G4 .5,A4 .5,G4 .5,F#4 .5,E4 1,E4 1,E4 1,A4 1,A4 .5,B4 .5,A4 .5,G4 .5,F#4 1,D4 1,D4 1,B4 1,B4 .5,C5 .5,B4 .5,A4 .5,G4 1,E4 1,D4 .5,D4 .5,E4 1,A4 1,F#4 1,G4 3"}},
-{n:"Neon Cyberpunk",s:"Carol of the Bells",wall:["#160c2a","#1f1038"],pat:"panel",frame:["#2b2b44","#1b1b2e"],mantel:"#2b2b44",floor:"#0e0a1a",fire:["#3a0a5a","#c21fe0","#3de0ff","#e6fdff"],dec:["window:rain","neon"],
+{n:"Neon Cyberpunk",s:"Carol of the Bells",img:"art/03-neon.webp",loop:"loops/03.mp4",hud:{yt:[14.8,31.8,24.3],g:[0.3,69,9,20],d:[23,3,15,19],note:[88,62,6.5],glow:[43,22,14,52]},wall:["#160c2a","#1f1038"],pat:"panel",frame:["#2b2b44","#1b1b2e"],mantel:"#2b2b44",floor:"#0e0a1a",fire:["#3a0a5a","#c21fe0","#3de0ff","#e6fdff"],dec:["window:rain","neon"],
  m:{bpm:150,w:"sawtooth",oct:0,g:.12,bass:"G2",dr:"synth",echo:1,n:"Bb4 1,A4 .5,Bb4 .5,G4 1,Bb4 1,A4 .5,Bb4 .5,G4 1,Bb4 1,A4 .5,Bb4 .5,G4 1,Bb4 1,A4 .5,Bb4 .5,G4 1,D5 1,C5 .5,D5 .5,Bb4 1,D5 1,C5 .5,D5 .5,Bb4 1"}},
-{n:"Gregorian Monastery",s:"Veni, Veni, Emmanuel",wall:["#6a6a62","#5a5a53"],pat:"stone",frame:["#9a978a","#7d7a6f"],mantel:"#7d7a6f",floor:"#3e3d38",fire:["#5a1a05","#c8501a","#f0a040","#fff0c0"],dec:["window:snow","candles"],
+{n:"Gregorian Monastery",s:"Veni, Veni, Emmanuel",img:"art/04-monastery.webp",loop:"loops/04.mp4",hud:{yt:[7,24,21],g:[17.5,55,16,34],d:[71.5,23,7,16],note:[79.5,75,6.5],glow:[43,60,20,26]},wall:["#6a6a62","#5a5a53"],pat:"stone",frame:["#9a978a","#7d7a6f"],mantel:"#7d7a6f",floor:"#3e3d38",fire:["#5a1a05","#c8501a","#f0a040","#fff0c0"],dec:["window:snow","candles"],
  m:{bpm:66,w:"sine",oct:0,g:.28,bass:"E2",dr:"",echo:1,n:"E4 1,G4 1,B4 1,B4 1,B4 1,A4 1,C5 1,B4 1,A4 1,G4 2,A4 1,B4 1,G4 1,E4 1,G4 1,A4 1,F#4 1,E4 1,D4 1,E4 3"}},
-{n:"Dark Yule",s:"Coventry Carol",wall:["#1c1210","#24160f"],pat:"brick",frame:["#2a2a2a","#151515"],mantel:"#1a1a1a",floor:"#120c0a",fire:["#3a0505","#9a1010","#e03a1a","#ffb070"],dec:["holly","ravens"],
+{n:"Dark Yule",s:"Coventry Carol",img:"art/05-dark-yule.webp",loop:"loops/05.mp4",hud:{yt:[6.2,8,21],g:[0.3,45,9,50],d:[56.5,19,6.5,21],note:[70,73,6.5],glow:[42,60,15,29]},wall:["#1c1210","#24160f"],pat:"brick",frame:["#2a2a2a","#151515"],mantel:"#1a1a1a",floor:"#120c0a",fire:["#3a0505","#9a1010","#e03a1a","#ffb070"],dec:["holly","ravens"],
  m:{bpm:60,w:"sawtooth",oct:-1,g:.12,bass:"G1",dr:"",n:"G4 1,G4 1,F#4 1,G4 2,Bb4 1,A4 2,G4 1,F#4 2,G4 3,A4 1,Bb4 1,C5 1,Bb4 2,A4 1,G4 2,F#4 1,G4 3"}},
-{n:"Dickens Parlor",s:"God Rest Ye Merry, Gentlemen",wall:["#5a1f2a","#4a1822"],pat:"paper",frame:["#e8dcc6","#c9bba2"],mantel:"#e8dcc6",floor:"#3a2418",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["clock","garland"],
+{n:"Dickens Parlor",s:"God Rest Ye Merry, Gentlemen",img:"art/06-dickens.webp",loop:"loops/06.mp4",hud:{yt:[7,14,20],g:[1,54,24,44],d:[56,31,11.5,14],note:[76,58,6.5],glow:[41,60,15,31]},wall:["#5a1f2a","#4a1822"],pat:"paper",frame:["#e8dcc6","#c9bba2"],mantel:"#e8dcc6",floor:"#3a2418",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["clock","garland"],
  m:{bpm:104,w:"square",oct:0,g:.1,bass:"E2",dr:"",n:"E4 1,E4 1,B4 1,B4 1,A4 1,G4 1,F#4 1,E4 1,D4 1,E4 1,F#4 1,G4 1,A4 1,B4 3"}},
-{n:"Punk Garage",s:"Jingle Bells",wall:["#3a3f3a","#2f332f"],pat:"block",frame:["#555b55","#3c403c"],mantel:"#444",floor:"#1e201e",fire:["#5a1a05","#e05a12","#ffb03c","#fff0b0"],dec:["graffiti","amp"],
+{n:"Punk Garage",s:"Jingle Bells",img:"art/07-punk.webp",loop:"loops/07.mp4",hud:{yt:[5.3,26.5,23],g:[67,45,9,43],d:[33.5,21,9,15],note:[58,75,6.5],glow:[42,54,20,25]},wall:["#3a3f3a","#2f332f"],pat:"block",frame:["#555b55","#3c403c"],mantel:"#444",floor:"#1e201e",fire:["#5a1a05","#e05a12","#ffb03c","#fff0b0"],dec:["graffiti","amp"],
  m:{bpm:190,w:"square",oct:0,g:.1,bass:"C2",dr:"rock",n:"E4 1,E4 1,E4 2,E4 1,E4 1,E4 2,E4 1,G4 1,C4 1.5,D4 .5,E4 4,F4 1,F4 1,F4 1.5,F4 .5,F4 1,E4 1,E4 1,E4 .5,E4 .5,E4 1,D4 1,D4 1,E4 1,D4 2,G4 2"}},
-{n:"Americana Cabin",s:"Go Tell It on the Mountain",wall:["#6a4024","#5a361e"],pat:"log",frame:["#7a6a5a","#5e5044"],mantel:"#4a2e18",floor:"#33221a",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["window:snow","quilt"],
+{n:"Americana Cabin",s:"Go Tell It on the Mountain",img:"art/08-cabin.webp",loop:"loops/08.mp4",hud:{yt:[0.6,4.5,20.5],g:[16.3,37,12,57],d:[59.5,11,11,18],note:[88,57,6.5],glow:[42,48,17,34]},wall:["#6a4024","#5a361e"],pat:"log",frame:["#7a6a5a","#5e5044"],mantel:"#4a2e18",floor:"#33221a",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["window:snow","quilt"],
  m:{bpm:112,w:"triangle",oct:0,g:.24,bass:"C2",dr:"brush",n:"E4 1,E4 1,D4 1,C4 1,A3 2,G3 2,C4 1,D4 1,E4 1,E4 1,D4 1,C4 1,D4 3,- 1,E4 1,E4 1,D4 1,C4 1,A3 2,G3 2,C4 1,D4 1,E4 1,D4 1,C4 4"}},
-{n:"1985 Den",s:"Deck the Halls",wall:["#6a4a2a","#5a3e22"],pat:"panel",frame:["#9a8a6a","#7a6c52"],mantel:"#5a3e22",floor:"#5a3a3a",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["tv"],
+{n:"1985 Den",s:"Deck the Halls",img:"art/09-den.webp",loop:"loops/09.mp4",hud:{yt:[7.5,37.2,20.5],g:[18.5,79,21.5,14],d:[77,46.5,7,17],note:[45,77,6.5],glow:[42,52,17,26]},wall:["#6a4a2a","#5a3e22"],pat:"panel",frame:["#9a8a6a","#7a6c52"],mantel:"#5a3e22",floor:"#5a3a3a",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["tv"],
  m:{bpm:132,w:"square",oct:0,g:.1,bass:"C2",dr:"chip",n:"G4 1.5,F4 .5,E4 1,D4 1,C4 1,D4 1,E4 1,C4 1,D4 .5,E4 .5,F4 .5,D4 .5,E4 1.5,D4 .5,C4 1,B3 1,C4 2"}},
-{n:"Andersen Garret",s:"In Dulci Jubilo",wall:["#3a3448","#2e2a3a"],pat:"plank",frame:["#2a2a2a","#1a1a1a"],mantel:"#3a3030",floor:"#241e2a",fire:["#5a1a05","#c04a12","#f09a3c","#ffe9a6"],dec:["window:roofs","matches"],small:1,
- m:{bpm:96,w:"triangle",oct:1,g:.18,bass:"",dr:"",box:1,n:"F4 1,F4 1,A4 1,Bb4 1,C5 2,D5 1,C5 2,C5 1,F4 1,F4 1,A4 1,Bb4 1,C5 2,D5 1,C5 3"}},
-{n:"Posada Courtyard",s:"Villancico (placeholder)",wall:["#c07a4a","#b06c40"],pat:"adobe",frame:["#8a5a3a","#704830"],mantel:"#704830",floor:"#5a3a26",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["papel","luminarias"],
+{n:"Posada Courtyard",s:"Villancico (placeholder)",img:"art/10-posada.webp",loop:"loops/10.mp4",hud:{yt:[69.5,21,23],g:[0.8,9,19,35],d:[35,24,13,16],note:[67.5,75,6.5],glow:[42,60,16,24]},wall:["#c07a4a","#b06c40"],pat:"adobe",frame:["#8a5a3a","#704830"],mantel:"#704830",floor:"#5a3a26",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["papel","luminarias"],
  m:{bpm:120,w:"triangle",oct:0,g:.22,bass:"G2",dr:"shaker",n:"G4 .5,B4 .5,D5 .5,B4 .5,C5 .5,A4 .5,F#4 .5,A4 .5,G4 .5,B4 .5,D5 .5,G5 .5,F#5 1,D5 1,E5 .5,C5 .5,A4 .5,C5 .5,B4 .5,G4 .5,D4 .5,F#4 .5,G4 2"}},
-{n:"Apollo 8 Orbit",s:"Silent Night",wall:["#3a3e44","#30343a"],pat:"metal",frame:["#6a6e74","#50545a"],mantel:"#50545a",floor:"#24272b",fire:["#3a0a05","#c03a12","#ff8a3c","#ffd0a0"],dec:["window:earth","panel"],small:1,
+{n:"Apollo 8 Orbit",s:"Silent Night",img:"art/11-apollo.webp",loop:"loops/11.mp4",hud:{yt:[1.8,19,24.5],g:[77.5,71,19,17],d:[54.5,2,7.5,20],note:[31.5,24,6.5],glow:[36,25,29,54]},wall:["#3a3e44","#30343a"],pat:"metal",frame:["#6a6e74","#50545a"],mantel:"#50545a",floor:"#24272b",fire:["#3a0a05","#c03a12","#ff8a3c","#ffd0a0"],dec:["window:earth","panel"],small:1,
  m:{bpm:72,w:"sine",oct:0,g:.26,bass:"C2",dr:"",echo:1,n:"G4 1.5,A4 .5,G4 1,E4 3,G4 1.5,A4 .5,G4 1,E4 3,D5 2,D5 1,B4 3,C5 2,C5 1,G4 3,A4 2,A4 1,C5 1.5,B4 .5,A4 1,G4 1.5,A4 .5,G4 1,E4 3"}},
-{n:"Alpine Lodge",s:"O Tannenbaum",wall:["#7a5a3a","#6a4c30"],pat:"log",frame:["#8a8478","#6e695f"],mantel:"#5a3e26",floor:"#3a2a1c",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["window:storm","skis"],
+{n:"Alpine Lodge",s:"O Tannenbaum",img:"art/12-alpine.webp",loop:"loops/12.mp4",hud:{yt:[74.4,14,25],g:[13,12,10,54],d:[35,19,31,12],note:[32,76,6.5],glow:[40,51,18,33]},wall:["#7a5a3a","#6a4c30"],pat:"log",frame:["#8a8478","#6e695f"],mantel:"#5a3e26",floor:"#3a2a1c",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["window:storm","skis"],
  m:{bpm:100,w:"square",oct:0,g:.1,bass:"G2",dr:"oompah",n:"D4 1,G4 .75,G4 .25,G4 1.5,A4 .5,B4 .75,B4 .25,B4 1.5,B4 .5,A4 .5,B4 .5,C5 1,F#4 1,A4 1,G4 2"}},
-{n:"Nutcracker Workshop",s:"Sugar Plum Fairy",wall:["#3a2a4a","#30223e"],pat:"paper",frame:["#c9a24a","#9a7a30"],mantel:"#7a2a2a",floor:"#2a1e2e",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["toys"],
+{n:"Nutcracker Workshop",s:"Sugar Plum Fairy",img:"art/13-nutcracker.webp",loop:"loops/13.mp4",hud:{yt:[10.3,8,20],g:[38.5,24,11,22],d:[60,33,7,14],note:[16,66,6.5],glow:[41,64,20,27]},wall:["#3a2a4a","#30223e"],pat:"paper",frame:["#c9a24a","#9a7a30"],mantel:"#7a2a2a",floor:"#2a1e2e",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["toys"],
  m:{bpm:84,w:"sine",oct:1,g:.2,bass:"E2",dr:"",box:1,n:"B4 .5,G4 .5,B4 .5,A#4 .5,F#4 1,A#4 .5,A4 .5,F4 1,A4 .5,G#4 .5,G4 1,F#4 .5,G4 .5,E4 2"}},
-{n:"Tropical Christmas",s:"Joy to the World",wall:["#2a6a8a","#f0d8a0"],pat:"beach",frame:["#c8a878","#a88a5e"],mantel:"#a88a5e",floor:"#e8c890",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["palm"],open:1,
+{n:"Tropical Christmas",s:"Joy to the World",img:"art/14-tropical.webp",loop:"loops/14.mp4",hud:{yt:[0.8,13,21.5],g:[0.5,55,14,38],d:[65.8,43,14,48],note:[36,78,6.5],glow:[47,59,14,25]},wall:["#2a6a8a","#f0d8a0"],pat:"beach",frame:["#c8a878","#a88a5e"],mantel:"#a88a5e",floor:"#e8c890",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["palm"],open:1,
  m:{bpm:116,w:"triangle",oct:0,g:.22,bass:"C2",dr:"calypso",n:"C5 1.5,B4 .5,A4 1,G4 1.5,F4 .5,E4 1,D4 1,C4 3,G4 1,A4 3,A4 1,B4 3,B4 1,C5 3"}},
-{n:"Enchanted Glade",s:"What Child Is This (Greensleeves)",wall:["#1e3a2e","#173026"],pat:"stone",frame:["#6a7a6a","#4e5c4e"],mantel:"#3a4a2a",floor:"#14201a",fire:["#0a3a4a","#2a9ab0","#9af0e0","#f0fff8"],dec:["window:aurora","mushrooms"],
+{n:"Enchanted Glade",s:"What Child Is This (Greensleeves)",img:"art/15-glade.webp",loop:"loops/15.mp4",hud:{yt:[9,57,21],g:[77,71,22,18],d:[36.5,29,15,11],note:[63,76,6.5],glow:[37,60,19,24]},wall:["#1e3a2e","#173026"],pat:"stone",frame:["#6a7a6a","#4e5c4e"],mantel:"#3a4a2a",floor:"#14201a",fire:["#0a3a4a","#2a9ab0","#9af0e0","#f0fff8"],dec:["window:aurora","mushrooms"],
  m:{bpm:84,w:"triangle",oct:0,g:.22,bass:"A2",dr:"",echo:1,n:"A4 1,C5 2,D5 1,E5 1.5,F5 .5,E5 1,D5 2,B4 1,G4 1.5,A4 .5,B4 1,C5 2,A4 1,A4 1.5,G#4 .5,A4 1,B4 2,G#4 1,E4 2"}},
-{n:"The Yule Room",s:"Midwinter drone",locked:1,wall:["#2a2018","#211912"],pat:"plank",frame:["#4a4038","#332c26"],mantel:"#3a2a1c",floor:"#1a140f",fire:["#4a1205","#b8400f","#f08a30","#ffd890"],dec:["shields","frost"],
+{n:"The Yule Room",s:"Fjord",locked:1,img:"art/16-yule.webp",loop:"loops/16.mp4",hud:{yt:[9,28,20],g:[21.5,1,13,21],d:[34.5,21,14.5,14],note:[73,76,6.5],glow:[41,46,20,37]},wall:["#2a2018","#211912"],pat:"plank",frame:["#4a4038","#332c26"],mantel:"#3a2a1c",floor:"#1a140f",fire:["#4a1205","#b8400f","#f08a30","#ffd890"],dec:["shields","frost"],
  m:{bpm:48,w:"sawtooth",oct:-1,g:.07,bass:"D1",dr:"frame",det:14,n:"- 4,D3 3,A3 1,C4 4,A3 4,- 4,D3 2,F3 2,E3 4,D3 4"}}
 ];
 
 /* ---------- music: opening MP3s per fireplace, then YouTube ----------
    Order matches H. Files live in audio/NAME.mp3. Empty list = built-in synth.
    YT: paste a YouTube video or live-stream link for each fireplace (or leave ""). */
-const MUSIC=[["caruso-o-holy-night-1916","piano-medley-1"],["piano-medley-1"],["hip-hop-beat","chill-hop-loop"],["choir"],["dark-christmas"],["patten-night-before-christmas-1914","piano-medley-3"],["remix-2"],["edison-jingle-bells-1898","remix-3"],["chill-hop","chill-hop-short-1","chill-hop-short-2"],["sacrament"],["remix-7"],["milky-way"],["cinematic","remix-8"],["remix-6"],["remix-7"],[],[]];
+const MUSIC=[["caruso-o-holy-night-1916","piano-medley-1"],["piano-medley-1"],["hip-hop-beat","chill-hop-loop"],["choir"],["dark-christmas"],["patten-night-before-christmas-1914","piano-medley-3"],["remix-2"],["edison-jingle-bells-1898","remix-3"],["chill-hop","chill-hop-short-1","chill-hop-short-2"],["remix-7"],["milky-way"],["cinematic","remix-8"],["remix-6"],["remix-7"],["sacrament"],["fjord-nordic","freyja"]];
 const YT=[
  ["https://youtu.be/y_ho_Hv2WFs","https://youtu.be/8cLc3W8aYrk"],  // Cottage: Nemo 1940s snowy night, then Nemo live
  ["https://youtu.be/D5WwpD7ujII","https://youtu.be/a5MkQi86E0I"],  // Christmas Shop: Winter Night by Christmas Village, then 1940s oldies in another room
@@ -244,7 +255,6 @@ const YT=[
  ["https://youtu.be/gGrwX50jX9Q","https://youtu.be/6VnpOabdR1c","https://youtu.be/uiJZvvaRzHc"],  // Punk: Punk-O-Matic 2, Punk Goes Christmas, then the old mix
  "https://youtu.be/YIPHTYVJp7o",  // Americana: bluegrass
  "https://youtu.be/N5wtgibX6kk",  // 1985 Den: vaporwave (plays on the CRT)
- "https://youtu.be/bhPqVyzWb14",  // Andersen Garret: Nemo 1950s
  "https://youtu.be/RySOIoSDh5g",  // Posada: villancicos
  ["https://youtu.be/ToHhQUhdyBY","https://youtu.be/l71OJY6_rz8"],  // Apollo 8: NASA Christmas Eve broadcast, then sci-fi ambient
  "https://youtu.be/vedbQiFdIKk",  // Alpine: ski lodge slow jazz
@@ -252,7 +262,7 @@ const YT=[
  "https://youtu.be/81q23n3aDMk",  // Tropical: steel pan & calypso
  "https://youtu.be/_29yM0ktH0g",  // Enchanted Glade: Ethereal Yule (goes straight to the window)
  ""];  // The Yule Room: keep the drone
-const LABEL={"caruso-o-holy-night-1916":"Enrico Caruso, O Holy Night (1916)","patten-night-before-christmas-1914":"Cora Mel Patten, The Night Before Christmas (1914)","edison-jingle-bells-1898":"Edison Male Quartette, Jingle Bells (1898)","piano-medley-1":"Christmas piano medley","piano-medley-3":"Christmas piano medley","remix-2":"Christmas remix","remix-3":"Christmas remix","remix-6":"Christmas remix","remix-7":"Christmas remix","remix-8":"Christmas remix","choir":"Christmas choir","dark-christmas":"Dark Christmas","sacrament":"The Sacrament of Christmas Night","milky-way":"Through the Milky Way","cinematic":"Christmas Cinematic","hip-hop-beat":"Christmas hip-hop beat","chill-hop":"Xmas chill hop","chill-hop-loop":"Xmas chill hop","chill-hop-short-1":"Xmas chill hop","chill-hop-short-2":"Xmas chill hop"};
+const LABEL={"fjord-nordic":"Fjord","freyja":"Freyja","caruso-o-holy-night-1916":"Enrico Caruso, O Holy Night (1916)","patten-night-before-christmas-1914":"Cora Mel Patten, The Night Before Christmas (1914)","edison-jingle-bells-1898":"Edison Male Quartette, Jingle Bells (1898)","piano-medley-1":"Christmas piano medley","piano-medley-3":"Christmas piano medley","remix-2":"Christmas remix","remix-3":"Christmas remix","remix-6":"Christmas remix","remix-7":"Christmas remix","remix-8":"Christmas remix","choir":"Christmas choir","dark-christmas":"Dark Christmas","sacrament":"The Sacrament of Christmas Night","milky-way":"Through the Milky Way","cinematic":"Christmas Cinematic","hip-hop-beat":"Christmas hip-hop beat","chill-hop":"Xmas chill hop","chill-hop-loop":"Xmas chill hop","chill-hop-short-1":"Xmas chill hop","chill-hop-short-2":"Xmas chill hop"};
 const ytList=i=>[].concat(YT[i]||[]).map(u=>({id:ytId(u),start:+((String(u).match(/[?&]t=(\d+)/)||[])[1]||0)})).filter(v=>v.id);
 const ytId=u=>{const m=String(u||"").match(/(?:v=|youtu\.be\/|embed\/|live\/|shorts\/)([\w-]{11})/)||String(u||"").match(/^([\w-]{11})$/);return m?m[1]:""};
 const onClaude=/claude\.ai|claudeusercontent|anthropic/i.test(location.hostname+document.referrer);
