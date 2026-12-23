@@ -47,7 +47,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 #stkG{left:28%;top:36%;width:8.5%}
 #stkC{left:63.5%;top:36%;width:8.5%}
 #vw{left:31%;top:23%;width:7%;display:none}
-#sign{position:absolute;left:59%;top:27.6%;width:10%;display:none;pointer-events:none}
+#sign{position:absolute;left:59%;top:27.6%;width:10%;display:none;pointer-events:none;background:none;border:0;padding:0;margin:0;font:inherit;z-index:2}
+#sign span{width:100%;box-sizing:border-box}
+#sign.story{pointer-events:auto;cursor:pointer}
+#sign.plaque.story span{color:#ffe9b8;box-shadow:0 0 0 2px #c98f3f,0 0 14px #ffb84a88}
+#sign.story:hover span,#sign.story:focus-visible span{background:#6b431f;color:#fff}
 #sign.plaque span{background:#4a2c18;border:0;color:#f3d9a4;height:100%;display:grid;place-content:center;font-family:"Pixelify Sans",monospace;font-weight:700;line-height:1.1;text-shadow:1px 1px 0 #1c0f06}
 #sign span{display:block;background:#3a2a1c;border:2px solid #8a6a3a;color:#e9d2a0;font-size:clamp(9px,1.25vw,17px);text-align:center;padding:1px 2px;line-height:1.05}
 @keyframes glint{0%,86%,100%{filter:brightness(1)}90%{filter:brightness(1.8)}}
@@ -91,7 +95,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   </button>
   <div id="ytWin" hidden><iframe id="ytFrame" title="Music video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
   <div id="ghostO" aria-hidden="true">ᚦ</div>
-  <div id="sign" aria-hidden="true"><span>Last Tour<br>5:36</span></div>
+  <button id="sign" type="button" data-nav="5" disabled><span>Last Tour<br>5:36</span></button>
 </div></div>
 
 <style>
@@ -144,7 +148,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 
 <style>
-#veil{position:fixed;inset:0;z-index:10;display:none;place-items:center;background:rgba(0,0,0,.6);padding:16px}
+#veil{position:fixed;inset:0;z-index:14;display:none;place-items:center;background:rgba(0,0,0,.6);padding:16px}
 #veil.on{display:grid}
 #panel{position:relative;width:min(920px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--parch);color:var(--parink);border:6px solid #6b4a2b;border-radius:8px;padding:clamp(18px,3vw,40px);box-shadow:0 20px 60px #000}
 #panel h2{font-family:"Pixelify Sans",sans-serif;font-size:clamp(30px,4vw,48px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
@@ -171,10 +175,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ch .row button{font-size:34px;min-height:64px;padding:8px 30px}
 #flash{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:#06121c;color:var(--ice);font-size:min(60vh,60vw);font-family:serif;line-height:1}
 .sImg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;image-rendering:pixelated;border-radius:6px;margin:4px 0 14px;background:#000}
-#cine{position:fixed;inset:0;z-index:12;display:none;cursor:pointer}
+#cine{position:fixed;inset:0;z-index:12;display:none;cursor:pointer;background:#000;transition:background-color .7s}
+#cine.live{background:transparent}
+#cine.hold #cineCtl{display:none}
 #cine.on{display:block}
 .cv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
-.cv{position:absolute;inset:0;background:#000 center/cover no-repeat;image-rendering:pixelated;opacity:0;transition:opacity 1.6s ease}
+.cv{position:absolute;inset:0;background:#000 center/cover no-repeat;image-rendering:pixelated;opacity:0;transition:opacity .7s ease}
 .cv.on{opacity:1}
 .cardMsg{font-size:1.15em;line-height:1.55}
 .cardSig{font-size:1.25em;text-align:right;font-style:italic;margin-top:.4em}
@@ -232,10 +238,8 @@ const H=[
  m:{bpm:120,w:"triangle",oct:0,g:.22,bass:"G2",dr:"shaker",n:"G4 .5,B4 .5,D5 .5,B4 .5,C5 .5,A4 .5,F#4 .5,A4 .5,G4 .5,B4 .5,D5 .5,G5 .5,F#5 1,D5 1,E5 .5,C5 .5,A4 .5,C5 .5,B4 .5,G4 .5,D4 .5,F#4 .5,G4 2"}},
 {n:"Apollo 8 Orbit",s:"Silent Night",img:"art/11-apollo.webp",loop:"loops/11.mp4",hud:{yt:[1.8,19,24.5],g:[77.5,71,19,17],d:[54.5,2,7.5,20],note:[31.5,24,6.5],glow:[36,25,29,54]},wall:["#3a3e44","#30343a"],pat:"metal",frame:["#6a6e74","#50545a"],mantel:"#50545a",floor:"#24272b",fire:["#3a0a05","#c03a12","#ff8a3c","#ffd0a0"],dec:["window:earth","panel"],small:1,
  m:{bpm:72,w:"sine",oct:0,g:.26,bass:"C2",dr:"",echo:1,n:"G4 1.5,A4 .5,G4 1,E4 3,G4 1.5,A4 .5,G4 1,E4 3,D5 2,D5 1,B4 3,C5 2,C5 1,G4 3,A4 2,A4 1,C5 1.5,B4 .5,A4 1,G4 1.5,A4 .5,G4 1,E4 3"}},
-{n:"Alpine Lodge",s:"O Tannenbaum",img:"art/12-alpine.webp",loop:"loops/12.mp4",hud:{yt:[74.4,14,25],g:[13,12,10,54],d:[35,19,31,12],note:[32,76,6.5],glow:[40,51,18,33]},wall:["#7a5a3a","#6a4c30"],pat:"log",frame:["#8a8478","#6e695f"],mantel:"#5a3e26",floor:"#3a2a1c",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["window:storm","skis"],
+{n:"Alpine Lodge",s:"O Tannenbaum",img:"art/12-alpine.webp",loop:"loops/12.mp4",hud:{yt:[74.4,14,25],g:[13,12,10,54],d:[35,19,31,12],note:[59,79,6.5],glow:[40,51,18,33]},wall:["#7a5a3a","#6a4c30"],pat:"log",frame:["#8a8478","#6e695f"],mantel:"#5a3e26",floor:"#3a2a1c",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["window:storm","skis"],
  m:{bpm:100,w:"square",oct:0,g:.1,bass:"G2",dr:"oompah",n:"D4 1,G4 .75,G4 .25,G4 1.5,A4 .5,B4 .75,B4 .25,B4 1.5,B4 .5,A4 .5,B4 .5,C5 1,F#4 1,A4 1,G4 2"}},
-{n:"Nutcracker Workshop",s:"Sugar Plum Fairy",img:"art/13-nutcracker.webp",loop:"loops/13.mp4",hud:{yt:[10.3,8,20],g:[38.5,24,11,22],d:[60,33,7,14],note:[16,66,6.5],glow:[41,64,20,27]},wall:["#3a2a4a","#30223e"],pat:"paper",frame:["#c9a24a","#9a7a30"],mantel:"#7a2a2a",floor:"#2a1e2e",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["toys"],
- m:{bpm:84,w:"sine",oct:1,g:.2,bass:"E2",dr:"",box:1,n:"B4 .5,G4 .5,B4 .5,A#4 .5,F#4 1,A#4 .5,A4 .5,F4 1,A4 .5,G#4 .5,G4 1,F#4 .5,G4 .5,E4 2"}},
 {n:"Tropical Christmas",s:"Joy to the World",img:"art/14-tropical.webp",loop:"loops/14.mp4",hud:{yt:[0.8,13,21.5],g:[0.5,55,14,38],d:[65.8,43,14,48],note:[36,78,6.5],glow:[47,59,14,25]},wall:["#2a6a8a","#f0d8a0"],pat:"beach",frame:["#c8a878","#a88a5e"],mantel:"#a88a5e",floor:"#e8c890",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["palm"],open:1,
  m:{bpm:116,w:"triangle",oct:0,g:.22,bass:"C2",dr:"calypso",n:"C5 1.5,B4 .5,A4 1,G4 1.5,F4 .5,E4 1,D4 1,C4 3,G4 1,A4 3,A4 1,B4 3,B4 1,C5 3"}},
 {n:"Enchanted Glade",s:"What Child Is This (Greensleeves)",img:"art/15-glade.webp",loop:"loops/15.mp4",hud:{yt:[9,57,21],g:[77,71,22,18],d:[36.5,29,15,11],note:[63,76,6.5],glow:[37,60,19,24]},wall:["#1e3a2e","#173026"],pat:"stone",frame:["#6a7a6a","#4e5c4e"],mantel:"#3a4a2a",floor:"#14201a",fire:["#0a3a4a","#2a9ab0","#9af0e0","#f0fff8"],dec:["window:aurora","mushrooms"],
@@ -247,7 +251,7 @@ const H=[
 /* ---------- music: opening MP3s per fireplace, then YouTube ----------
    Order matches H. Files live in audio/NAME.mp3. Empty list = built-in synth.
    YT: paste a YouTube video or live-stream link for each fireplace (or leave ""). */
-const MUSIC=[["caruso-o-holy-night-1916","piano-medley-1"],["piano-medley-1"],["hip-hop-beat","chill-hop-loop"],["choir"],["dark-christmas"],["patten-night-before-christmas-1914","piano-medley-3"],["remix-2"],["edison-jingle-bells-1898","remix-3"],["chill-hop","chill-hop-short-1","chill-hop-short-2"],["remix-7"],["milky-way"],["cinematic","remix-8"],["remix-6"],["remix-7"],["sacrament"],["fjord-nordic","freyja"]];
+const MUSIC=[["caruso-o-holy-night-1916","piano-medley-1"],["piano-medley-1"],["hip-hop-beat","chill-hop-loop"],["choir"],["dark-christmas"],["patten-night-before-christmas-1914","piano-medley-3"],["remix-2"],["edison-jingle-bells-1898","remix-3"],["chill-hop","chill-hop-short-1","chill-hop-short-2"],["remix-7"],["milky-way"],["cinematic","remix-8"],["remix-7"],["sacrament"],["fjord-nordic","freyja"]];
 const YT=[
  ["https://youtu.be/y_ho_Hv2WFs","https://youtu.be/8cLc3W8aYrk"],  // Cottage: Nemo 1940s snowy night, then Nemo live
  ["https://youtu.be/D5WwpD7ujII","https://youtu.be/a5MkQi86E0I"],  // Christmas Shop: Winter Night by Christmas Village, then 1940s oldies in another room
@@ -261,7 +265,6 @@ const YT=[
  "https://youtu.be/RySOIoSDh5g",  // Posada: villancicos
  ["https://youtu.be/ToHhQUhdyBY","https://youtu.be/l71OJY6_rz8"],  // Apollo 8: NASA Christmas Eve broadcast, then sci-fi ambient
  "https://youtu.be/vedbQiFdIKk",  // Alpine: ski lodge slow jazz
- ["https://youtu.be/YJZpJaykEpc","https://youtu.be/ya4DasxL47g"],  // Nutcracker: English National Ballet (PBS), then NYC Ballet
  "https://youtu.be/81q23n3aDMk",  // Tropical: steel pan & calypso
  "https://youtu.be/_29yM0ktH0g",  // Enchanted Glade: Ethereal Yule (goes straight to the window)
  ""];  // The Yule Room: keep the drone
@@ -337,13 +340,14 @@ function stopTrack(){if(!track)return;const tr=track;track=null;tr.alive=false;c
 function tapeStop(){if(!ac)return;const o=ac.createOscillator(),e=ac.createGain();o.type="sawtooth";o.frequency.setValueAtTime(420,ac.currentTime);o.frequency.exponentialRampToValueAtTime(40,ac.currentTime+.3);e.gain.setValueAtTime(.05,ac.currentTime);e.gain.linearRampToValueAtTime(0,ac.currentTime+.32);o.connect(e);e.connect(master);o.start();o.stop(ac.currentTime+.35);hit(master,ac.currentTime,"hat")}
 function musicBox(){if(!ac)return;const out=ac.createGain();out.gain.value=1;out.connect(master);let t=ac.currentTime+.05;
   for(const[n,b]of parse("A5 1,A5 .5,G5 .5,A5 1,C6 1,A5 2,G5 1,F5 .5,G5 .5,A5 1,G5 3"))if(n!=="-"){tone(out,hz(n),t,.45*b,"sine",.22,0,1);tone(out,hz(n)*2,t,.45*b,"triangle",.05,0,1);t+=.45*b}}
-function iceCrack(){if(!ac)return;for(let i=0;i<5;i++)hit(master,ac.currentTime+i*.04,"snare");const o=ac.createOscillator(),e=ac.createGain();o.type="sine";o.frequency.setValueAtTime(1800,ac.currentTime);o.frequency.exponentialRampToValueAtTime(200,ac.currentTime+1.2);e.gain.setValueAtTime(.12,ac.currentTime);e.gain.exponentialRampToValueAtTime(.001,ac.currentTime+1.3);o.connect(e);e.connect(master);o.start();o.stop(ac.currentTime+1.4)}
 function setMute(v){muted=v;store.set("muted",v);au.muted=v;const sa=document.getElementById("sAu");if(sa)sa.muted=v;ytCmd(v?"mute":"unMute");if(master)master.gain.setTargetAtTime(v?0:.9,ac.currentTime,.05);$("#mute").textContent=v?"Unmute":"Mute";$("#mute").setAttribute("aria-pressed",String(v))}
 
 /* ---------- songs + YouTube ---------- */
 const au=new Audio();au.preload="auto";let pl=0,songTok=0,duck=false,ytOn=false,usingSynth=false;
 function stopSongs(){songTok++;au.onended=au.onerror=null;au.pause();au.removeAttribute("src");try{au.load()}catch(e){}}
-function vol(){au.volume=duck?.3:1;ytCmd("setVolume",[duck?30:100])}
+let duckTo=.3,volHeld=false;
+function vol(){const v=duck?duckTo:1;au.volume=v;ytCmd("setVolume",[Math.round(80*v)]);
+  if(duck&&au.volume>v+.05&&!au.paused){au.pause();volHeld=true}else if(!duck&&volHeld){volHeld=false;if(au.src)au.play().catch(()=>{})}} /* iPhones ignore .volume, so the song waits instead */
 function synthFallback(){usingSynth=true;playTrack(H[cur].m);$("#nowSong").textContent="♪ "+H[cur].s}
 function startMusic(){stopSongs();hideYT();stopTrack();usingSynth=false;pl=0;if(!MUSIC[cur].length){if(ytList(cur).length&&!onClaude){ytErr=0;showYT(0)}else synthFallback();return}playSong()}
 let playSong=playSongReal;
@@ -364,7 +368,7 @@ window.addEventListener("message",e=>{if(!ytOn||!/youtube/.test(e.origin))return
   if(d.event==="onError")nextYT(true);else if(d.event==="onStateChange"&&d.info===0)nextYT(false);else if(d.event==="infoDelivery"&&d.info&&d.info.playerState===0)nextYT(false)});
 function hideYT(){clearInterval(ytPing);if(!ytOn)return;ytOn=false;$("#ytFrame").src="about:blank";$("#ytWin").hidden=true}
 function ytCmd(func,args){if(!ytOn)return;try{$("#ytFrame").contentWindow.postMessage(JSON.stringify({event:"command",func,args:args||[]}),"*")}catch(e){}}
-function setDuck(v){duck=v;vol();if(track&&track.out&&ac)track.out.gain.setTargetAtTime(v?.3:1,ac.currentTime,.1)}
+function setDuck(v,to){duck=v;duckTo=to||.3;vol();if(track&&track.out&&ac)track.out.gain.setTargetAtTime(v?duckTo:1,ac.currentTime,.1)}
 $("#skip").onclick=()=>{if(usingSynth||ytOn)return;pl++;playSong()};
 
 /* ---------- drawing ---------- */
@@ -455,7 +459,7 @@ function layout(h){const st=$("#stage"),bg=$("#bg");HOTS.forEach(s=>{const e=$(s
   else{st.classList.remove("imgmode");bg.style.display="none";bg.removeAttribute("src");$("#glow").style.display="none";$("#envLbl").textContent="Card"}}
 function setHearth(i,quiet){cur=(i+H.length)%H.length;const h=H[cur];drawBg();layout(h);
   $("#nowName").textContent=h.n;$("#nowSong").textContent="♪ "+h.s;
-  {const sg=$("#sign"),u=h.img&&h.hud;sg.style.display=h.sign&&(!h.img||u.sign)?"block":"none";if(u&&u.sign){place("#sign",u.sign);sg.classList.add("plaque");sg.querySelector("span").style.fontSize=($("#stage").clientWidth*.0125)+"px"}else{sg.classList.remove("plaque");["left","top","width","height"].forEach(k=>sg.style[k]="");sg.querySelector("span").style.fontSize=""}}ghost=null;$("#ghostO").classList.remove("on");updVW();ghostNext=performance.now()+(TEST?3000:12000);
+  {const sg=$("#sign"),u=h.img&&h.hud;sg.style.display=h.sign&&(!h.img||u.sign)?"block":"none";if(u&&u.sign){place("#sign",u.sign);sg.classList.add("plaque");sg.querySelector("span").style.fontSize=($("#stage").clientWidth*.0125)+"px"}else{sg.classList.remove("plaque");["left","top","width","height"].forEach(k=>sg.style[k]="");sg.querySelector("span").style.fontSize=""}}ghost=null;$("#ghostO").classList.remove("on");updVW();signLink();ghostNext=performance.now()+(TEST?3000:12000);
   const src=h.loop||"";vid.style.display="none";vid.onloadeddata=()=>{vid.style.display="block";$("#glow").style.display="none";vid.play().catch(()=>{});catArm()};vid.onerror=()=>{vid.style.display="none"};if(src)vid.src=src;else{vid.pause();vid.removeAttribute("src")}catSetup(h);altSetup(h);
   if(!quiet){staticT=performance.now()+300;tapeStop()}
   if(lit)startMusic()}
@@ -584,13 +588,13 @@ function beep(f,d,w,g){if(!ac)return;const o=ac.createOscillator(),e=ac.createGa
 const chime=()=>{beep(880,.25);setTimeout(()=>beep(1320,.35),110)},thud=()=>beep(140,.3,"triangle",.3),buzz=()=>beep(110,.8,"square",.12);
 function pick(){const pool=(ch.level==="Mix"?[...WORDS.Easy,...WORDS.Medium,...WORDS.Hard]:WORDS[ch.level]).filter(w=>!ch.used.has(w));
   if(!pool.length){ch.used.clear();return pick()}const w=pool[Math.random()*pool.length|0];ch.used.add(w);return w}
-function chSetup(){setDuck(true);const opt=(k,vals)=>vals.map(v=>`<button class="${ch[k]==v?"":"alt"}" data-k="${k}" data-v="${v}">${k==="secs"?v+" seconds":v}</button>`).join("");
+function chSetup(){setDuck(true,.1);const opt=(k,vals)=>vals.map(v=>`<button class="${ch[k]==v?"":"alt"}" data-k="${k}" data-v="${v}">${k==="secs"?v+" seconds":v}</button>`).join("");
   openPanel(`<h2 id="pTitle">Charades</h2><p>One guesser stands with their back to the TV. Everyone else acts out what’s on screen — no talking! Press <b>Got it</b> when they guess it, <b>Pass</b> to skip.</p><p class="note">On a remote: ▶ is Got it, ◀ is Pass.</p><p>Round length</p><div class="row">${opt("secs",[60,90])}</div><p>Difficulty</p><div class="row">${opt("level",["Easy","Medium","Hard","Mix"])}</div><div class="row"><button id="chGo">Start the round</button></div>`);
-  setDuck(true);pb.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{ch[b.dataset.k]=b.dataset.k==="secs"?+b.dataset.v:b.dataset.v;chSetup();pb.querySelector(`[data-k="${b.dataset.k}"][data-v="${b.dataset.v}"]`).focus()});
+  setDuck(true,.1);pb.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{ch[b.dataset.k]=b.dataset.k==="secs"?+b.dataset.v:b.dataset.v;chSetup();pb.querySelector(`[data-k="${b.dataset.k}"][data-v="${b.dataset.v}"]`).focus()});
   $("#chGo").onclick=chRound}
 function chRound(){ch.got=[];ch.passed=[];ch.left=ch.secs;ch.word=pick();
   openPanel(`<div class="ch"><div class="chBar"><i id="chFill"></i></div><p class="chT" id="chT">${ch.secs}</p><p class="chW" id="chW"></p><p class="chS" id="chS">Score: 0</p><div class="row ctr"><button id="chPass" class="alt">◀ Pass</button><button id="chGot">Got it! ▶</button></div></div>`);
-  setDuck(true);$("#chW").textContent=ch.word;$("#chGot").onclick=()=>chMark(true);$("#chPass").onclick=()=>chMark(false);$("#chGot").focus();
+  setDuck(true,.1);$("#chW").textContent=ch.word;$("#chGot").onclick=()=>chMark(true);$("#chPass").onclick=()=>chMark(false);$("#chGot").focus();
   panelKey=e=>{if(e.key==="ArrowRight"){e.preventDefault();chMark(true);return true}if(e.key==="ArrowLeft"){e.preventDefault();chMark(false);return true}return false};
   caption("Go!",1500);
   ch.iv=setInterval(()=>{ch.left--;const t=$("#chT");if(!t){chStop();return}t.textContent=ch.left;$("#chFill").style.width=(ch.left/ch.secs*100)+"%";
@@ -598,7 +602,7 @@ function chRound(){ch.got=[];ch.passed=[];ch.left=ch.secs;ch.word=pick();
 function chMark(ok){if(!ch.iv)return;(ok?ch.got:ch.passed).push(ch.word);ok?chime():thud();ch.word=pick();$("#chW").textContent=ch.word;$("#chS").textContent="Score: "+ch.got.length}
 function chEnd(){caption("Time’s up!",2500);const li=(a,m)=>a.map(w=>`<li>${m} ${esc(w)}</li>`).join("");
   openPanel(`<h2 id="pTitle">Time’s up! Score: ${ch.got.length}</h2><ul>${li(ch.got,"✓")}${li(ch.passed,"✗")}</ul><div class="row"><button id="chNext">Next team</button><button id="chMenu" class="alt">Change settings</button><button id="chDone" class="alt">Back to the fire</button></div>`);
-  setDuck(true);$("#chNext").onclick=chRound;$("#chMenu").onclick=chSetup;$("#chDone").onclick=closePanel}
+  setDuck(true,.1);$("#chNext").onclick=chRound;$("#chMenu").onclick=chSetup;$("#chDone").onclick=closePanel}
 $("#stkC").onclick=drinksHome;
 
 /* ---------- drinks & food ---------- */
@@ -641,11 +645,11 @@ function drinkCard(i){const d=DRINKS[i],n=need(d),list=n.map(([k])=>ING[k]);
   $("#bk").onclick=drinksHome}
 
 /* ---------- story ---------- */
-const FLOW=["c1","c2","?","c3","?","c4a","?","c4b","swap","c4c","c5"];
+const FLOW=["c1","c2","?","c3","?","c4a","c4b","c4c","c5"];
 let step=0;
 /* story art: chapter id -> image (drop files in art/story/ and list them here) */
 const SIMG={c1:[[0,"01-exterior"],[27,"02-counter"]],c2:[[0,"03-victorian"]],c3:[[0,"04-square"]],c4a:[[0,"05-stairs"]],c4b:[[0,"06b-egg"],[19,"06-yule"]],c4c:[[0,"07-swap"]],c5:[[0,"08-new-room"]],leave:[[0,"09-leave"]]};
-const SMOV=new Set(["01-exterior","02-counter","02-counter-pre","03-victorian","04-square","05-stairs","06-yule","06b-egg","07-swap","08-new-room","09-leave","s-aurora","s-awake","s-burn","s-crackle","s-desk","s-door","s-eggman","s-eye","s-hands","s-ironwood","s-krampus","s-longhouse","s-manor","s-newroom","s-quiet","s-ropes","s-skater","s-stairs2","s-steam","s-village"]); /* scenes with a motion loop (art/story/NAME.mp4) */
+const SMOV=new Set(["01-exterior","02-counter","02-counter-pre","03-victorian","04-square","05-stairs","06-yule","06b-egg","07-swap","08-new-room","09-leave","s-aurora","s-awake","s-burn","s-crackle","s-crawl","s-door","s-eggman","s-eye","s-hands","s-ironwood","s-krampus","s-longhouse","s-manor","s-newroom","s-quiet","s-ropes","s-skater","s-stairs2","s-steam","s-village"]); /* scenes with a motion loop (art/story/NAME.mp4) */
 const sVid=n=>`<video src="art/story/${n}.mp4" poster="art/story/${n}.webp" autoplay muted loop playsinline disablepictureinpicture aria-hidden="true"></video>`;
 const sImg=n=>SMOV.has(n)?sVid(n).replace("<video ",'<video class="sImg" '):`<img class="sImg" src="art/story/${n}.webp" alt="" loading="lazy">`;
 function chapterHTML(c,idx){const im=SIMG[c.id]||[],head=`<h2 id="pTitle">${esc(c.title)}</h2>`+im.filter(x=>x[0]===0).map(x=>sImg(x[1])).join(""),body=c.p.map((t,k)=>im.filter(x=>k&&x[0]===k).map(x=>sImg(x[1])).join("")+`<p>${esc(t)}</p>`).join("");
@@ -653,35 +657,54 @@ function chapterHTML(c,idx){const im=SIMG[c.id]||[],head=`<h2 id="pTitle">${esc(
 /* ---------- listened chapters: audio + scenes + captions ---------- */
 const CINE=/*CINE*/null||{};
 const cine=$("#cine"),sAu=$("#sAu");let cineI=-1,cineC=null,cineRaf=0,cvFront="cvA",cineScene="";
-function cineShow(n){if(n===cineScene)return;cineScene=n;const back=cvFront==="cvA"?"cvB":"cvA",f=$("#"+cvFront),b=$("#"+back);
-  if(n==="live"){f.classList.remove("on");b.classList.remove("on");return}
-  b.textContent="";b.classList.remove("title");if(n.startsWith("title:")){b.style.backgroundImage="none";b.classList.add("title");b.textContent=n.slice(6)}else{b.style.backgroundImage=`url(art/story/${n}.webp)`;if(SMOV.has(n))b.innerHTML=sVid(n)}b.classList.add("on");f.classList.remove("on");cvFront=back;setTimeout(()=>{if(!f.classList.contains("on"))f.textContent=""},1700)}
+let cineTok=0;
+function cineShow(n){if(n===cineScene)return;const first=cineScene==="";cineScene=n;const tok=++cineTok,back=cvFront==="cvA"?"cvB":"cvA",f=$("#"+cvFront),b=$("#"+back);
+  f.classList.remove("on");b.classList.remove("on");setTimeout(()=>{if(!f.classList.contains("on"))f.textContent=""},800);
+  if(n==="live"){cine.classList.add("live");return}
+  cine.classList.remove("live");
+  setTimeout(()=>{if(tok!==cineTok)return;b.textContent="";b.classList.remove("title");
+    if(n.startsWith("title:")){b.style.backgroundImage="none";b.classList.add("title");b.textContent=n.slice(6)}else{b.style.backgroundImage=`url(art/story/${n}.webp)`;if(SMOV.has(n))b.innerHTML=sVid(n)}
+    void b.offsetWidth;b.classList.add("on");cvFront=back},first?60:720)}
 function cineTick(){if(!cineC)return;const t=sAu.currentTime;let sc="live",cp="";
   for(const x of cineC.scenes)if(x[0]<=t)sc=x[1];for(const x of cineC.caps)if(x[0]<=t)cp=x[1];
-  cineShow(sc);{const nx=cineC.scenes.find(x=>x[0]>t&&x[0]-t<8);if(nx&&cineC.pre!==nx[1]){cineC.pre=nx[1];if(!/^(live|title:)/.test(nx[1])){new Image().src=`art/story/${nx[1]}.webp`;if(SMOV.has(nx[1]))fetch(`art/story/${nx[1]}.mp4`).catch(()=>{})}}}const ce=$("#cineCap"),want=ccOn?cp:"";if(ce.textContent!==want)ce.textContent=want;cineRaf=requestAnimationFrame(cineTick)}
-function cinePlay(i,c){cineI=i;cineC=c;if(muted)setMute(false);closePanel();document.body.classList.add("cineOn");cine.classList.add("on");cine.classList.remove("paused");
-  stopSongs();hideYT();stopTrack();cineScene="";$("#cvA").classList.remove("on");$("#cvB").classList.remove("on");
-  sAu.muted=muted;sAu.src=c.audio;sAu.currentTime=0;sAu.play().catch(()=>cine.classList.add("paused"));cancelAnimationFrame(cineRaf);cineTick()}
-function cineStop(){cancelAnimationFrame(cineRaf);sAu.pause();cineC=null;cine.classList.remove("on","paused");document.body.classList.remove("cineOn");$("#cineCap").textContent=""}
-function cineToggle(){if(sAu.paused){sAu.play().catch(()=>{});cine.classList.remove("paused")}else{sAu.pause();cine.classList.add("paused")}}
+  cineShow(sc);{const nx=cineC.scenes.find(x=>x[0]>t&&x[0]-t<8);if(nx&&cineC.pre!==nx[1]){cineC.pre=nx[1];if(!/^(live|title:)/.test(nx[1])){new Image().src=`art/story/${nx[1]}.webp`;if(SMOV.has(nx[1]))fetch(`art/story/${nx[1]}.mp4`).catch(()=>{})}}}const ce=$("#cineCap"),want=ccOn?cp:"";if(cineI>=0&&Math.abs(t-spotT)>2){spotT=t;store.set("spot",{i:cineI,t:Math.floor(t)})}if(ce.textContent!==want)ce.textContent=want;cineRaf=requestAnimationFrame(cineTick)}
+let spotT=0;
+function cineClear(){cineTok++;cineScene="";cine.classList.remove("live","paused");for(const k of["#cvA","#cvB"])$(k).classList.remove("on")}
+function cinePlay(i,c,t0){onClose=null;cineI=i;cineC=c;if(muted)setMute(false);closePanel();document.body.classList.add("cineOn");cine.classList.add("on");cine.classList.remove("hold");
+  stopSongs();hideYT();stopTrack();cineClear();spotT=t0||0;if(i>=0&&(i>0||t0))store.set("spot",{i,t:Math.floor(t0||0)});
+  sAu.muted=muted;sAu.src=c.audio;sAu.currentTime=t0||0;if(t0)sAu.addEventListener("loadedmetadata",()=>{if(Math.abs(sAu.currentTime-t0)>1)sAu.currentTime=t0},{once:true});sAu.play().catch(()=>cine.classList.add("paused"));cancelAnimationFrame(cineRaf);cineTick()}
+/* between chapters the screen stays black instead of flashing the shop */
+function cineHold(){cancelAnimationFrame(cineRaf);sAu.pause();cineC=null;cineClear();$("#cineCap").textContent="";document.body.classList.add("cineOn");cine.classList.add("on","hold")}
+function cineStop(){cancelAnimationFrame(cineRaf);sAu.pause();cineC=null;cineTok++;cineScene="";cine.classList.remove("on","paused","hold","live");document.body.classList.remove("cineOn");$("#cineCap").textContent=""}
+/* the Yule Room's music, under the "go further?" choice */
+function menuMusic(){stopSongs();hideYT();stopTrack();usingSynth=false;const tok=songTok;au.src="audio/fjord-nordic.mp3";au.muted=muted;duck=false;au.volume=.85;au.onended=()=>{if(tok===songTok){au.currentTime=0;au.play().catch(()=>{})}};au.play().catch(()=>{})}
+function cineToggle(){if(!cineC)return;if(sAu.paused){sAu.play().catch(()=>{});cine.classList.remove("paused")}else{sAu.pause();cine.classList.add("paused")}}
 function cineSeek(d){sAu.currentTime=Math.max(0,Math.min((sAu.duration||1e9)-0.5,sAu.currentTime+d))}
-function cineExit(){cineStop();startMusic()}
-sAu.onended=()=>{const i=cineI;cineStop();if(i<0){startMusic();caption("The shop is closed. The fire keeps burning.",5000);return}runStory(i+1)};
+function cineExit(){cineStop();signLink();startMusic()}
+sAu.onended=()=>{const i=cineI;if(i<0){cineStop();signLink();startMusic();caption("The shop is closed. The fire keeps burning.",5000);return}cineHold();runStory(i+1)};
 $("#cPlay").onclick=e=>{e.stopPropagation();cineToggle()};$("#cBack").onclick=e=>{e.stopPropagation();cineSeek(-10)};$("#cFwd").onclick=e=>{e.stopPropagation();cineSeek(10)};$("#cExit").onclick=e=>{e.stopPropagation();cineExit()};
 cine.addEventListener("click",()=>cineToggle());
-function runStory(i){step=i;const s=FLOW[i];if(s===undefined){finishStory();return}
-  if(CINE[s]){cinePlay(i,CINE[s]);return}
-  if(!sAu.paused||cineC)cineStop();if(i>0&&au.paused&&!ytOn&&!usingSynth)startMusic();
-  if(s==="?"){let n=10;openPanel(`<h2 id="pTitle">“You wish to go further?”</h2><div class="row"><button id="go">Go further</button><button id="leave" class="alt">Leave the shop</button></div><p class="timer" id="tm">Going further in 10…</p>`,null);
+function runStory(i,t0){step=i;const s=FLOW[i];if(s===undefined){finishStory();return}
+  if(CINE[s]){cinePlay(i,CINE[s],t0);return}
+  if(s==="?"){cineHold();store.set("spot",{i:i+1,t:0});menuMusic();let n=10;const quit=()=>{cineStop();signLink();startMusic()};
+    openPanel(`<h2 id="pTitle">“You wish to go further?”</h2><div class="row"><button id="go">Go further</button><button id="leave" class="alt">Leave the shop</button></div><p class="timer" id="tm">Going further in 10…</p>`,quit);
     $("#go").onclick=()=>runStory(i+1);$("#leave").onclick=leave;
     choiceT=setInterval(()=>{n--;const t=$("#tm");if(t)t.textContent="Going further in "+n+"…";if(n<=0){clearInterval(choiceT);runStory(i+1)}},1000);return}
-  if(s==="swap"){veil.classList.remove("on");const f=$("#flash");f.classList.remove("on");void f.offsetWidth;f.classList.add("on");iceCrack();setTimeout(()=>{f.classList.remove("on");runStory(i+1)},1800);return}
+  if(cineC||cine.classList.contains("on"))cineStop();if(i>0&&au.paused&&!ytOn&&!usingSynth)startMusic();
   const c=STORY.find(x=>x.id===s);openPanel(chapterHTML(c),null);
   const cr=$("#crank");if(cr)cr.onclick=()=>{musicBox();caption("♪ In the Bleak Midwinter",3000)};
   $("#cont").onclick=()=>runStory(i+1)}
 function leave(){if(CINE.leave){cinePlay(-1,CINE.leave);return}openPanel(`<h2 id="pTitle">The Shop Door</h2>`+sImg("09-leave")+LEAVE.map(t=>`<p>${esc(t)}</p>`).join("")+`<div class="row"><button id="back">Back to the fire</button></div>`);$("#back").onclick=closePanel}
-function finishStory(){store.set("vw",true);store.set("yule",true);closePanel();layout(H[cur]);updVW();const y=H.findIndex(h=>h.locked);if(y>=0)setHearth(y);caption("The Yule Room is open now. You’ll find it at the end of the row.",6000)}
-function openStory(){if(!STORY)return;ghost=null;$("#ghostO").classList.remove("on");ghostNext=performance.now()+(TEST?8000:45000);if(lastFocus===null)lastFocus=document.activeElement;runStory(0)}
+function finishStory(){store.set("vw",true);store.set("yule",true);store.set("spot",null);onClose=null;closePanel();layout(H[cur]);updVW();const y=H.findIndex(h=>h.locked);if(y>=0)setHearth(y);
+  if(cine.classList.contains("on")){setTimeout(()=>cine.classList.add("live"),500);setTimeout(cineStop,1300)}caption("The Yule Room is open now. You’ll find it at the end of the row.",6000)}
+const PLACE={c1:"the front of the shop",c2:"the Victorian room",c3:"the square",c4a:"the Yule room",c4b:"the Yule room",c4c:"the Yule room",c5:"the new room"};
+function openStory(){if(!STORY)return;ghost=null;$("#ghostO").classList.remove("on");ghostNext=performance.now()+(TEST?8000:45000);if(lastFocus===null)lastFocus=document.activeElement;
+  const sp=store.get("spot",null);if(!sp||!CINE[FLOW[sp.i]]||(sp.i===0&&sp.t<15)){runStory(0);return}
+  openPanel(`<h2 id="pTitle">Welcome back</h2><p>Last time you were in ${PLACE[FLOW[sp.i]]}.</p><div class="row"><button id="spGo">Pick up where I left off</button><button id="spNew" class="alt">Start from the beginning</button></div>`,null);
+  $("#spGo").onclick=()=>runStory(sp.i,Math.max(0,sp.t-3));$("#spNew").onclick=()=>runStory(0)}
+/* the "Last Tour" sign turns into a way back into the story once it has been heard (or left partway) */
+function signLink(){const g=$("#sign"),sp=store.get("spot",null),on=store.get("yule",false)||!!(sp&&(sp.i>0||sp.t>=15));g.disabled=!on;g.classList.toggle("hot",on);g.classList.toggle("story",on);g.querySelector("span").innerHTML=on?"Last Tour<br>▶ Story":"Last Tour<br>5:36";g.setAttribute("aria-label",on?"Listen to the story":"Last Tour: 5:36")}
+$("#sign").onclick=e=>{e.stopPropagation();openStory()};
 $("#vw").onclick=()=>caption("“Strauss, I’ve had the loveliest idea. I think it’s time we made a new room.”",6000);
 
 $("#stage").addEventListener("click",e=>{if(ac&&ac.state!=="running")ac.resume().catch(()=>{});if(lit&&!usingSynth&&!ytOn&&au.paused&&au.src)au.play().catch(()=>{});})
@@ -691,7 +714,7 @@ $("#ghostO").addEventListener("click",e=>{e.stopPropagation();if(ghost)openStory
 const navOrder=()=>[...document.querySelectorAll("#stage .hot, #bar button")].filter(b=>b.offsetParent!==null&&getComputedStyle(b).display!=="none");
 document.addEventListener("keydown",e=>{
   if($("#gate").style.display!=="none"){if(e.key==="Enter"||e.key===" "){e.preventDefault();$("#light").click()}return}
-  if(cine.classList.contains("on")){
+  if(cineC&&cine.classList.contains("on")){
     if(e.key==="Enter"||e.key===" "){e.preventDefault();cineToggle()}
     else if(e.key==="ArrowLeft"){e.preventDefault();cineSeek(-10)}
     else if(e.key==="ArrowRight"){e.preventDefault();cineSeek(10)}
