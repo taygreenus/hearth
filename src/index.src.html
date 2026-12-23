@@ -320,7 +320,7 @@ async function goPT(){if(PT)return;noTr();const d=await(await fetch("lang/pt.jso
 if(/[#&?]lang=pt/.test(location.href))setTimeout(()=>goPT().catch(()=>{}));
 /* personal cards: the link carries a key (#c=...) that unlocks one encrypted message; the page itself holds only ciphertext */
 const CARDS=/*CARDS*/null||{cards:{},generic:""};let CARD=null,bookK="";
-const BOOK=""; /* web address of the guestbook script; the guestbook stays hidden while this is empty */
+const BOOK="https://script.google.com/macros/s/AKfycbzFFJ0BWio5hL4-m_7TMIekKkaPpTWNUPbxElgnkKvELg9w7l1i5YLCBT3g0wxeM5eN/exec"; /* web address of the guestbook script; empty it to hide the guestbook */
 const b64u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const sha=async s=>new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)));
 (async()=>{try{const m=/(?:^|[#&])c=([A-Za-z0-9_-]{16,})/.exec(location.hash);if(!m||!crypto.subtle)return;const t=m[1];
