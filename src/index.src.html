@@ -616,7 +616,7 @@ $("#env").onclick=()=>{openPanel(`<h2 id="pTitle">${esc(CARD&&CARD.g||(GUEST?"De
 let bkDraft="",bkSent=false;
 async function bookCall(o){const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);try{const r=await fetch(BOOK,{method:"POST",body:JSON.stringify({k:bookK,...o}),signal:c.signal});return await r.json()}finally{clearTimeout(t)}}
 function bookList(l){const d=t=>t?new Date(t).toLocaleDateString(PT?"pt-BR":"en-US",{month:"long",day:"numeric"}):"";const e=$("#bkList");if(!e)return;
-  e.innerHTML=[...l].reverse().map(x=>`<div class="bkE"><p class="bkM">${esc(x.m)}</p><p class="bkN">– ${esc(x.n)}<span>${esc(d(x.t))}</span></p></div>`).join("");$("#bkStat").textContent=l.length?"":"No messages yet. Yours can be the first!"}
+  e.innerHTML=[...l].reverse().map(x=>`<div class="bkE"><p class="bkM">${esc(PT&&x.n==="Taylor"&&x.m.startsWith("Welcome to the guestbook")?PT.welcome:x.m)}</p><p class="bkN">– ${esc(x.n)}<span>${esc(d(x.t))}</span></p></div>`).join("");$("#bkStat").textContent=l.length?"":"No messages yet. Yours can be the first!"}
 function openBook(){openPanel(`<h2 id="pTitle">The Guestbook</h2><p>Leave a note for everyone who got this card.</p>
   <label class="bkL"><span>Your name</span><input id="bkName" maxlength="60" autocomplete="name"></label>
   <label class="bkL"><span>Your message</span><textarea id="bkMsg" rows="3" maxlength="600"></textarea></label>

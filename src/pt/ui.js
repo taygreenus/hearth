@@ -1,5 +1,6 @@
 module.exports={
 title:"16 Bits de Natal",
+welcome:"Bem-vindos ao livro de visitas, pessoal! Deixem um recado, se quiserem. Pode ser só para mim ou para todo mundo ver. Feliz Natal e feliz Ano-Novo! 🎄✨",
 generic:"Oi, Feliz Natal! Espero que você goste deste cartãozinho digital de Natal. Tem lareiras divertidas para explorar, música e uma surpresinha secreta na loja de brinquedos, se você conseguir encontrar. Tudo de bom. Feliz Natal.",
 rooms:["Casinha Clássica","Loja de Brinquedos de Natal","Neon Cyberpunk","Mosteiro Gregoriano","Yule Sombrio","Sala de Dickens","Garagem Punk","Cabana Americana","Sala de 1985","Pátio da Posada","Órbita da Apollo 8","Chalé Alpino","Oficina da Anjy","Natal Tropical","Clareira Encantada","A Sala de Yule"],
 titles:{"Last Tour: 5:36":"Última visita: 5:36","The Victorian Room":"A Sala Vitoriana","The Square":"A Praça","Yule":"Yule","The New Room":"A Nova Sala","The Shop Door":"A Porta da Loja"},
