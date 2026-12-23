@@ -190,7 +190,7 @@ body.cineOn #stage .hot,body.cineOn #ghostO,body.cineOn #bar,body.cineOn #ytWin,
 <script>
 {
 const STORY=/*STORY*/null;
-const LEAVE=["Strauss looked at the door, then at the egg in his palm, then back at the door. “You know what? I’ve got plenty,” he said, laughing a little too loudly. Jökul fetched his coat without a word.","Outside, the nor’easter had teeth. Strauss sat in the Volkswagen with the engine running and turned the egg over in the dashboard light. It was warm. Warmer than it should have been. Behind the frosted window of the shop, a fire sent one spark up the chimney.","He drove off with his headlights on. He never did file the story.","The newspaper never heard from him again, either."];
+const LEAVE=["Strauss looked at the door, then at the egg in his palm, then back at the door. “You know what? I’ve got plenty,” he said, laughing a little too loudly. Jökul fetched his coat without a word.","Outside, the nor’easter had teeth. Strauss sat in the Volkswagen with the engine running and turned the egg over in the dashboard light. It was warm. Warmer than it should have been. Behind the frosted window of the shop, a fire sent one spark up the chimney.","He drove off with his headlights on. He never did file the story.","And the newspaper never heard from him again, either."];
 
 /* ---------- fireplaces ---------- */
 const H=[
@@ -653,7 +653,7 @@ function cineStop(){cancelAnimationFrame(cineRaf);sAu.pause();cineC=null;cine.cl
 function cineToggle(){if(sAu.paused){sAu.play().catch(()=>{});cine.classList.remove("paused")}else{sAu.pause();cine.classList.add("paused")}}
 function cineSeek(d){sAu.currentTime=Math.max(0,Math.min((sAu.duration||1e9)-0.5,sAu.currentTime+d))}
 function cineExit(){cineStop();startMusic()}
-sAu.onended=()=>{const i=cineI;cineStop();runStory(i+1)};
+sAu.onended=()=>{const i=cineI;cineStop();if(i<0){startMusic();caption("The shop is closed. The fire keeps burning.",5000);return}runStory(i+1)};
 $("#cPlay").onclick=e=>{e.stopPropagation();cineToggle()};$("#cBack").onclick=e=>{e.stopPropagation();cineSeek(-10)};$("#cFwd").onclick=e=>{e.stopPropagation();cineSeek(10)};$("#cExit").onclick=e=>{e.stopPropagation();cineExit()};
 cine.addEventListener("click",()=>cineToggle());
 function runStory(i){step=i;const s=FLOW[i];if(s===undefined){finishStory();return}
@@ -666,7 +666,7 @@ function runStory(i){step=i;const s=FLOW[i];if(s===undefined){finishStory();retu
   const c=STORY.find(x=>x.id===s);openPanel(chapterHTML(c),null);
   const cr=$("#crank");if(cr)cr.onclick=()=>{musicBox();caption("♪ In the Bleak Midwinter",3000)};
   $("#cont").onclick=()=>runStory(i+1)}
-function leave(){openPanel(`<h2 id="pTitle">The Shop Door</h2>`+sImg("09-leave")+LEAVE.map(t=>`<p>${esc(t)}</p>`).join("")+`<div class="row"><button id="back">Back to the fire</button></div>`);$("#back").onclick=closePanel}
+function leave(){if(CINE.leave){cinePlay(-1,CINE.leave);return}openPanel(`<h2 id="pTitle">The Shop Door</h2>`+sImg("09-leave")+LEAVE.map(t=>`<p>${esc(t)}</p>`).join("")+`<div class="row"><button id="back">Back to the fire</button></div>`);$("#back").onclick=closePanel}
 function finishStory(){store.set("vw",true);store.set("yule",true);closePanel();layout(H[cur]);updVW();const y=H.findIndex(h=>h.locked);if(y>=0)setHearth(y);caption("The Yule Room is open now. You’ll find it at the end of the row.",6000)}
 function openStory(){if(!STORY)return;ghost=null;$("#ghostO").classList.remove("on");ghostNext=performance.now()+(TEST?8000:45000);if(lastFocus===null)lastFocus=document.activeElement;runStory(0)}
 $("#vw").onclick=()=>caption("“Strauss, I’ve had the loveliest idea. I think it’s time we made a new room.”",6000);
