@@ -103,6 +103,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #cap.on{opacity:1}
 #bar{transition:opacity .5s,transform .5s}body.calm #bar{opacity:0;transform:translateY(100%);pointer-events:none}body.calm #cap{bottom:28px}
 @media(min-width:601px) and (max-width:1500px){#bar{gap:6px}#bar button{font-size:20px;padding:4px 11px;min-height:44px}#now{font-size:.86em}}
+@media(max-height:500px){#bar{gap:4px;padding:4px;flex-wrap:nowrap}#bar button{font-size:14px!important;padding:2px 8px!important;min-height:36px!important;white-space:nowrap}#now{font-size:14px;min-width:0!important}#now b{font-size:16px}#now small#nowSong{display:none}#cap{bottom:48px}}
 @media(max-width:600px){#bar button{font-size:20px;padding:4px 10px}#now{min-width:100%;order:-1}#cap{bottom:150px}}
 </style>
 <nav id="bar" aria-label="Fireplace controls">
@@ -161,7 +162,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .drk b{font-family:"Pixelify Sans",sans-serif;font-size:28px}.drk span{font-size:22px;opacity:.85}
 #panel h3{font-family:"Pixelify Sans",sans-serif;font-size:26px;margin:18px 0 6px}.ing{list-style:none;padding-left:0!important}.ing .miss{color:#a3261e;font-weight:700}
 .row button:disabled{opacity:.45;cursor:default}
-.ch{text-align:center}.chW{font-family:"Pixelify Sans",sans-serif;font-weight:700;font-size:clamp(44px,7vw,96px)!important;line-height:1.05;margin:10px auto 18px!important;max-width:none!important;text-wrap:balance}
+.ch{text-align:center;clear:both}.chW{font-family:"Pixelify Sans",sans-serif;font-weight:700;font-size:clamp(44px,7vw,96px)!important;line-height:1.05;margin:10px auto 18px!important;max-width:none!important;text-wrap:balance}
 .chW.mr{font-size:clamp(32px,4.4vw,60px)!important}
 .chT{font-size:44px!important;margin:6px 0 0!important}.chS{font-size:26px!important;opacity:.8}
 .chBar{height:14px;background:#d8c39a;border-radius:7px;overflow:hidden}.chBar i{display:block;height:100%;width:100%;background:#b3401a;transition:width 1s linear}
@@ -515,13 +516,13 @@ const MR=[
 ["Coca-Cola gave Santa his red suit.",0,"Santa wore red long before Coke’s 1931 ads. An 1821 New York picture book already dressed him in red."],
 ["The “X” in Xmas was invented to take Christ out of Christmas.",0,"X is the Greek letter chi, the first letter of Christos. English writers used “X’temmas” as early as 1551."],
 ["Christmas was once illegal in Massachusetts.",1,"From 1659 to 1681, celebrating it could cost you a five-shilling fine."],
-["England’s Parliament also banned Christmas.",1,"In 1647, along with Easter and Whitsun."],
+["England’s Parliament once banned Christmas.",1,"In 1647, along with Easter and Whitsun."],
 ["In 1914, WWI soldiers stopped fighting for Christmas and met in no man’s land.",1,"British and German troops sang carols, swapped food and buttons, and buried their dead."],
-["Some of those soldiers played football (soccer) together.",1,"Soldiers’ letters home confirm games in a few places, though most of the truce was handshakes and trading."],
+["During the 1914 Christmas Truce, some enemy soldiers played football (soccer) together.",1,"Soldiers’ letters home confirm games in a few places, though most of the truce was handshakes and trading."],
 ["Candy canes are shaped like a J for Jesus.",0,"A popular story, but historians have found no evidence for it."],
 ["Rudolph started out as a department-store giveaway.",1,"Montgomery Ward copywriter Robert L. May wrote him in 1939 for a free booklet."],
-["NORAD tracks Santa because of a wrong number in a Sears ad.",1,"In 1955, kids calling “Santa” reached Col. Harry Shoup’s air-defense hotline. He played along."],
-["The first song ever played in space was Jingle Bells.",1,"Gemini 6 astronauts played it on a smuggled harmonica and sleigh bells in December 1965."],
+["NORAD tracks Santa because of a wrong number in a Sears ad.",1,"In 1955, a child calling “Santa” reached Col. Harry Shoup’s air-defense center instead. The tradition grew from there."],
+["The first instruments ever played in space were for Jingle Bells.",1,"Gemini 6 astronauts played it on a smuggled harmonica and sleigh bells in December 1965."],
 ["Astronauts read from Genesis while orbiting the Moon on Christmas Eve.",1,"Apollo 8, 1968. Roughly one in four people on Earth tuned in."],
 ["Tinsel was originally made of real silver.",1,"It was invented in Nuremberg around 1610 from shredded silver, which tarnished in candlelight."],
 ["Santa’s reindeer first appeared in ’Twas the Night Before Christmas (1823).",0,"An 1821 New York booklet beat it by two years, with a single reindeer."],
@@ -642,11 +643,11 @@ const FLOW=["c1","c2","?","c3","?","c4a","?","c4b","swap","c4c","c5"];
 let step=0;
 /* story art: chapter id -> image (drop files in art/story/ and list them here) */
 const SIMG={c1:[[0,"01-exterior"],[27,"02-counter"]],c2:[[0,"03-victorian"]],c3:[[0,"04-square"]],c4a:[[0,"05-stairs"]],c4b:[[0,"06b-egg"],[19,"06-yule"]],c4c:[[0,"07-swap"]],c5:[[0,"08-new-room"]],leave:[[0,"09-leave"]]};
-const SMOV=new Set(["01-exterior","06b-egg","02-counter","02-counter-pre","03-victorian","04-square","05-stairs","06-yule","08-new-room","09-leave"]); /* scenes with a motion loop (art/story/NAME.mp4) */
+const SMOV=new Set(["01-exterior","02-counter","02-counter-pre","03-victorian","04-square","05-stairs","06-yule","06b-egg","07-swap","08-new-room","09-leave","s-aurora","s-awake","s-burn","s-crackle","s-desk","s-door","s-eggman","s-eye","s-hands","s-ironwood","s-krampus","s-longhouse","s-manor","s-newroom","s-quiet","s-ropes","s-skater","s-stairs2","s-steam","s-village"]); /* scenes with a motion loop (art/story/NAME.mp4) */
 const sVid=n=>`<video src="art/story/${n}.mp4" poster="art/story/${n}.webp" autoplay muted loop playsinline disablepictureinpicture aria-hidden="true"></video>`;
 const sImg=n=>SMOV.has(n)?sVid(n).replace("<video ",'<video class="sImg" '):`<img class="sImg" src="art/story/${n}.webp" alt="" loading="lazy">`;
 function chapterHTML(c,idx){const im=SIMG[c.id]||[],head=`<h2 id="pTitle">${esc(c.title)}</h2>`+im.filter(x=>x[0]===0).map(x=>sImg(x[1])).join(""),body=c.p.map((t,k)=>im.filter(x=>k&&x[0]===k).map(x=>sImg(x[1])).join("")+`<p>${esc(t)}</p>`).join("");
-  return head+`<p class="note">Read-along text. Taylor’s narration will play here.</p>`+(c.crank?`<div class="row"><button id="crank">Turn the crank</button></div>`:"")+body+`<div class="row"><button id="cont">Continue</button></div>`}
+  return head+``+(c.crank?`<div class="row"><button id="crank">Turn the crank</button></div>`:"")+body+`<div class="row"><button id="cont">Continue</button></div>`}
 /* ---------- listened chapters: audio + scenes + captions ---------- */
 const CINE=/*CINE*/null||{};
 const cine=$("#cine"),sAu=$("#sAu");let cineI=-1,cineC=null,cineRaf=0,cvFront="cvA",cineScene="";
@@ -655,7 +656,7 @@ function cineShow(n){if(n===cineScene)return;cineScene=n;const back=cvFront==="c
   b.textContent="";b.classList.remove("title");if(n.startsWith("title:")){b.style.backgroundImage="none";b.classList.add("title");b.textContent=n.slice(6)}else{b.style.backgroundImage=`url(art/story/${n}.webp)`;if(SMOV.has(n))b.innerHTML=sVid(n)}b.classList.add("on");f.classList.remove("on");cvFront=back;setTimeout(()=>{if(!f.classList.contains("on"))f.textContent=""},1700)}
 function cineTick(){if(!cineC)return;const t=sAu.currentTime;let sc="live",cp="";
   for(const x of cineC.scenes)if(x[0]<=t)sc=x[1];for(const x of cineC.caps)if(x[0]<=t)cp=x[1];
-  cineShow(sc);const ce=$("#cineCap"),want=ccOn?cp:"";if(ce.textContent!==want)ce.textContent=want;cineRaf=requestAnimationFrame(cineTick)}
+  cineShow(sc);{const nx=cineC.scenes.find(x=>x[0]>t&&x[0]-t<8);if(nx&&cineC.pre!==nx[1]){cineC.pre=nx[1];if(!/^(live|title:)/.test(nx[1])){new Image().src=`art/story/${nx[1]}.webp`;if(SMOV.has(nx[1]))fetch(`art/story/${nx[1]}.mp4`).catch(()=>{})}}}const ce=$("#cineCap"),want=ccOn?cp:"";if(ce.textContent!==want)ce.textContent=want;cineRaf=requestAnimationFrame(cineTick)}
 function cinePlay(i,c){cineI=i;cineC=c;if(muted)setMute(false);closePanel();document.body.classList.add("cineOn");cine.classList.add("on");cine.classList.remove("paused");
   stopSongs();hideYT();stopTrack();cineScene="";$("#cvA").classList.remove("on");$("#cvB").classList.remove("on");
   sAu.muted=muted;sAu.src=c.audio;sAu.currentTime=0;sAu.play().catch(()=>cine.classList.add("paused"));cancelAnimationFrame(cineRaf);cineTick()}
