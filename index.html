@@ -384,7 +384,7 @@ function startMusic(){stopSongs();hideYT();stopTrack();usingSynth=false;pl=0;if(
 let playSong=playSongReal;
 function playSongLoop(){const L=MUSIC[cur];if(!L.length){synthFallback();return}pl=pl%L.length;const keep=YT[cur];YT[cur]="";playSongReal();YT[cur]=keep}
 function playSongReal(){const list=MUSIC[cur],tok=++songTok;
-  if(pl>=list.length){if(ytList(cur).length&&!onClaude){ytErr=0;showYT(0);return}pl=0}
+  if(pl>=list.length){if(ytList(cur).length&&!onClaude){stopSongs();ytErr=0;showYT(0);return}pl=0}
   const name=list[pl];au.src="audio/"+name+".mp3";au.muted=muted;vol();$("#nowSong").textContent="♪ "+(LABEL[name]||name);
   au.onended=()=>{if(tok!==songTok)return;pl++;playSong()};
   au.onerror=()=>{if(tok!==songTok)return;stopSongs();synthFallback()};
@@ -401,7 +401,9 @@ window.addEventListener("message",e=>{if(!ytOn||!/youtube/.test(e.origin))return
 function hideYT(){clearInterval(ytPing);if(!ytOn)return;ytOn=false;clearTimeout(ytShowT);$("#ytWin").classList.remove("on");$("#ytFrame").src="about:blank";$("#ytWin").hidden=true}
 function ytCmd(func,args){if(!ytOn)return;try{$("#ytFrame").contentWindow.postMessage(JSON.stringify({event:"command",func,args:args||[]}),"*")}catch(e){}}
 function setDuck(v,to){duck=v;duckTo=to||.3;vol();if(track&&track.out&&ac)track.out.gain.setTargetAtTime(v?duckTo:1,ac.currentTime,.1)}
-$("#skip").onclick=()=>{if(usingSynth||ytOn)return;pl++;playSong()};
+$("#skip").onclick=()=>{if(usingSynth)return;
+  if(ytOn){const n=ytList(cur).length;if(ytIdx+1<n){showYT(ytIdx+1);return}if(!MUSIC[cur].length){if(n>1)showYT(0);return}hideYT();pl=0;playSong();return} /* after the last video, back to the first song */
+  pl++;playSong()};
 
 /* ---------- drawing ---------- */
 const cv=$("#scene"),cx=cv.getContext("2d");cx.imageSmoothingEnabled=false;
