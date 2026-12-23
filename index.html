@@ -240,6 +240,8 @@ const H=[
  m:{bpm:72,w:"sine",oct:0,g:.26,bass:"C2",dr:"",echo:1,n:"G4 1.5,A4 .5,G4 1,E4 3,G4 1.5,A4 .5,G4 1,E4 3,D5 2,D5 1,B4 3,C5 2,C5 1,G4 3,A4 2,A4 1,C5 1.5,B4 .5,A4 1,G4 1.5,A4 .5,G4 1,E4 3"}},
 {n:"Alpine Lodge",s:"O Tannenbaum",img:"art/12-alpine.webp",loop:"loops/12.mp4",hud:{yt:[74.4,14,25],g:[13,12,10,54],d:[35,19,31,12],note:[59,79,6.5],glow:[40,51,18,33]},wall:["#7a5a3a","#6a4c30"],pat:"log",frame:["#8a8478","#6e695f"],mantel:"#5a3e26",floor:"#3a2a1c",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["window:storm","skis"],
  m:{bpm:100,w:"square",oct:0,g:.1,bass:"G2",dr:"oompah",n:"D4 1,G4 .75,G4 .25,G4 1.5,A4 .5,B4 .75,B4 .25,B4 1.5,B4 .5,A4 .5,B4 .5,C5 1,F#4 1,A4 1,G4 2"}},
+{n:"Anjy’s Workshop",s:"Villancico",img:"art/13-anjy.webp",loop:"loops/13.mp4",hud:{yt:[5.8,54.3,24.4],g:[50.8,43.4,10.4,10],d:[44.5,57.5,9,8.5],note:[58.5,77,6.5],glow:[44,70,10,12]},wall:["#4a3a34","#3c2e2a"],pat:"block",frame:["#5a4a44","#3c302c"],mantel:"#5a2a1c",floor:"#2a1c14",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["papel","window:rain"],
+ m:{bpm:112,w:"square",oct:0,g:.1,bass:"G2",dr:"synth",echo:1,n:"G4 .5,B4 .5,D5 .5,B4 .5,C5 .5,A4 .5,F#4 .5,A4 .5,G4 .5,B4 .5,D5 .5,G5 .5,F#5 1,D5 1,E5 .5,C5 .5,A4 .5,C5 .5,B4 .5,G4 .5,D4 .5,F#4 .5,G4 2"}},
 {n:"Tropical Christmas",s:"Joy to the World",img:"art/14-tropical.webp",loop:"loops/14.mp4",hud:{yt:[0.8,13,21.5],g:[0.5,55,14,38],d:[65.8,43,14,48],note:[36,78,6.5],glow:[47,59,14,25]},wall:["#2a6a8a","#f0d8a0"],pat:"beach",frame:["#c8a878","#a88a5e"],mantel:"#a88a5e",floor:"#e8c890",fire:["#7a1a05","#e04a12","#ff9a3c","#ffe9a6"],dec:["palm"],open:1,
  m:{bpm:116,w:"triangle",oct:0,g:.22,bass:"C2",dr:"calypso",n:"C5 1.5,B4 .5,A4 1,G4 1.5,F4 .5,E4 1,D4 1,C4 3,G4 1,A4 3,A4 1,B4 3,B4 1,C5 3"}},
 {n:"Enchanted Glade",s:"What Child Is This (Greensleeves)",img:"art/15-glade.webp",loop:"loops/15.mp4",hud:{yt:[9,57,21],g:[77,71,22,18],d:[36.5,29,15,11],note:[63,76,6.5],glow:[37,60,19,24]},wall:["#1e3a2e","#173026"],pat:"stone",frame:["#6a7a6a","#4e5c4e"],mantel:"#3a4a2a",floor:"#14201a",fire:["#0a3a4a","#2a9ab0","#9af0e0","#f0fff8"],dec:["window:aurora","mushrooms"],
@@ -251,7 +253,7 @@ const H=[
 /* ---------- music: opening MP3s per fireplace, then YouTube ----------
    Order matches H. Files live in audio/NAME.mp3. Empty list = built-in synth.
    YT: paste a YouTube video or live-stream link for each fireplace (or leave ""). */
-const MUSIC=[["caruso-o-holy-night-1916","piano-medley-1"],["piano-medley-1"],["hip-hop-beat","chill-hop-loop"],["choir"],["dark-christmas"],["patten-night-before-christmas-1914","piano-medley-3"],["remix-2"],["edison-jingle-bells-1898","remix-3"],["chill-hop","chill-hop-short-1","chill-hop-short-2"],["remix-7"],["milky-way"],["cinematic","remix-8"],["remix-7"],["sacrament"],["fjord-nordic","freyja"]];
+const MUSIC=[["caruso-o-holy-night-1916","piano-medley-1"],["piano-medley-1"],["hip-hop-beat","chill-hop-loop"],["choir"],["dark-christmas"],["patten-night-before-christmas-1914","piano-medley-3"],["remix-2"],["edison-jingle-bells-1898","remix-3"],["chill-hop","chill-hop-short-1","chill-hop-short-2"],["remix-7"],["milky-way"],["cinematic","remix-8"],["chill-hop-loop"],["remix-7"],["sacrament"],["fjord-nordic","freyja"]];
 const YT=[
  ["https://youtu.be/y_ho_Hv2WFs","https://youtu.be/8cLc3W8aYrk"],  // Cottage: Nemo 1940s snowy night, then Nemo live
  ["https://youtu.be/D5WwpD7ujII","https://youtu.be/a5MkQi86E0I"],  // Christmas Shop: Winter Night by Christmas Village, then 1940s oldies in another room
@@ -265,6 +267,7 @@ const YT=[
  "https://youtu.be/RySOIoSDh5g",  // Posada: villancicos
  ["https://youtu.be/ToHhQUhdyBY","https://youtu.be/l71OJY6_rz8"],  // Apollo 8: NASA Christmas Eve broadcast, then sci-fi ambient
  "https://youtu.be/vedbQiFdIKk",  // Alpine: ski lodge slow jazz
+ ["https://youtu.be/rQPDeb16srA","https://youtu.be/EXSuGq6C8sw"],  // Anjy's Workshop: villancicos dance remix, then instrumental villancicos
  "https://youtu.be/81q23n3aDMk",  // Tropical: steel pan & calypso
  "https://youtu.be/_29yM0ktH0g",  // Enchanted Glade: Ethereal Yule (goes straight to the window)
  ""];  // The Yule Room: keep the drone
