@@ -278,7 +278,7 @@ const YT=[
  "https://youtu.be/RySOIoSDh5g",  // Posada: villancicos
  ["https://youtu.be/ToHhQUhdyBY","https://youtu.be/l71OJY6_rz8"],  // Apollo 8: NASA Christmas Eve broadcast, then sci-fi ambient
  "https://youtu.be/vedbQiFdIKk",  // Alpine: ski lodge slow jazz
- ["https://youtu.be/rQPDeb16srA","https://youtu.be/EXSuGq6C8sw"],  // Anjy's Workshop: villancicos dance remix, then instrumental villancicos
+ "https://youtu.be/8ukEMnNc9zI",  // Anjy's Workshop: Christmas Terrace, cyberpunk ambience
  "https://youtu.be/81q23n3aDMk",  // Tropical: steel pan & calypso
  "https://youtu.be/_29yM0ktH0g",  // Enchanted Glade: Ethereal Yule (goes straight to the window)
  ""];  // The Yule Room: keep the drone
@@ -297,6 +297,20 @@ const nameFromLink=()=>{const h=decodeURIComponent((location.hash||"").slice(1))
 let GUEST=nameFromLink();
 const TEST=/(^|#)test$/i.test(location.hash);
 if(GUEST)$("#hello").textContent="Merry Christmas, "+GUEST;
+/* ---------- Portuguese: some cards ask for it; everything on screen is swapped as it appears, the narration stays as recorded ---------- */
+let PT=null,ptMiss=TEST||/[#&?]miss/.test(location.href)?(window.ptMiss=new Set()):null;
+const ptT=s=>{const k=s.trim();if(!PT||!k)return s;let r=PT.ui[k];if(r===undefined)for(const[a,b]of PT.re)if(a.test(k)){r=k.replace(a,b);break}
+  if(r===undefined){if(ptMiss)ptMiss.add(k);return s}return s.replace(k,()=>r)};
+function ptNode(n){if(n.nodeType===3){const p=n.parentElement;if(!p||p.closest("style,script,#cineCap,.cardMsg"))return;const t=ptT(n.data);if(t!==n.data)n.data=t}
+  else if(n.nodeType===1){for(const a of["aria-label","title"])if(n.hasAttribute(a)){const v=n.getAttribute(a),t=ptT(v);if(t!==v)n.setAttribute(a,t)}n.childNodes.forEach(ptNode)}}
+async function goPT(){if(PT)return;const d=await(await fetch("lang/pt.json")).json();H.forEach(h=>h.k=h.k||h.n);d.re=d.re.map(([a,b])=>[new RegExp(a),b]);PT=d;document.documentElement.lang="pt-BR";document.title=d.title;
+  H.forEach((h,i)=>h.n=d.rooms[i]);Object.assign(LABEL,d.label);Object.assign(ING,d.ing);GROUPS.forEach((g,i)=>g[0]=d.groups[i]);Object.assign(PLACE,d.place);CARDS.generic=d.generic;
+  DRINKS.forEach((x,i)=>{const e=d.drinks[i];[0,1,2,3].forEach(k=>x[k]=e[k]);x[4].forEach((y,k)=>y[1]=e[4][k]);x[5]=e[5];x[6]=e[6];x[7]=e[7]});
+  MR.forEach((x,i)=>{x[0]=d.mr[i][0];x[2]=d.mr[i][1]});NC.forEach((x,i)=>{x[0]=d.nc[i][0];x[1]=d.nc[i][1]});Object.assign(WORDS,d.words);
+  for(const k in CINE){CINE[k].caps.forEach((c,i)=>c[1]=d.caps[k][i]);CINE[k].scenes.forEach(x=>{if(x[1].startsWith("title:"))x[1]="title:"+(d.titles[x[1].slice(6)]||x[1].slice(6))})}
+  $("#nowName").textContent=H[cur].n;ptNode(document.body);
+  new MutationObserver(ms=>{for(const m of ms)if(m.type==="childList")m.addedNodes.forEach(ptNode);else ptNode(m.type==="attributes"?m.target:m.target)}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["aria-label","title"]})}
+if(/[#&?]lang=pt/.test(location.href))setTimeout(()=>goPT().catch(()=>{}));
 /* personal cards: the link carries a key (#c=...) that unlocks one encrypted message; the page itself holds only ciphertext */
 const CARDS=/*CARDS*/null||{cards:{},generic:""};let CARD=null;
 const b64u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -305,7 +319,7 @@ const sha=async s=>new Uint8Array(await crypto.subtle.digest("SHA-256",new TextE
   const id=[...await sha("id:"+t)].map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,12),blob=CARDS.cards[id];if(!blob)return;
   const raw=b64u(blob),key=await crypto.subtle.importKey("raw",await sha("key:"+t),"AES-GCM",false,["decrypt"]);
   CARD=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},key,raw.slice(12))));
-  GUEST=CARD.name;$("#hello").textContent="Merry Christmas, "+GUEST;
+  GUEST=CARD.name;if(CARD.l==="pt")goPT().catch(()=>{});$("#hello").textContent="Merry Christmas, "+GUEST;
   if(CARD.a&&CARD.a!=="generic"){const r=await fetch("audio/cards/"+CARD.a+".bin");const b=new Uint8Array(await r.arrayBuffer());
     const k2=await crypto.subtle.importKey("raw",await sha("key:"+t),"AES-GCM",false,["decrypt"]);
     vmSrc=URL.createObjectURL(new Blob([await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},k2,b.slice(12))],{type:"audio/mpeg"}))}}catch(e){}})();
@@ -482,7 +496,7 @@ function fitYT(){const w=$("#ytWin"),f=$("#ytFrame"),h=H[cur],st=$("#stage");if(
 const idC=$("#idle"),idG=idC.getContext("2d"),idB=document.createElement("canvas"),idS=idB.getContext("2d");let idN=null,idT=0,idF=0;
 const idBay=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],idR=n=>{const x=Math.sin(n*127.1+31.7)*43758.5453;return x-Math.floor(x)};
 const idGl={A:"01110100011111110001",C:"01111100001000001111",E:"11111111101000011111",G:"01111100111000101111",H:"10001111111000110001",I:"01110001000010001110",K:"10010111001001010001",L:"10000100001000011111",M:"11011101011000110001",N:"11001101011001110001",O:"01110100011000101110",P:"11110100011111010000",S:"01111011000001111110","0":"01110100111100101110","3":"11110001100000111110","8":"01110011101000101110"};
-function idTx(g,s,x,y,k,c){g.fillStyle=c;for(const q of s){const a=idGl[q];if(a)for(let i=0;i<20;i++)if(a[i]==="1")g.fillRect(x+i%5*k,y+(i/5|0)*k*1.25,k,Math.ceil(k*1.25));x+=6*k}}
+function idTx(g,s,x,y,k,c){if(PT&&PT.idle[s])s=PT.idle[s];g.fillStyle=c;for(const q of s){const a=idGl[q];if(a)for(let i=0;i<20;i++)if(a[i]==="1")g.fillRect(x+i%5*k,y+(i/5|0)*k*1.25,k,Math.ceil(k*1.25));x+=6*k}}
 const px=(g,c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w||1,h||1)};
 function idSky(g,w,h,cols){const n=cols.length-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++){px(g,cols[Math.max(0,Math.min(n,Math.floor(y/h*n+idBay[y%4*4+x%4]/16)))],x,y)}}
 function idHill(g,w,h,base,amp,sd,c,top){for(let x=0;x<w;x++){const y=base-amp*(.5+.3*Math.sin(x*.045+sd)+.15*Math.sin(x*.12+sd*3)+.05*Math.sin(x*.4+sd));px(g,c,x,y,1,h);if(top)px(g,top,x,y,1,1+(x*7%3))}}
@@ -521,7 +535,7 @@ const IDLE={
 "Enchanted Glade":[(g,w,h)=>{idSky(g,w,h,["#04100e","#082420","#0e4038","#1a6450","#0c3428"]);for(let i=0;i<14;i++){const x=idR(i)*w,q=2+idR(i+3)*5|0;px(g,i<7?"#0c3a32":"#051a16",x,0,q,h)}idHill(g,w,h,h*.96,12,3,"#04120e");
    px(g,"#030b09",58,h*.66,13,6);px(g,"#030b09",69,h*.57,3,9);px(g,"#030b09",69,h*.54,6,4);for(const x of [58,61,67,70])px(g,"#030b09",x,h*.73,1,9);for(const [a,b] of [[69,0],[68,-2],[67,-4],[66,-3],[71,0],[72,-2],[73,-4],[74,-3],[70,-3],[69,-5],[72,-5]])px(g,"#030b09",a,h*.54+b,1,2)},
   (g,w,h,t)=>{for(let i=0;i<5;i++)px(g,"rgba(120,230,190,.07)",(i*41-t*3%w+w*2)%(w+50)-50,h*.72+i*3,50,2);for(let i=0;i<24;i++){const v=Math.sin(t*1.3+i*2.1);if(v<-.1)continue;const x=(idR(i)*w+Math.sin(t*.4+i)*8+w)%w,y=h*.25+idR(i+20)*h*.65+Math.cos(t*.5+i*2)*4;if(v>.6)px(g,"rgba(200,255,120,.22)",x-1,y-1,3,3);px(g,v>.6?"#f4ffb0":"#a8d860",x,y)}}]};
-function idSetup(){const h=H[cur],s=h.img&&IDLE[h.n],st=$("#stage"),y=h.hud&&h.hud.yt;idN=s||null;idC.style.display=s?"block":"none";if(!s)return;
+function idSetup(){const h=H[cur],s=h.img&&IDLE[h.k||(h.k=h.n)],st=$("#stage"),y=h.hud&&h.hud.yt;idN=s||null;idC.style.display=s?"block":"none";if(!s)return;
   place("#idle",y);idC.style.borderRadius=y[4]||"";idC.width=idB.width=128;idC.height=idB.height=Math.round(128*(y[3]*9)/(y[2]*16));idS.clearRect(0,0,128,idB.height);s[0](idS,128,idB.height);idDraw(performance.now())}
 function idDraw(n){idG.drawImage(idB,0,0);idN[1](idG,128,idC.height,n/1000)}
 const idStill=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -582,7 +596,7 @@ function openPanel(html,after){clearInterval(choiceT);panelKey=null;lastFocus=la
 function closePanel(){clearInterval(choiceT);panelKey=null;if(typeof stopNotes==="function")stopNotes();if(typeof chStop==="function")chStop();setDuck(false);veil.classList.remove("on");const cb=onClose;onClose=null;if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});lastFocus=null;if(cb)cb()}
 $("#close").onclick=closePanel;veil.addEventListener("click",e=>{if(e.target===veil)closePanel()});
 
-$("#env").onclick=()=>{openPanel(`<h2 id="pTitle">${esc(GUEST?"Dear "+GUEST+",":"Merry Christmas!")}</h2>
+$("#env").onclick=()=>{openPanel(`<h2 id="pTitle">${esc(CARD&&CARD.g||(GUEST?"Dear "+GUEST+",":"Merry Christmas!"))}</h2>
   <p class="cardMsg">${esc(CARD?CARD.msg:CARDS.generic)}</p><p class="cardSig">– Taylor</p>
   <p><button class="btn" id="vmBtn" type="button">❚❚ Pause voice message</button></p>`,()=>{vm.pause();vm.currentTime=0});
   $("#vmBtn").onclick=()=>vm.paused?vmPlay():(vmStop(),setDuck(false));vmPlay()};
@@ -698,18 +712,18 @@ const DRINKS=[
 ["Mulled Cider","Traditional","The easy crowd-pleaser. It makes the whole house smell like Christmas.","10",[["cider","1 gallon"],["cinn","4 sticks"],["clove","10"],["allsp","1 tsp whole"],["orange","1, sliced"],["anise","2 stars"],["whisk","optional, bourbon"]],"Simmer everything gently for 20 minutes and keep it warm on low. Let guests add bourbon to their own mug.","It’s alcohol-free as written.","Apple hand pies"],
 ["Atholl Brose","Scotland","Oats, honey, cream and whisky, named for an earl in a 15th-century legend.","6",[["oats","1 cup"],["honey","¼ cup"],["cream","½ cup"],["whisk","1 cup Scotch"]],"Soak the oats in 1 cup of water for an hour, then press out the milky liquid and discard the oats. Stir in the honey, cream and whisky, and chill.","Use the oat liquid, honey and cream, topped with a little milk.","Oatcakes"]];
 let have=new Set(store.get("pantry",[])),noBooze=store.get("nobooze",false);
-function need(d){return d[4].filter(([k,a])=>!have.has(k)&&!(noBooze&&BOOZE.has(k))&&!/optional|to serve/i.test(a))}
+function need(d){return d[4].filter(([k,a])=>!have.has(k)&&!(noBooze&&BOOZE.has(k))&&!/optional|to serve|opcional|para servir/i.test(a))}
 function drinksHome(){const chips=GROUPS.map(([g,ks])=>`<p class="grp">${g}</p><div class="chips">${ks.map(k=>`<button class="chip${have.has(k)?" on":""}" data-i="${k}" aria-pressed="${have.has(k)}">${ING[k]}</button>`).join("")}</div>`).join("");
   openPanel(`<h2 id="pTitle">Drinks &amp; Food</h2><p>Tap what’s already in your kitchen. Each drink shows what to ask guests to pick up on the way.</p>${chips}<div class="row"><button id="nb" class="${noBooze?"":"alt"}" aria-pressed="${noBooze}">${noBooze?"✓ ":""}Alcohol-free versions</button></div><h2 style="margin-top:22px">Drinks you can make</h2><div id="dl"></div>`);
   pb.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const k=b.dataset.i;have.has(k)?have.delete(k):have.add(k);store.set("pantry",[...have]);b.classList.toggle("on");b.setAttribute("aria-pressed",have.has(k));drinkList()});
   $("#nb").onclick=()=>{noBooze=!noBooze;store.set("nobooze",noBooze);const y=$("#panel").scrollTop;drinksHome();$("#panel").scrollTop=y;$("#nb").focus({preventScroll:true})};drinkList()}
 function drinkList(){const rows=DRINKS.map((d,i)=>({d,i,n:need(d)})).sort((a,b)=>a.n.length-b.n.length);
-  $("#dl").innerHTML=rows.map(({d,i,n})=>`<button class="drk" data-d="${i}"><b>${esc(d[0])}</b><span>${esc(d[1])} · ${n.length?"Need: "+esc(n.map(([k])=>ING[k].toLowerCase()).join(", ")):"You have everything!"}</span></button>`).join("");
+  $("#dl").innerHTML=rows.map(({d,i,n})=>`<button class="drk" data-d="${i}"><b>${esc(d[0])}</b><span>${esc(d[1])} · ${n.length?"Need: "+esc(n.map(([k])=>ING[k].toLowerCase().replace("do porto","do Porto")).join(", ")):"You have everything!"}</span></button>`).join("");
   $("#dl").querySelectorAll(".drk").forEach(b=>b.onclick=()=>drinkCard(+b.dataset.d))}
 function drinkCard(i){const d=DRINKS[i],n=need(d),list=n.map(([k])=>ING[k]);
-  const msg=`We’re making ${d[0]}! Could you pick up: ${list.join(", ")}?`;
+  const msg=ptT(`We’re making ${d[0]}! Could you pick up: ${PT?list.join(", ").toLowerCase().replace("do porto","do Porto"):list.join(", ")}?`);
   openPanel(`<h2 id="pTitle">${esc(d[0])}</h2><p class="note">${esc(d[1])} · Serves about ${esc(d[3])}</p><p>${esc(d[2])}</p>
-  <h3>Ingredients</h3><ul class="ing">${d[4].map(([k,a])=>{const ok=have.has(k)||/optional|to serve/i.test(a)||(noBooze&&BOOZE.has(k));return `<li class="${ok?"":"miss"}">${ok?"✓":"✗"} ${esc(ING[k])}: ${esc(a)}${noBooze&&BOOZE.has(k)?" (skip for alcohol-free)":""}</li>`}).join("")}</ul>
+  <h3>Ingredients</h3><ul class="ing">${d[4].map(([k,a])=>{const ok=have.has(k)||/optional|to serve|opcional|para servir/i.test(a)||(noBooze&&BOOZE.has(k));return `<li class="${ok?"":"miss"}">${ok?"✓":"✗"} ${esc(ING[k])}: ${esc(a)}${noBooze&&BOOZE.has(k)?" (skip for alcohol-free)":""}</li>`}).join("")}</ul>
   <h3>How to make it</h3><p>${esc(d[5])}</p><h3>Alcohol-free</h3><p>${esc(d[6])}</p><h3>Serve with</h3><p>${esc(d[7])}</p>
   ${n.length?`<h3>Ask a guest to pick up</h3><p id="pick"></p><div class="row"><button id="cp">Copy this message</button></div>`:`<p><b>You have everything you need.</b></p>`}
   <div class="row"><button id="bk" class="alt">◀ All drinks</button></div>`);
