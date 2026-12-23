@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" as="image" href="art/icon-192.png" fetchpriority="high">
 <title>16 Bits of Christmas</title>
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABlElEQVR4Xu2asU0DQRREF0QJjkggogwCREAFNEEJxJRAE1RAgAgog8gkRO4BUu+stKPR2v/2PP+lJ9l345nZv3suJUkSZ86iH357t/nb/87rz134PexzHi3AbKQAs/0i0YTnDzsAie4EewekANGZm42LY98Qy/zS2DsgBVjagktz9A5Arh433WfelhK6V7B3QArQ9aMBtAPU/fvs6z5i74AUwCDmXWgHIGonsHWfzQlsLlDvJzsAsI+AvQD0TFBd19XMl4fb2pTvX93S+nnbda8j7IzR3gEpgOSnE6SZA1jmMeNqJpvMiwx/fy6DNfYRsBegmQOwA+R1HcF1XoXMBQh2Us4BBPsI2AsgnwdQWOYvn/sf8ftSXxf3Cir2DkgBVMucGuMdMJp5BDsCO+HA2DsgBTiwo1ZH0wE4O+O5fLM3wFmddcJk2DsgBZjMkeHQ9wKIfF6AnaDuBcT3BGz/j9g7IAUID91kyB3AOgEZPVNk7x3UzGcHAPYRsBeAdsDT/U3139218/rxXT2zvQNSgLVbepR/zIhgakpIYCsAAAAASUVORK5CYII=">
 <link rel="apple-touch-icon" href="art/icon-192.png">
@@ -371,7 +372,7 @@ const cv=$("#scene"),cx=cv.getContext("2d");cx.imageSmoothingEnabled=false;
 const W=320,Hh=180,FX=116,FY=92,FW=88,FH=58;
 const bg=document.createElement("canvas");bg.width=W;bg.height=Hh;const bx=bg.getContext("2d");
 const fc=document.createElement("canvas");fc.width=FW;fc.height=FH;const fx=fc.getContext("2d");const fimg=fx.createImageData(FW,FH);
-let fire=new Uint8Array(FW*FH),pal=[],heat=0,cur=store.get("hearth",0)%H.length;
+let fire=new Uint8Array(FW*FH),pal=[],heat=0,cur=0; /* always open on Cottage Classic */
 const isOpen=i=>!H[i].locked||store.get("yule",false);if(!isOpen(cur))cur=0;
 function stepHearth(d){let i=cur;do{i=(i+d+H.length)%H.length}while(!isOpen(i)&&i!==cur);setHearth(i)}
 const hexRgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -452,7 +453,7 @@ function layout(h){const st=$("#stage"),bg=$("#bg");HOTS.forEach(s=>{const e=$(s
   if(h.img){st.classList.add("imgmode");bg.src=h.img;bg.style.display="block";const u=h.hud;
     place("#ytWin",u.yt);place("#stkG",u.g);place("#stkC",u.d);place("#env",u.note);place("#glow",u.glow);$("#glow").style.display="block";$("#envLbl").textContent="Your card";if(u.ghost){place("#ghostO",u.ghost);$("#ghostO").style.fontSize=(st.clientWidth*u.ghost[2]/100)+"px"}}
   else{st.classList.remove("imgmode");bg.style.display="none";bg.removeAttribute("src");$("#glow").style.display="none";$("#envLbl").textContent="Card"}}
-function setHearth(i,quiet){cur=(i+H.length)%H.length;store.set("hearth",cur);const h=H[cur];drawBg();layout(h);
+function setHearth(i,quiet){cur=(i+H.length)%H.length;const h=H[cur];drawBg();layout(h);
   $("#nowName").textContent=h.n;$("#nowSong").textContent="♪ "+h.s;
   {const sg=$("#sign"),u=h.img&&h.hud;sg.style.display=h.sign&&(!h.img||u.sign)?"block":"none";if(u&&u.sign){place("#sign",u.sign);sg.classList.add("plaque");sg.querySelector("span").style.fontSize=($("#stage").clientWidth*.0125)+"px"}else{sg.classList.remove("plaque");["left","top","width","height"].forEach(k=>sg.style[k]="");sg.querySelector("span").style.fontSize=""}}ghost=null;$("#ghostO").classList.remove("on");updVW();ghostNext=performance.now()+(TEST?3000:12000);
   const src=h.loop||"";vid.style.display="none";vid.onloadeddata=()=>{vid.style.display="block";$("#glow").style.display="none";vid.play().catch(()=>{});catArm()};vid.onerror=()=>{vid.style.display="none"};if(src)vid.src=src;else{vid.pause();vid.removeAttribute("src")}catSetup(h);altSetup(h);
