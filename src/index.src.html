@@ -178,7 +178,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chT{font-size:44px!important;margin:6px 0 0!important}.chS{font-size:26px!important;opacity:.8}
 .chBar{height:14px;background:#d8c39a;border-radius:7px;overflow:hidden}.chBar i{display:block;height:100%;width:100%;background:#b3401a;transition:width 1s linear}
 .ch .row button{font-size:34px;min-height:64px;padding:8px 30px}
-#flash{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:#06121c;color:var(--ice);font-size:min(60vh,60vw);font-family:serif;line-height:1}
+#flash{position:fixed;inset:0;z-index:13;display:none;place-items:center;pointer-events:none;color:#e9fbff;font-size:min(62vh,62vw);font-family:serif;line-height:1}
+#flash::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#dff8ffcc 0,#5fb8e866 32%,#06121c88 78%);opacity:0}
+#flash span{position:relative;opacity:0;text-shadow:0 0 .04em #fff,0 0 .12em #8fe0ff,0 0 .3em #3aa0ff}
+#flash.on::before{animation:rfB 1.7s ease-out forwards}
+#flash.on span{animation:rfR 2.1s ease-out forwards}
+@keyframes rfB{0%{opacity:0}5%{opacity:.95}22%{opacity:.35}34%{opacity:.5}100%{opacity:0}}
+@keyframes rfR{0%{opacity:0;transform:scale(.86)}6%{opacity:1;transform:scale(1)}45%{opacity:.9}100%{opacity:0;transform:scale(1.12);filter:blur(5px)}}
 .sImg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;image-rendering:pixelated;border-radius:6px;margin:4px 0 14px;background:#000}
 #cine{position:fixed;inset:0;z-index:12;display:none;cursor:pointer;background:#000;transition:background-color .7s}
 #cine.live{background:transparent}
@@ -199,7 +205,7 @@ body.calm #cineCtl{opacity:0}
 #cinePause{position:absolute;inset:0;display:none;place-items:center;font-size:clamp(28px,4vw,56px);color:#f6ead2;text-shadow:0 3px 0 #000;background:rgba(0,0,0,.35)}
 #cine.paused #cinePause{display:grid}
 body.cineOn #stage .hot,body.cineOn #ghostO,body.cineOn #bar,body.cineOn #ytWin,body.cineOn #cap{visibility:hidden}
-#flash.on{display:grid;animation:fz 1.8s forwards}
+#flash.on{display:grid}
 #ghostO{position:absolute;display:none;z-index:3;cursor:pointer;color:var(--ice);font-family:serif;line-height:1;transform:translateX(-50%);text-shadow:0 0 10px #9fe3ff,0 0 26px #9fe3ff}
 #ghostO.on{display:block;animation:gh 7s forwards}
 @keyframes gh{0%{opacity:0;transform:translate(-50%,60%) scale(.15)}12%{opacity:.9}28%{transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-10%) scale(1)}}
@@ -212,7 +218,7 @@ body.cineOn #stage .hot,body.cineOn #ghostO,body.cineOn #bar,body.cineOn #ytWin,
   <button id="close">Back</button>
   <div id="pBody"></div>
 </div></div>
-<div id="flash" aria-hidden="true">ᚦ</div>
+<div id="flash" aria-hidden="true"><span>ᚦ</span></div>
 
 <script>
 {
@@ -736,8 +742,20 @@ function cineTick(){if(!cineC)return;const t=sAu.currentTime;let sc="live",cp=""
   cineShow(sc);{const nx=cineC.scenes.find(x=>x[0]>t&&x[0]-t<8);if(nx&&cineC.pre!==nx[1]){cineC.pre=nx[1];if(!/^(live|title:)/.test(nx[1])){new Image().src=`art/story/${nx[1]}.webp`;if(SMOV.has(nx[1]))fetch(`art/story/${nx[1]}.mp4`).catch(()=>{})}}}const ce=$("#cineCap"),want=ccOn?cp:"";if(cineI>=0&&Math.abs(t-spotT)>2){spotT=t;store.set("spot",{i:cineI,t:Math.floor(t)})}if(ce.textContent!==want)ce.textContent=want;cineRaf=requestAnimationFrame(cineTick)}
 let spotT=0;
 function cineClear(){cineTok++;cineScene="";cine.classList.remove("live","paused");for(const k of["#cvA","#cvB"])$(k).classList.remove("on")}
-function cinePlay(i,c,t0){onClose=null;cineI=i;cineC=c;if(muted)setMute(false);closePanel();document.body.classList.add("cineOn");cine.classList.add("on");cine.classList.remove("hold");
-  stopSongs();hideYT();stopTrack();cineClear();spotT=t0||0;if(i>=0&&(i>0||t0))store.set("spot",{i,t:Math.floor(t0||0)});
+/* a gritty, magical thunderclap, made on the spot: crack, crackle, rolling body, sub drop and an eerie ring */
+function thunder(ax,dest,t){const sr=ax.sampleRate,N=(d,f)=>{const b=ax.createBuffer(1,sr*d|0,sr),q=b.getChannelData(0);for(let i=0;i<q.length;i++)q[i]=f(i/sr,i/q.length);const s=ax.createBufferSource();s.buffer=b;return s},rnd=()=>Math.random()*2-1;
+  const lim=ax.createDynamicsCompressor();lim.threshold.value=-10;lim.ratio.value=8;lim.attack.value=.002;const mix=ax.createGain();mix.gain.value=.46;lim.connect(mix);mix.connect(dest);
+  const ir=ax.createBuffer(2,sr*2.6|0,sr);for(let c=0;c<2;c++){const q=ir.getChannelData(c);let l=0;for(let i=0;i<q.length;i++){l+=(rnd()-l)*.35;q[i]=l*Math.pow(1-i/q.length,2.6)}}const rv=ax.createConvolver();rv.buffer=ir;const wet=ax.createGain();wet.gain.value=.5;rv.connect(wet);wet.connect(lim);
+  const G=ax.createWaveShaper(),cu=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/511.5-1;cu[i]=Math.round(Math.tanh(x*3.5)*22)/22}G.curve=cu;const o=ax.createGain();o.gain.value=.8;const dk=ax.createBiquadFilter();dk.type="lowpass";dk.frequency.setValueAtTime(9000,t);dk.frequency.exponentialRampToValueAtTime(1500,t+.45);dk.frequency.exponentialRampToValueAtTime(260,t+2.4);G.connect(dk);dk.connect(o);o.connect(lim);o.connect(rv);
+  const cl=[...Array(9)].map((_,i)=>[i?.03+Math.random()*.55:0,i?.25+Math.random()*.5:1.2]);
+  const cr=N(.8,x=>{let v=0;for(const[a,g]of cl)if(x>=a)v+=g*Math.exp(-(x-a)*(a?70:26));return rnd()*v}),hp=ax.createBiquadFilter();hp.type="highpass";hp.frequency.value=700;cr.connect(hp);hp.connect(G);cr.start(t);
+  const bp=[...Array(6)].map((_,i)=>[.05+i*.33+Math.random()*.2,1-i*.14]);let l=0;const bo=N(3.4,(x,u)=>{l+=(rnd()-l)*(.16*Math.exp(-x*1.5)+.012);let v=1.1*Math.exp(-x*3);for(const[a,g]of bp)if(x>=a)v+=g*.8*Math.exp(-(x-a)*3.2)*Math.min(1,(x-a)*30);return l*v*(4+x*3)*(1-u)});bo.connect(G);bo.start(t+.01);
+  const sb=ax.createOscillator(),sg=ax.createGain();sb.frequency.setValueAtTime(82,t);sb.frequency.exponentialRampToValueAtTime(27,t+1.5);sg.gain.setValueAtTime(.9,t);sg.gain.exponentialRampToValueAtTime(.001,t+1.9);sb.connect(sg);sg.connect(lim);sb.start(t);sb.stop(t+2);
+  [146.8,220.6,311.1,467.3,739.9,1244.5].forEach((f,i)=>{const a=ax.createOscillator(),m=ax.createOscillator(),mg=ax.createGain(),g=ax.createGain();a.type=i<2?"sawtooth":"sine";a.frequency.setValueAtTime(f*1.03,t);a.frequency.exponentialRampToValueAtTime(f*.94,t+2.8);m.frequency.value=f*1.414;mg.gain.setValueAtTime(f*1.6,t);mg.gain.exponentialRampToValueAtTime(1,t+1.8);m.connect(mg);mg.connect(a.frequency);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(i<2?.05:.075,t+.09+i*.03);g.gain.exponentialRampToValueAtTime(.0001,t+2.2+i*.12);a.connect(g);g.connect(rv);g.connect(lim);a.start(t);m.start(t);a.stop(t+3);m.stop(t+3)})}
+function runeFlash(){const f=$("#flash");f.classList.remove("on");void f.offsetWidth;f.classList.add("on");setTimeout(()=>f.classList.remove("on"),2150);if(ac){if(ac.state!=="running")ac.resume().catch(()=>{});thunder(ac,master,ac.currentTime+.03)}}
+function cinePlay(i,c,t0,keep){onClose=null;cineI=i;cineC=c;if(muted)setMute(false);closePanel();document.body.classList.add("cineOn");cine.classList.add("on");cine.classList.remove("hold");
+  stopSongs();hideYT();stopTrack();if(!keep)cineClear();spotT=t0||0;if(i>=0&&(i>0||t0))store.set("spot",{i,t:Math.floor(t0||0)});
   sAu.muted=muted;sAu.src=c.audio;sAu.currentTime=t0||0;if(t0)sAu.addEventListener("loadedmetadata",()=>{if(Math.abs(sAu.currentTime-t0)>1)sAu.currentTime=t0},{once:true});sAu.play().catch(()=>cine.classList.add("paused"));cancelAnimationFrame(cineRaf);cineTick()}
 /* between chapters the screen stays black instead of flashing the shop */
 function cineHold(){cancelAnimationFrame(cineRaf);sAu.pause();cineC=null;cineClear();$("#cineCap").textContent="";document.body.classList.add("cineOn");cine.classList.add("on","hold")}
@@ -747,7 +765,9 @@ function menuMusic(){stopSongs();hideYT();stopTrack();usingSynth=false;const tok
 function cineToggle(){if(!cineC)return;if(sAu.paused){sAu.play().catch(()=>{});cine.classList.remove("paused")}else{sAu.pause();cine.classList.add("paused")}}
 function cineSeek(d){sAu.currentTime=Math.max(0,Math.min((sAu.duration||1e9)-0.5,sAu.currentTime+d))}
 function cineExit(){cineStop();signLink();startMusic()}
-sAu.onended=()=>{const i=cineI;if(i<0){cineStop();signLink();startMusic();caption("The shop is closed. The fire keeps burning.",5000);return}cineHold();runStory(i+1)};
+sAu.onended=()=>{const i=cineI;if(i<0){cineStop();signLink();startMusic();caption("The shop is closed. The fire keeps burning.",5000);return}
+  if(FLOW[i]==="c4b"){runeFlash();setTimeout(()=>{if(cineC&&cineI===i&&sAu.ended){step=i+1;cinePlay(i+1,CINE.c4c,0,true)}},1500);return} /* the swap: the rune burns over the moving scene */
+  cineHold();runStory(i+1)};
 $("#cPlay").onclick=e=>{e.stopPropagation();cineToggle()};$("#cBack").onclick=e=>{e.stopPropagation();cineSeek(-10)};$("#cFwd").onclick=e=>{e.stopPropagation();cineSeek(10)};$("#cExit").onclick=e=>{e.stopPropagation();cineExit()};
 cine.addEventListener("click",()=>cineToggle());
 function runStory(i,t0){step=i;const s=FLOW[i];if(s===undefined){finishStory();return}
