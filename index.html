@@ -373,7 +373,7 @@ function showYT(k){const L=ytList(cur);ytIdx=k%L.length;const v=L[ytIdx];ytOn=tr
   ytPing=setInterval(()=>{try{f.contentWindow.postMessage(JSON.stringify({event:"listening",id:"hearth"}),"*")}catch(e){}if(++n>8)clearInterval(ytPing)},1000);setTimeout(vol,2500)}
 function nextYT(failed){if(!ytOn)return;const L=ytList(cur);if(failed){if(++ytErr>=L.length){hideYT();pl=0;playSong=playSongLoop;playSong();playSong=playSongReal;return}}else ytErr=0;showYT(ytIdx+1)}
 window.addEventListener("message",e=>{if(!ytOn||!/youtube/.test(e.origin))return;let d;try{d=typeof e.data==="string"?JSON.parse(e.data):e.data}catch(x){return}
-  if(d.info===1&&d.event==="onStateChange"||d.info&&d.info.playerState===1)ytReveal(true);
+  if(d.info===1&&d.event==="onStateChange"||d.info&&d.info.playerState===1)ytReveal(true);else if(d.info&&d.info.playerState===3&&!$("#ytWin").classList.contains("on"))ytReveal(false,16000); /* still loading: keep the scene up */
   if(d.event==="onError")nextYT(true);else if(d.event==="onStateChange"&&d.info===0)nextYT(false);else if(d.event==="infoDelivery"&&d.info&&d.info.playerState===0)nextYT(false)});
 function hideYT(){clearInterval(ytPing);if(!ytOn)return;ytOn=false;clearTimeout(ytShowT);$("#ytWin").classList.remove("on");$("#ytFrame").src="about:blank";$("#ytWin").hidden=true}
 function ytCmd(func,args){if(!ytOn)return;try{$("#ytFrame").contentWindow.postMessage(JSON.stringify({event:"command",func,args:args||[]}),"*")}catch(e){}}
@@ -521,7 +521,7 @@ function idDraw(n){idG.drawImage(idB,0,0);idN[1](idG,128,idC.height,n/1000)}
 const idStill=matchMedia("(prefers-reduced-motion:reduce)").matches;
 setInterval(()=>{if(idN&&!idStill&&!document.hidden&&!$("#ytWin").classList.contains("on")&&!document.body.classList.contains("cineOn"))idDraw(performance.now())},110);
 /* the player stays invisible until it reports that it is playing; if autoplay is blocked it appears after a moment so it can be tapped */
-let ytShowT=0;function ytReveal(v){clearTimeout(ytShowT);$("#ytWin").classList.toggle("on",v);if(!v)ytShowT=setTimeout(()=>{ytReveal(true);caption("If the window stays quiet, tap it to start the music.",4500)},6000)}
+let ytShowT=0;function ytReveal(v,ms){clearTimeout(ytShowT);$("#ytWin").classList.toggle("on",v);if(!v)ytShowT=setTimeout(()=>{ytReveal(true);caption("If the window stays quiet, tap it to start the music.",4500)},ms||6000)}
 new ResizeObserver(()=>fitYT()).observe($("#stage"));
 function setHearth(i,quiet){cur=(i+H.length)%H.length;const h=H[cur];drawBg();layout(h);fitYT();idSetup();
   $("#nowName").textContent=h.n;$("#nowSong").textContent="♪ "+h.s;
