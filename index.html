@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" as="image" href="art/icon-192.png?v=da9bac" fetchpriority="high">
 <title>16 Bits of Christmas</title>
+<script>/* cards that carry their own Portuguese must not be machine-translated on top of it */
+window.noTr=function(){var h=document.documentElement,m;h.setAttribute("translate","no");h.classList.add("notranslate");if(!document.querySelector('meta[name=google]')){m=document.createElement("meta");m.name="google";m.content="notranslate";document.head.appendChild(m)}};
+if(/[#&?]lang=pt/.test(location.href)||(/[#&]c=/.test(location.hash)&&/^pt/i.test(navigator.language||"")))noTr()</script>
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABlElEQVR4Xu2asU0DQRREF0QJjkggogwCREAFNEEJxJRAE1RAgAgog8gkRO4BUu+stKPR2v/2PP+lJ9l345nZv3suJUkSZ86iH357t/nb/87rz134PexzHi3AbKQAs/0i0YTnDzsAie4EewekANGZm42LY98Qy/zS2DsgBVjagktz9A5Arh433WfelhK6V7B3QArQ9aMBtAPU/fvs6z5i74AUwCDmXWgHIGonsHWfzQlsLlDvJzsAsI+AvQD0TFBd19XMl4fb2pTvX93S+nnbda8j7IzR3gEpgOSnE6SZA1jmMeNqJpvMiwx/fy6DNfYRsBegmQOwA+R1HcF1XoXMBQh2Us4BBPsI2AsgnwdQWOYvn/sf8ftSXxf3Cir2DkgBVMucGuMdMJp5BDsCO+HA2DsgBTiwo1ZH0wE4O+O5fLM3wFmddcJk2DsgBZjMkeHQ9wKIfF6AnaDuBcT3BGz/j9g7IAUID91kyB3AOgEZPVNk7x3UzGcHAPYRsBeAdsDT/U3139218/rxXT2zvQNSgLVbepR/zIhgakpIYCsAAAAASUVORK5CYII=">
 <link rel="apple-touch-icon" href="art/icon-192.png?v=da9bac">
 <meta property="og:title" content="16 Bits of Christmas">
@@ -303,7 +306,7 @@ const ptT=s=>{const k=s.trim();if(!PT||!k)return s;let r=PT.ui[k];if(r===undefin
   if(r===undefined){if(ptMiss)ptMiss.add(k);return s}return s.replace(k,()=>r)};
 function ptNode(n){if(n.nodeType===3){const p=n.parentElement;if(!p||p.closest("style,script,#cineCap,.cardMsg"))return;const t=ptT(n.data);if(t!==n.data)n.data=t}
   else if(n.nodeType===1){for(const a of["aria-label","title"])if(n.hasAttribute(a)){const v=n.getAttribute(a),t=ptT(v);if(t!==v)n.setAttribute(a,t)}n.childNodes.forEach(ptNode)}}
-async function goPT(){if(PT)return;const d=await(await fetch("lang/pt.json?v=9cc73f")).json();H.forEach(h=>h.k=h.k||h.n);d.re=d.re.map(([a,b])=>[new RegExp(a),b]);PT=d;document.documentElement.lang="pt-BR";document.title=d.title;
+async function goPT(){if(PT)return;noTr();const d=await(await fetch("lang/pt.json?v=9cc73f")).json();H.forEach(h=>h.k=h.k||h.n);d.re=d.re.map(([a,b])=>[new RegExp(a),b]);PT=d;document.documentElement.lang="pt-BR";document.title=d.title;
   H.forEach((h,i)=>h.n=d.rooms[i]);Object.assign(LABEL,d.label);Object.assign(ING,d.ing);GROUPS.forEach((g,i)=>g[0]=d.groups[i]);Object.assign(PLACE,d.place);CARDS.generic=d.generic;
   DRINKS.forEach((x,i)=>{const e=d.drinks[i];[0,1,2,3].forEach(k=>x[k]=e[k]);x[4].forEach((y,k)=>y[1]=e[4][k]);x[5]=e[5];x[6]=e[6];x[7]=e[7]});
   MR.forEach((x,i)=>{x[0]=d.mr[i][0];x[2]=d.mr[i][1]});NC.forEach((x,i)=>{x[0]=d.nc[i][0];x[1]=d.nc[i][1]});Object.assign(WORDS,d.words);
