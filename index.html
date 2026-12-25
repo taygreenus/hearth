@@ -377,13 +377,15 @@ function stopTrack(){if(!track)return;const tr=track;track=null;tr.alive=false;c
 function tapeStop(){if(!ac)return;const o=ac.createOscillator(),e=ac.createGain();o.type="sawtooth";o.frequency.setValueAtTime(420,ac.currentTime);o.frequency.exponentialRampToValueAtTime(40,ac.currentTime+.3);e.gain.setValueAtTime(.05,ac.currentTime);e.gain.linearRampToValueAtTime(0,ac.currentTime+.32);o.connect(e);e.connect(master);o.start();o.stop(ac.currentTime+.35);hit(master,ac.currentTime,"hat")}
 function musicBox(){if(!ac)return;const out=ac.createGain();out.gain.value=1;out.connect(master);let t=ac.currentTime+.05;
   for(const[n,b]of parse("A5 1,A5 .5,G5 .5,A5 1,C6 1,A5 2,G5 1,F5 .5,G5 .5,A5 1,G5 3"))if(n!=="-"){tone(out,hz(n),t,.45*b,"sine",.22,0,1);tone(out,hz(n)*2,t,.45*b,"triangle",.05,0,1);t+=.45*b}}
-function setMute(v){muted=v;store.set("muted",v);au.muted=v;const sa=document.getElementById("sAu");if(sa)sa.muted=v;ytCmd(v?"mute":"unMute");if(master)master.gain.setTargetAtTime(v?0:.9,ac.currentTime,.05);$("#mute").textContent=v?"Unmute":"Mute";$("#mute").setAttribute("aria-pressed",String(v))}
+function setMute(v){muted=v;store.set("muted",v);au.muted=v||hush();const sa=document.getElementById("sAu");if(sa)sa.muted=v;ytCmd(v||hush()?"mute":"unMute");if(master)master.gain.setTargetAtTime(v?0:.9,ac.currentTime,.05);$("#mute").textContent=v?"Unmute":"Mute";$("#mute").setAttribute("aria-pressed",String(v))}
 
 /* ---------- songs + YouTube ---------- */
 const au=new Audio();au.preload="auto";let pl=0,songTok=0,duck=false,ytOn=false,usingSynth=false;
 function stopSongs(){songTok++;au.onended=au.onerror=null;au.pause();au.removeAttribute("src");try{au.load()}catch(e){}}
 let duckTo=.3,volHeld=false;
-function vol(){const v=duck?duckTo:1;au.volume=v;ytCmd("setVolume",[Math.round(80*v)]);
+let ytHush=false;function hush(){return duck&&duckTo===0} /* Name That Carol: room music fully silent (muting works on iPhones too, volume doesn't) */
+function vol(){au.muted=muted||hush();if(hush()){ytHush=true;ytCmd("mute");return}if(ytHush){ytHush=false;if(!muted)ytCmd("unMute")}
+  const v=duck?duckTo:1;au.volume=v;ytCmd("setVolume",[Math.round(80*v)]);
   if(duck&&au.volume>v+.05&&!au.paused){au.pause();volHeld=true}else if(!duck&&volHeld){volHeld=false;if(au.src)au.play().catch(()=>{})}} /* iPhones ignore .volume, so the song waits instead */
 function synthFallback(){usingSynth=true;playTrack(H[cur].m);$("#nowSong").textContent="♪ "+H[cur].s}
 function startMusic(){stopSongs();hideYT();stopTrack();usingSynth=false;pl=0;if(!MUSIC[cur].length){if(ytList(cur).length&&!onClaude){ytErr=0;showYT(0)}else synthFallback();return}playSong()}
@@ -397,7 +399,7 @@ function playSongReal(){const list=MUSIC[cur],tok=++songTok;
   au.play().catch(()=>{if(tok===songTok)caption("Tap the fire to start the music.",5000)})}
 let ytIdx=0,ytErr=0,ytPing=null;
 function showYT(k){const L=ytList(cur);ytIdx=k%L.length;const v=L[ytIdx];ytOn=true;$("#ytWin").hidden=false;ytReveal(false);const f=$("#ytFrame");
-  f.src="https://www.youtube-nocookie.com/embed/"+v.id+"?autoplay=1&enablejsapi=1&rel=0&playsinline=1"+(v.start?"&start="+v.start:"")+(muted?"&mute=1":"")+"&origin="+encodeURIComponent(location.origin);
+  f.src="https://www.youtube-nocookie.com/embed/"+v.id+"?autoplay=1&enablejsapi=1&rel=0&playsinline=1"+(v.start?"&start="+v.start:"")+(muted||hush()?"&mute=1":"")+"&origin="+encodeURIComponent(location.origin);
   $("#nowSong").textContent="♪ Now playing in the window";clearInterval(ytPing);let n=0;
   ytPing=setInterval(()=>{try{f.contentWindow.postMessage(JSON.stringify({event:"listening",id:"hearth"}),"*")}catch(e){}if(++n>8)clearInterval(ytPing)},1000);setTimeout(vol,2500)}
 function nextYT(failed){if(!ytOn)return;const L=ytList(cur);if(failed){if(++ytErr>=L.length){hideYT();pl=0;playSong=playSongLoop;playSong();playSong=playSongReal;return}}else ytErr=0;showYT(ytIdx+1)}
@@ -406,7 +408,7 @@ window.addEventListener("message",e=>{if(!ytOn||!/youtube/.test(e.origin))return
   if(d.event==="onError")nextYT(true);else if(d.event==="onStateChange"&&d.info===0)nextYT(false);else if(d.event==="infoDelivery"&&d.info&&d.info.playerState===0)nextYT(false)});
 function hideYT(){clearInterval(ytPing);if(!ytOn)return;ytOn=false;clearTimeout(ytShowT);$("#ytWin").classList.remove("on");$("#ytFrame").src="about:blank";$("#ytWin").hidden=true}
 function ytCmd(func,args){if(!ytOn)return;try{$("#ytFrame").contentWindow.postMessage(JSON.stringify({event:"command",func,args:args||[]}),"*")}catch(e){}}
-function setDuck(v,to){duck=v;duckTo=to||.3;vol();if(track&&track.out&&ac)track.out.gain.setTargetAtTime(v?duckTo:1,ac.currentTime,.1)}
+function setDuck(v,to){duck=v;duckTo=to??.3;vol();if(track&&track.out&&ac)track.out.gain.setTargetAtTime(v?duckTo:1,ac.currentTime,.1)}
 $("#skip").onclick=()=>{if(usingSynth)return;
   if(ytOn){const n=ytList(cur).length;if(ytIdx+1<n){showYT(ytIdx+1);return}if(!MUSIC[cur].length){if(n>1)showYT(0);return}hideYT();pl=0;playSong();return} /* after the last video, back to the first song */
   pl++;playSong()};
@@ -684,16 +686,16 @@ let ncOut=null;
 function stopNotes(){if(ncOut){try{ncOut.gain.cancelScheduledValues(ac.currentTime);ncOut.gain.setValueAtTime(0,ac.currentTime);ncOut.disconnect()}catch(e){}ncOut=null}}
 function playNotes(str,count){if(!ac)return;stopNotes();const out=ac.createGain();out.connect(master);ncOut=out;let t=ac.currentTime+.08;
   parse(str).slice(0,count).forEach(([n,b])=>{const d=.42*b;if(n!=="-"){tone(out,hz(n),t,d,"triangle",.24,0,0);tone(out,hz(n)*2,t,d,"sine",.05,0,1)}t+=d})}
-function ncStart(){setDuck(true);nc.q=[...NC].sort(()=>Math.random()-.5);nc.i=0;ncAsk()}
+function ncStart(){setDuck(true,0);nc.q=[...NC].sort(()=>Math.random()-.5);nc.i=0;ncAsk()}
 function ncAsk(){stopNotes();nc.st=0;const [,,m]=nc.q[nc.i];
   openPanel(`<div class="ch"><p class="note">Carol ${nc.i+1} of ${nc.q.length}</p><p class="chW">Name that carol!</p><p class="chS" id="ncS">Listen…</p><div class="row ctr"><button id="ncP" class="alt">◀ Play again</button><button id="ncM">More notes ▶</button><button id="ncR" class="alt">Reveal</button></div></div>`);
-  setDuck(true);const play=()=>{const n=STAGES[nc.st];$("#ncS").textContent=n>20?"The whole phrase":n+" notes";playNotes(m,n)};
+  setDuck(true,0);const play=()=>{if(!$("#ncS"))return;const n=STAGES[nc.st];$("#ncS").textContent=n>20?"The whole phrase":n+" notes";playNotes(m,n)};
   const more=()=>{if(nc.st<STAGES.length-1)nc.st++;play()};$("#ncP").onclick=play;$("#ncM").onclick=more;$("#ncR").onclick=ncReveal;$("#ncM").focus();
   panelKey=e=>{if(e.key==="ArrowRight"){e.preventDefault();more();return true}if(e.key==="ArrowLeft"){e.preventDefault();play();return true}return false};setTimeout(play,400)}
 function ncReveal(){const [t,y,m]=nc.q[nc.i];playNotes(m,99);
   openPanel(`<div class="ch"><p class="chW" id="ncT"></p><p class="chS" id="ncY"></p><div class="row ctr"><button id="ncN">${nc.i+1<nc.q.length?"Next carol ▶":"Finish"}</button><button id="ncB" class="alt">Back to the fire</button></div></div>`);
-  setDuck(true);$("#ncT").textContent=t;$("#ncY").textContent=y;caption("♪ "+t,2500);
-  const nx=()=>{stopNotes();nc.i++;nc.i<nc.q.length?ncAsk():gamesMenu()};$("#ncN").onclick=nx;$("#ncB").onclick=closePanel;panelKey=e=>{if(e.key==="ArrowRight"){e.preventDefault();nx();return true}return false}}
+  setDuck(true,0);$("#ncT").textContent=t;$("#ncY").textContent=y;caption("♪ "+t,2500);
+  const nx=()=>{stopNotes();nc.i++;if(nc.i<nc.q.length)ncAsk();else{setDuck(false);gamesMenu()}};$("#ncN").onclick=nx;$("#ncB").onclick=closePanel;panelKey=e=>{if(e.key==="ArrowRight"){e.preventDefault();nx();return true}return false}}
 
 /* ---------- charades ---------- */
 const WORDS={Easy:["Building a snowman","Wrapping a present","Ice skating","Snowball fight","Reindeer","Decorating the tree","Hot cocoa","Sledding","Snow angel","Candy cane","Caroling","Hanging a stocking","Elf","Santa stuck in the chimney","Gingerbread man","Shoveling snow","Eating too many cookies"],
