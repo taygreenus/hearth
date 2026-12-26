@@ -587,7 +587,10 @@ $("#light").onclick=()=>{try{if(navigator.audioSession)navigator.audioSession.ty
   setTimeout(()=>{if(!ac||ac.state!=="running")caption("No sound? Tap anywhere on the fire to start it.",6000)},1200);setHearth(cur,true);
   if(ac){const o=ac.createBufferSource();o.buffer=noiseBuf;const f=ac.createBiquadFilter();f.type="bandpass";f.frequency.value=2500;const e=ac.createGain();e.gain.setValueAtTime(.25,ac.currentTime);e.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.4);o.connect(f);f.connect(e);e.connect(master);o.start()}
   caption((GUEST?"Merry Christmas, "+GUEST+". ":"Merry Christmas. ")+"Pull up a chair — the fire’s lit.",5000);
-  setTimeout(()=>caption("Use ◀ ▶ to change fireplaces.",3500),5400);$("#env").focus({preventScroll:true})};
+  setTimeout(()=>caption("Use ◀ ▶ to change fireplaces.",3500),5400);$("#env").focus({preventScroll:true});
+  /* the first time someone opens their link, the card opens on its own (right away, so the voice message may play) */
+  const seenK="opened."+(location.hash.match(/c=([\w-]+)/)||[,"plain"])[1].slice(0,8);
+  if(!/(?:^|[#&])ch=/.test(location.hash)&&!store.get(seenK,false)){store.set(seenK,true);$("#env").click()}};
 /* test link: #ch=N lights the fire in the Christmas shop and starts story chapter N (e.g. #ch=2) */
 {const m=/(?:^|[#&])ch=(\d[a-c]?)/.exec(location.hash);if(m){const go=$("#light").onclick;$("#light").onclick=()=>{go();const k=H.findIndex(h=>h.ghost);if(k>=0)setHearth(k,true);
   setTimeout(()=>{const i=FLOW.indexOf("c"+m[1]);runStory(i>=0?i:0)},600)}}}
